@@ -20,7 +20,6 @@ import {
   lessonVocabulary,
   promptAnswerAt,
   promptInputAt,
-  promptLeadText,
   promptQuestionText,
   promptRefs,
   resolveTimeZone,
@@ -43,9 +42,18 @@ type Feedback = {
   model: string;
   until: number;
   audioEnd: number;
+  /** Hard deadline: the next segment's start. The answer block can never
+   * render on top of the following line's caption (Kyle QA 2026-11-27 9:15). */
+  handoffAt: number;
   withLine: boolean;
   spokenSegment: IploEnglish | null;
 };
+
+/** After the feedback block clears, the answered echo must NOT come back via
+ * englishOnScreen's gap hold - the student answer and the system answer
+ * (echo text + Era) have to disappear at the exact same time
+ * (Kyle QA 2026-11-27). Suppressed until the next segment takes over. */
+type ClearedEcho = { segment: IploEnglish; until: number };
 
 function segmentAt(segments: IploSegment[], time: number): IploSegment | null {
   let current: IploSegment | null = null;
@@ -155,6 +163,7 @@ export default function AudioCoursePlayer({
   const [draft, setDraft] = useState("");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const clearedEchoRef = useRef<ClearedEcho | null>(null);
   const [answers, setAnswers] = useState<Record<number, StoredAnswer>>({});
   const [done, setDone] = useState(false);
 
@@ -239,7 +248,7 @@ export default function AudioCoursePlayer({
       const audio = audioRef.current;
       const audioDone =
         !audio || audio.ended || audio.currentTime >= feedback.audioEnd - 0.05;
-      if (audioDone) setFeedback(null);
+      if (audioDone) clearFeedback(feedback);
     }, wait);
     return () => window.clearTimeout(id);
   }, [feedback]);
@@ -264,6 +273,21 @@ export default function AudioCoursePlayer({
         ...(script.seedVersion ? { seedVersion: script.seedVersion } : {}),
       })
     );
+  }
+
+  /** Clear the answer block and suppress the answered echo until the next
+   * segment takes over, so the student answer and the system answer (echo
+   * text + Era line) all vanish at the exact same moment (Kyle QA
+   * 2026-11-27: the echo karaoke used to reappear via englishOnScreen's
+   * gap hold and outlive the answer). */
+  function clearFeedback(current: Feedback) {
+    if (current.spokenSegment) {
+      clearedEchoRef.current = {
+        segment: current.spokenSegment,
+        until: current.handoffAt,
+      };
+    }
+    setFeedback(null);
   }
 
   function pauseFor(index: number) {
@@ -326,6 +350,9 @@ export default function AudioCoursePlayer({
   function onSeek(target: number) {
     const audio = audioRef.current;
     if (!audio || feedback) return;
+    // A seek (any direction) invalidates the echo suppression window - a
+    // backward seek back into the answered echo must show its karaoke again.
+    clearedEchoRef.current = null;
     const current = audio.currentTime;
     if (waitingForAnswer() && target > current + 0.05) return;
     // Teacher auditing their own course seeks freely (no wall, passed prompts
@@ -431,6 +458,11 @@ export default function AudioCoursePlayer({
       model: ref.prompt.expected[0] ?? "",
       until: Date.now() + IPLO_FEEDBACK_HOLD_MS,
       audioEnd,
+      handoffAt: afterSpoken
+        ? afterSpoken.start
+        : spoken
+          ? spoken.end + 0.5
+          : ref.prompt.end,
       withLine: Boolean(spoken),
       spokenSegment: spoken,
     });
@@ -500,34 +532,22 @@ export default function AudioCoursePlayer({
       const openAt = promptInputAt(ref.prompt);
       return time + 0.05 >= openAt && time + 0.02 < ref.prompt.pauseAt;
     }) ?? null;
-  const leadCaption =
-    writing
-      ? null
-      : prompts
-          .map((ref) => {
-            if (skippedRef.current.has(ref.index) || heldRef.current.has(ref.index)) return null;
-            if (answers[ref.index]) return null;
-            const lead = promptLeadText(ref.prompt.spanish);
-            // Kyle QA 2026-11-27 (day 7 1:55): promptInputAt now always returns
-            // prompt.start, so the old `openAt > start + 0.05` guard made this
-            // caption dead code and the stripped repeat lead ("Otra vez")
-            // appeared NOWHERE. Show the lead caption from the segment start
-            // until the lead speech ends (leadEnd, else ~1.2s).
-            const leadUntil = ref.prompt.leadEnd ?? ref.prompt.start + 1.2;
-            if (time + 0.05 < ref.prompt.start || time + 0.02 >= leadUntil) return null;
-            // Repeat leads ("Otra vez") caption just the lead - their question
-            // text strips it, so the caption is the only place the lead shows.
-            // All other leads (Ahora di/dime, question leads) get NO caption:
-            // the prompt card itself opens when the question starts, and a
-            // caption would show the same text twice (Kyle QA 2026-10-15:
-            // "appears briefly before the prompt then appears again in the
-            // prompt. The brief appearance should be deleted.").
-            if (lead) return lead;
-            return null;
-          })
-          .find((lead) => lead != null) ?? null;
-  const screenLine = leadCaption || writing ? null : englishOnScreen(script.segments, time);
-  const caption = leadCaption ?? (screenLine?.kind === "narration" ? subtitleAt(screenLine.segment, time) : null);
+  // Kyle QA 2026-11-27 (day 7 1:55): the separate "Otra vez" lead caption is
+  // GONE - Kyle read it as floating above the question, "not part of the other
+  // sentence", vanishing at a weird time. promptQuestionText now KEEPS the
+  // lead, so the card shows the full sentence and no caption slot is needed.
+  const screenLine = writing ? null : englishOnScreen(script.segments, time);
+  const caption = screenLine?.kind === "narration" ? subtitleAt(screenLine.segment, time) : null;
+  // The answered echo must not outlive the answer block: englishOnScreen's
+  // gap hold used to re-render it after the feedback cleared (Kyle QA
+  // 2026-11-27: "the student answer disappears much sooner than the system
+  // answer"). Suppress it until the next segment takes over.
+  const clearedEcho = clearedEchoRef.current;
+  const englishSuppressed =
+    screenLine?.kind === "english" &&
+    clearedEcho != null &&
+    screenLine.segment === clearedEcho.segment &&
+    time < clearedEcho.until;
   const activePrompt = writing;
   const known = activePrompt ? answers[activePrompt.index] : undefined;
   const showInput = Boolean(activePrompt) && !feedback && !done;
@@ -633,22 +653,6 @@ export default function AudioCoursePlayer({
                 </div>
               ) : showInput && activePrompt ? (
                 <div className="mx-auto w-full max-w-md">
-                  {/* Kyle QA 2026-11-27 (day 7 1:55): repeat-lead prompts strip
-                      "Otra vez" from the question text, but the card now opens
-                      at prompt.start, so the old caption slot (outside the
-                      card) never shows it. Caption the lead INSIDE the card
-                      while the lead speech plays. */}
-                  {(time + 0.02 <
-                    (activePrompt.prompt.leadEnd ??
-                      activePrompt.prompt.start + 1.2)) &&
-                  promptLeadText(activePrompt.prompt.spanish) ? (
-                    <p
-                      className="mb-2 text-center text-body-main text-text-secondary"
-                      lang="es"
-                    >
-                      {promptLeadText(activePrompt.prompt.spanish)}
-                    </p>
-                  ) : null}
                   <p className="text-center font-story text-story-body text-text-primary" lang="es">
                     {promptQuestionText(activePrompt.prompt.spanish)}
                   </p>
@@ -713,7 +717,7 @@ export default function AudioCoursePlayer({
                     <p className="max-w-[18rem] text-center text-body-main text-text-primary" lang="es">
                       {caption}
                     </p>
-                  ) : screenLine?.kind === "english" ? (
+                  ) : screenLine?.kind === "english" && !englishSuppressed ? (
                     <KaraokeLine
                       pieces={karaokePieces(screenLine.segment.text, screenLine.segment.words, time)}
                       lang="en"
@@ -866,8 +870,15 @@ export default function AudioCoursePlayer({
           const now = event.currentTarget.currentTime;
           setTime(now);
           if (feedback) {
-            const audioDone = now >= feedback.audioEnd - 0.05;
-            if (audioDone && Date.now() >= feedback.until) setFeedback(null);
+            // Kyle QA 2026-11-27 (day 7 9:15): while the audio is MOVING the
+            // audio clock is the only authority. Waiting out the 2.5s wall
+            // hold let the answer block linger under the following line's
+            // caption. The wall hold still protects a PAUSED student via the
+            // timeout effect; handoffAt is the hard cap so the block can
+            // never ride over the next segment.
+            if (now >= feedback.audioEnd - 0.05 || now >= feedback.handoffAt - 0.05) {
+              clearFeedback(feedback);
+            }
             return;
           }
           considerPause(now);

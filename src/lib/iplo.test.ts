@@ -353,7 +353,8 @@ test("the question and the input open when the question starts, and the pause wa
   assert.equal(promptLeadText(prompt.spanish), "Otra vez");
   assert.equal(promptLeadText("Ahora di “yo hablo.”"), null);
   assert.equal(promptLeadText("¿Cómo se dice “yo hablo”?"), null);
-  assert.equal(promptQuestionText(prompt.spanish), "¿Cómo se dice ‘hablar’ en inglés?");
+  // Kyle QA 2026-11-27 (day 7 1:55): the lead is KEPT - one sentence on the card.
+  assert.equal(promptQuestionText(prompt.spanish), "Otra vez, ¿Cómo se dice ‘hablar’ en inglés?");
   assert.equal(promptInputAt(prompt), 98.74);
   assert.equal(promptAnswerAt(prompt), 102.41);
   // The card opens at the prompt segment start, not at leadEnd.
@@ -363,37 +364,35 @@ test("the question and the input open when the question starts, and the pause wa
   );
 });
 
-test("promptQuestionText strips the conversational lead on the input screen", () => {
+test("promptQuestionText keeps the conversational lead in the question (Kyle QA 2026-11-27)", () => {
   assert.equal(
     promptQuestionText("Otra vez, ¿Cómo se dice ‘hablar’ en inglés?"),
-    "¿Cómo se dice ‘hablar’ en inglés?"
+    "Otra vez, ¿Cómo se dice ‘hablar’ en inglés?"
   );
   assert.equal(
     promptQuestionText("Otra vez. ¿Cómo se dice \"él habla\"?"),
-    "¿Cómo se dice \"él habla\"?"
+    "Otra vez. ¿Cómo se dice \"él habla\"?"
   );
   assert.equal(promptQuestionText("Ahora di “yo hablo.”"), "Ahora di “yo hablo.”");
   assert.equal(
     promptQuestionText("Ahora dime cómo decir \"yo hablo\"."),
     "Ahora dime cómo decir \"yo hablo\"."
   );
-  assert.equal(promptQuestionText("Dime otra vez. ¿Cómo se dice?"), "¿Cómo se dice?");
+  assert.equal(promptQuestionText("Dime otra vez. ¿Cómo se dice?"), "Dime otra vez. ¿Cómo se dice?");
   assert.equal(promptQuestionText("¿Cómo se dice hablar?"), "¿Cómo se dice hablar?");
   // Whisper lowercases after ¿ - normalize casing for the student
   assert.equal(promptQuestionText("¿cómo se dice hablar?"), "¿Cómo se dice hablar?");
   assert.equal(
     promptQuestionText("otra vez, ¿cómo se dice hablar?"),
-    "¿Cómo se dice hablar?"
+    "Otra vez, ¿cómo se dice hablar?"
   );
-  // "Otra vez" lead is stripped; the instruction verb STAYS on the card
-  // (Kyle QA 2026-10-19: "Pregunta 'blah blah?'" parts are missing "Pregunta")
   assert.equal(
     promptQuestionText("Otra vez, pregunta, “¿él anda todos los días?”"),
-    "Pregunta, “¿él anda todos los días?”"
+    "Otra vez, pregunta, “¿él anda todos los días?”"
   );
   assert.equal(
     promptQuestionText("Otra vez, pregunta, “¿él anda?”."),
-    "Pregunta, “¿él anda?”."
+    "Otra vez, pregunta, “¿él anda?”."
   );
 });
 

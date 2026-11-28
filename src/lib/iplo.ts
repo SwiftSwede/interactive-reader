@@ -520,18 +520,14 @@ export function promptAnswerAt(prompt: IploPrompt): number {
 
 /** Input screen opens with the prompt segment. (Kyle QA: waiting for leadEnd
  * made the question card arrive ~1s after the audio and flashed a bare
- * "Escucha" chip in between.) Repeat prompts ("Otra vez, ¿cómo...?") drop the
- * lead and show the bare question. Whisper transcripts lowercase after ¿
- * ("¿cómo...") - normalize casing here. */
+ * "Escucha" chip in between.) Kyle QA 2026-11-27 (day 7 1:55): the lead
+ * ("Otra vez, ¿cómo se dice...?") is KEPT as part of the sentence - a
+ * stripped lead plus a separate floating caption read as two texts, so
+ * repeat leads now display verbatim with the question. Whisper transcripts
+ * lowercase after ¿ ("¿cómo...") - normalize casing here. */
 export function promptQuestionText(spanish: string): string {
   const trimmed = spanish.trim();
-  // Repeat leads may carry an instruction between lead and question
-  // ("Otra vez, pregunta, "¿él anda?"". Kyle QA 2026-10-19: KEEP the
-  // instruction verb - "Pregunta" belongs on the card; only the "Otra vez"
-  // lead is stripped.)
-  let rest = trimmed
-    .replace(/^(dime otra vez\.|otra vez)[.,;]?\s*/i, "")
-    .trim();
+  const rest = trimmed;
   const quote = /^[“"']/.test(rest) ? rest[0] : "";
   const core = quote ? rest.slice(1).trimStart() : rest;
   if (!core.startsWith("¿")) {
