@@ -442,16 +442,13 @@ export default function AudioCoursePlayer({
           : spoken.end + 0.5
         : ref.prompt.end,
       nextPrompt ? nextPrompt.prompt.start : Infinity,
-      afterSpoken ? afterSpoken.start : Infinity,
-      // Kyle QA 2026-11-27 (day 7 13:16): after a short echo ("What?" 0.5s)
-      // the answer result sat on screen through the full 1s+ silence gap
-      // before the next segment. Clear the answer with the echo's voice
-      // (spoken.end + 0.3) instead of holding it to the handoff. Bar and
-      // karaoke still clear together - the cap only bites when the gap is
-      // longer than 0.3s, so the day-6 "bar vanishes 1-2s before the text"
-      // desync cannot return (max desync 0.3s).
-      spoken ? spoken.end + 0.3 : Infinity
+      afterSpoken ? afterSpoken.start : Infinity
     );
+    // Kyle QA 2026-11-27 (round 4): the answer block (student answer + Era +
+    // echo karaoke) lives until the FOLLOWING AUDIO BEGINS (afterSpoken.start)
+    // - clearing it with the echo's voice left the screen blank for the
+    // silence gap, which Kyle read as awkward. Clearing at the handoff keeps
+    // the screen full and all three elements still vanish at the same instant.
     setFeedback({
       index: ref.index,
       correct,
