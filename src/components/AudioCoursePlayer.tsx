@@ -415,7 +415,15 @@ export default function AudioCoursePlayer({
           : spoken.end + 0.5
         : ref.prompt.end,
       nextPrompt ? nextPrompt.prompt.start : Infinity,
-      afterSpoken ? afterSpoken.start : Infinity
+      afterSpoken ? afterSpoken.start : Infinity,
+      // Kyle QA 2026-11-27 (day 7 13:16): after a short echo ("What?" 0.5s)
+      // the answer result sat on screen through the full 1s+ silence gap
+      // before the next segment. Clear the answer with the echo's voice
+      // (spoken.end + 0.3) instead of holding it to the handoff. Bar and
+      // karaoke still clear together - the cap only bites when the gap is
+      // longer than 0.3s, so the day-6 "bar vanishes 1-2s before the text"
+      // desync cannot return (max desync 0.3s).
+      spoken ? spoken.end + 0.3 : Infinity
     );
     setFeedback({
       index: ref.index,
@@ -500,9 +508,13 @@ export default function AudioCoursePlayer({
             if (skippedRef.current.has(ref.index) || heldRef.current.has(ref.index)) return null;
             if (answers[ref.index]) return null;
             const lead = promptLeadText(ref.prompt.spanish);
-            const openAt = promptInputAt(ref.prompt);
-            if (openAt <= ref.prompt.start + 0.05) return null;
-            if (time + 0.05 < ref.prompt.start || time + 0.02 >= openAt) return null;
+            // Kyle QA 2026-11-27 (day 7 1:55): promptInputAt now always returns
+            // prompt.start, so the old `openAt > start + 0.05` guard made this
+            // caption dead code and the stripped repeat lead ("Otra vez")
+            // appeared NOWHERE. Show the lead caption from the segment start
+            // until the lead speech ends (leadEnd, else ~1.2s).
+            const leadUntil = ref.prompt.leadEnd ?? ref.prompt.start + 1.2;
+            if (time + 0.05 < ref.prompt.start || time + 0.02 >= leadUntil) return null;
             // Repeat leads ("Otra vez") caption just the lead - their question
             // text strips it, so the caption is the only place the lead shows.
             // All other leads (Ahora di/dime, question leads) get NO caption:
@@ -621,6 +633,22 @@ export default function AudioCoursePlayer({
                 </div>
               ) : showInput && activePrompt ? (
                 <div className="mx-auto w-full max-w-md">
+                  {/* Kyle QA 2026-11-27 (day 7 1:55): repeat-lead prompts strip
+                      "Otra vez" from the question text, but the card now opens
+                      at prompt.start, so the old caption slot (outside the
+                      card) never shows it. Caption the lead INSIDE the card
+                      while the lead speech plays. */}
+                  {(time + 0.02 <
+                    (activePrompt.prompt.leadEnd ??
+                      activePrompt.prompt.start + 1.2)) &&
+                  promptLeadText(activePrompt.prompt.spanish) ? (
+                    <p
+                      className="mb-2 text-center text-body-main text-text-secondary"
+                      lang="es"
+                    >
+                      {promptLeadText(activePrompt.prompt.spanish)}
+                    </p>
+                  ) : null}
                   <p className="text-center font-story text-story-body text-text-primary" lang="es">
                     {promptQuestionText(activePrompt.prompt.spanish)}
                   </p>
