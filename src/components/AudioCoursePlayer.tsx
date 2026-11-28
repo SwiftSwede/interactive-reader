@@ -178,6 +178,16 @@ export default function AudioCoursePlayer({
   // pause (Kyle QA 2026-10-31: "appears, disappears and reappears").
   const considerPauseRef = useRef(considerPause);
   considerPauseRef.current = considerPause;
+  // Kyle QA 2026-11-27 (day 7 5:43 / 12:57): the feedback clear rode the ~4Hz
+  // onTimeUpdate clock, so it could land up to 250ms LATE - at spots where the
+  // following explanation caption starts immediately (first word at the
+  // segment start) the answer block briefly bled under the explanation text.
+  // The clear must be frame-accurate like everything else: run it in the rAF
+  // tick too.
+  const feedbackRef = useRef<Feedback | null>(null);
+  feedbackRef.current = feedback;
+  const clearFeedbackRef = useRef(clearFeedback);
+  clearFeedbackRef.current = clearFeedback;
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
@@ -186,6 +196,13 @@ export default function AudioCoursePlayer({
       const audio = audioRef.current;
       if (audio) {
         const now = audio.currentTime;
+        const current = feedbackRef.current;
+        if (
+          current &&
+          (now >= current.audioEnd - 0.05 || now >= current.handoffAt - 0.05)
+        ) {
+          clearFeedbackRef.current(current);
+        }
         considerPauseRef.current(now);
         // Update every frame: the old 0.05s gate let the karaoke highlight
         // trail the audio by up to 50ms every frame (Kyle QA: audio ahead of
