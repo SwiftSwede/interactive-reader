@@ -21,6 +21,8 @@ const DAY_FILES: Record<string, { file: string; duration: number }> = {
   "6": { file: "/audio/iplo/day-6.m4a", duration: 1059.77 },
   // Unfilled final take; segments are on the unfilled timeline.
   "7": { file: "/audio/iplo/day-7.m4a", duration: 1155.0 },
+  // Unfilled final take; segments are on the unfilled timeline.
+  "8": { file: "/audio/iplo/day-8.m4a", duration: 1123.22 },
 };
 
 export default async function Page({

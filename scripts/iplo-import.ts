@@ -28,6 +28,7 @@ const GRAMMAR_BY_DAY: Record<number, string> = {
   5: "third_person_singular",
   6: "food",
   7: "to_sell",
+  8: "to_live_locations",
 };
 
 function onlyDay(): number {

@@ -1,0 +1,8059 @@
+{
+ "lesson": 8,
+ "segments": [
+  {
+   "t": "narration",
+   "start": 7.18,
+   "end": 35.68,
+   "lines": [
+    "Bienvenidos a la lección 8. Repasemos primero la lección 7. En el siguiente ejercicio, tomarás el papel de solo la mujer. Esté seguro de responder antes y después. Así reforzarás tu inglés y seguirás avanzando más rápido. Imagínate que estás comprando fruta en un ‘fruit stand’ (puesto de frutas) en un ‘farmer's market’ (mercado agricultor). Estás conversando con el ‘seller’ o el vendedor"
+   ],
+   "words": [
+    {
+     "w": "bienvenidos",
+     "start": 7.53,
+     "end": 8.49
+    },
+    {
+     "w": "a",
+     "start": 8.18,
+     "end": 8.38
+    },
+    {
+     "w": "la",
+     "start": 8.38,
+     "end": 8.48
+    },
+    {
+     "w": "leccion",
+     "start": 8.48,
+     "end": 8.96
+    },
+    {
+     "w": "8",
+     "start": 9.44,
+     "end": 9.96
+    },
+    {
+     "w": "repasemos",
+     "start": 10.38,
+     "end": 11.34
+    },
+    {
+     "w": "primero",
+     "start": 11.34,
+     "end": 11.84
+    },
+    {
+     "w": "la",
+     "start": 12.12,
+     "end": 12.5
+    },
+    {
+     "w": "leccion",
+     "start": 12.22,
+     "end": 12.64
+    },
+    {
+     "w": "7",
+     "start": 12.64,
+     "end": 13.04
+    },
+    {
+     "w": "en",
+     "start": 13.54,
+     "end": 14.02
+    },
+    {
+     "w": "el",
+     "start": 14.02,
+     "end": 14.18
+    },
+    {
+     "w": "siguiente",
+     "start": 14.18,
+     "end": 14.74
+    },
+    {
+     "w": "ejercicio",
+     "start": 14.74,
+     "end": 15.62
+    },
+    {
+     "w": "tomaras",
+     "start": 15.62,
+     "end": 16.5
+    },
+    {
+     "w": "el",
+     "start": 16.5,
+     "end": 16.62
+    },
+    {
+     "w": "papel",
+     "start": 16.86,
+     "end": 17.18
+    },
+    {
+     "w": "de",
+     "start": 16.94,
+     "end": 17.32
+    },
+    {
+     "w": "solo",
+     "start": 17.32,
+     "end": 17.86
+    },
+    {
+     "w": "la",
+     "start": 17.86,
+     "end": 18.02
+    },
+    {
+     "w": "mujer",
+     "start": 18.02,
+     "end": 18.38
+    },
+    {
+     "w": "este",
+     "start": 18.4,
+     "end": 18.99
+    },
+    {
+     "w": "seguro",
+     "start": 19.62,
+     "end": 19.96
+    },
+    {
+     "w": "de",
+     "start": 19.96,
+     "end": 20.2
+    },
+    {
+     "w": "responder",
+     "start": 20.2,
+     "end": 21.0
+    },
+    {
+     "w": "antes",
+     "start": 21.44,
+     "end": 22.2
+    },
+    {
+     "w": "y",
+     "start": 21.76,
+     "end": 22.78
+    },
+    {
+     "w": "despues",
+     "start": 22.78,
+     "end": 23.12
+    },
+    {
+     "w": "asi",
+     "start": 23.12,
+     "end": 24.38
+    },
+    {
+     "w": "reforzaras",
+     "start": 24.98,
+     "end": 26.3
+    },
+    {
+     "w": "tu",
+     "start": 26.02,
+     "end": 26.18
+    },
+    {
+     "w": "ingles",
+     "start": 26.18,
+     "end": 26.52
+    },
+    {
+     "w": "y",
+     "start": 26.52,
+     "end": 27.3
+    },
+    {
+     "w": "seguiras",
+     "start": 27.3,
+     "end": 28.14
+    },
+    {
+     "w": "avanzando",
+     "start": 28.14,
+     "end": 28.86
+    },
+    {
+     "w": "mas",
+     "start": 28.86,
+     "end": 29.16
+    },
+    {
+     "w": "rapido",
+     "start": 29.16,
+     "end": 29.74
+    },
+    {
+     "w": "imaginate",
+     "start": 30.5,
+     "end": 31.42
+    },
+    {
+     "w": "que",
+     "start": 31.12,
+     "end": 31.36
+    },
+    {
+     "w": "estas",
+     "start": 31.36,
+     "end": 31.7
+    },
+    {
+     "w": "comprando",
+     "start": 31.7,
+     "end": 32.2
+    },
+    {
+     "w": "fruta",
+     "start": 32.2,
+     "end": 32.66
+    },
+    {
+     "w": "en",
+     "start": 32.66,
+     "end": 33.36
+    },
+    {
+     "w": "un",
+     "start": 33.36,
+     "end": 33.64
+    },
+    {
+     "w": "fruit",
+     "start": 33.64,
+     "end": 34.1
+    },
+    {
+     "w": "stand",
+     "start": 34.34,
+     "end": 34.88
+    },
+    {
+     "w": "puesto",
+     "start": 35.02,
+     "end": 35.54
+    },
+    {
+     "w": "de",
+     "start": 35.54,
+     "end": 35.68
+    },
+    {
+     "w": "frutas",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "en",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "un",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "farmers",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "market",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "mercado",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "agricultor",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "estas",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "conversando",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "con",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "el",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "seller",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "o",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "el",
+     "start": 35.68,
+     "end": 35.68
+    },
+    {
+     "w": "vendedor",
+     "start": 35.68,
+     "end": 35.68
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 45.64,
+   "pauseAt": 47.92,
+   "spanish": "Pregunta “¿Qué vendes?”",
+   "expected": [
+    "What do you sell?",
+    "I sell fruit."
+   ],
+   "end": 49.76
+  },
+  {
+   "t": "english",
+   "start": 49.56,
+   "end": 51.2,
+   "text": "What do you sell?",
+   "words": [
+    {
+     "w": "what",
+     "start": 49.56,
+     "end": 50.56
+    },
+    {
+     "w": "do",
+     "start": 50.56,
+     "end": 50.68
+    },
+    {
+     "w": "you",
+     "start": 50.68,
+     "end": 50.82
+    },
+    {
+     "w": "sell",
+     "start": 50.82,
+     "end": 51.2
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 53.34,
+   "end": 54.98,
+   "text": "I sell fruit.",
+   "words": [
+    {
+     "w": "i",
+     "start": 53.34,
+     "end": 54.16
+    },
+    {
+     "w": "sell",
+     "start": 54.16,
+     "end": 54.5
+    },
+    {
+     "w": "fruit",
+     "start": 54.5,
+     "end": 54.98
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 55.7,
+   "end": 61.76,
+   "lines": [
+    "No estás seguro si lo escuchaste",
+    "bien pregunta otra vez, “¿qué vendes?”"
+   ],
+   "words": [
+    {
+     "w": "no",
+     "start": 55.76,
+     "end": 56.48
+    },
+    {
+     "w": "estas",
+     "start": 56.48,
+     "end": 56.72
+    },
+    {
+     "w": "seguro",
+     "start": 56.72,
+     "end": 57.08
+    },
+    {
+     "w": "si",
+     "start": 57.08,
+     "end": 57.44
+    },
+    {
+     "w": "lo",
+     "start": 57.44,
+     "end": 57.96
+    },
+    {
+     "w": "escuchaste",
+     "start": 57.96,
+     "end": 58.66
+    },
+    {
+     "w": "bien",
+     "start": 58.66,
+     "end": 58.98
+    },
+    {
+     "w": "pregunta",
+     "start": 59.58,
+     "end": 60.24
+    },
+    {
+     "w": "otra",
+     "start": 59.96,
+     "end": 60.16
+    },
+    {
+     "w": "vez",
+     "start": 60.16,
+     "end": 60.46
+    },
+    {
+     "w": "que",
+     "start": 61.18,
+     "end": 61.74
+    },
+    {
+     "w": "vendes",
+     "start": 61.28,
+     "end": 61.76
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 64.72,
+   "end": 66.48,
+   "text": "What do you sell?",
+   "words": [
+    {
+     "w": "what",
+     "start": 64.72,
+     "end": 65.8
+    },
+    {
+     "w": "do",
+     "start": 65.8,
+     "end": 65.96
+    },
+    {
+     "w": "you",
+     "start": 65.96,
+     "end": 66.1
+    },
+    {
+     "w": "sell",
+     "start": 66.1,
+     "end": 66.48
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 68.98,
+   "end": 70.54,
+   "text": "I sell fruit.",
+   "words": [
+    {
+     "w": "i",
+     "start": 68.98,
+     "end": 69.76
+    },
+    {
+     "w": "sell",
+     "start": 69.76,
+     "end": 70.12
+    },
+    {
+     "w": "fruit",
+     "start": 70.12,
+     "end": 70.54
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 71.1,
+   "end": 76.94,
+   "lines": [
+    "Aún no estás seguro si lo escuchaste",
+    "bien pregunta “¿vendes frutas?”"
+   ],
+   "words": [
+    {
+     "w": "aun",
+     "start": 70.34,
+     "end": 72.0
+    },
+    {
+     "w": "no",
+     "start": 72.0,
+     "end": 72.14
+    },
+    {
+     "w": "estas",
+     "start": 72.34,
+     "end": 72.6
+    },
+    {
+     "w": "seguro",
+     "start": 72.4,
+     "end": 72.92
+    },
+    {
+     "w": "si",
+     "start": 72.92,
+     "end": 73.18
+    },
+    {
+     "w": "lo",
+     "start": 73.18,
+     "end": 73.32
+    },
+    {
+     "w": "escuchaste",
+     "start": 73.32,
+     "end": 73.94
+    },
+    {
+     "w": "bien",
+     "start": 73.94,
+     "end": 74.26
+    },
+    {
+     "w": "pregunta",
+     "start": 74.56,
+     "end": 75.14
+    },
+    {
+     "w": "vendes",
+     "start": 75.98,
+     "end": 76.76
+    },
+    {
+     "w": "frutas",
+     "start": 76.42,
+     "end": 76.94
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 79.84,
+   "end": 81.62,
+   "text": "Do you sell fruit?",
+   "words": [
+    {
+     "w": "do",
+     "start": 79.84,
+     "end": 80.92
+    },
+    {
+     "w": "you",
+     "start": 80.92,
+     "end": 81.1
+    },
+    {
+     "w": "sell",
+     "start": 81.1,
+     "end": 81.26
+    },
+    {
+     "w": "fruit",
+     "start": 81.26,
+     "end": 81.62
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 85.71,
+   "end": 86.96,
+   "text": "Yes, I sell fruit.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 85.71,
+     "end": 86.35
+    },
+    {
+     "w": "i",
+     "start": 86.3,
+     "end": 86.38
+    },
+    {
+     "w": "sell",
+     "start": 86.38,
+     "end": 86.64
+    },
+    {
+     "w": "fruit",
+     "start": 86.64,
+     "end": 86.96
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 87.56,
+   "pauseAt": 90.4,
+   "spanish": "Pregunta “¿vendes manzanas?”",
+   "expected": [
+    "Do you sell apples?"
+   ],
+   "end": 93.06
+  },
+  {
+   "t": "english",
+   "start": 93.46,
+   "end": 94.82,
+   "text": "Do you sell apples?",
+   "words": [
+    {
+     "w": "do",
+     "start": 93.46,
+     "end": 94.06
+    },
+    {
+     "w": "you",
+     "start": 94.06,
+     "end": 94.2
+    },
+    {
+     "w": "sell",
+     "start": 94.2,
+     "end": 94.38
+    },
+    {
+     "w": "apples",
+     "start": 94.38,
+     "end": 94.82
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 98.48,
+   "end": 106.68,
+   "lines": [
+    "Después de pensar, decides que deberías dirigirte a este caballero ‘gentleman’ diciendo “señor”"
+   ],
+   "words": [
+    {
+     "w": "despues",
+     "start": 98.48,
+     "end": 99.48
+    },
+    {
+     "w": "de",
+     "start": 99.48,
+     "end": 99.68
+    },
+    {
+     "w": "pensar",
+     "start": 99.68,
+     "end": 100.18
+    },
+    {
+     "w": "decides",
+     "start": 100.42,
+     "end": 100.92
+    },
+    {
+     "w": "que",
+     "start": 100.92,
+     "end": 101.22
+    },
+    {
+     "w": "deberias",
+     "start": 101.22,
+     "end": 101.86
+    },
+    {
+     "w": "dirigirte",
+     "start": 101.86,
+     "end": 103.0
+    },
+    {
+     "w": "a",
+     "start": 103.0,
+     "end": 103.14
+    },
+    {
+     "w": "este",
+     "start": 103.14,
+     "end": 103.36
+    },
+    {
+     "w": "caballero",
+     "start": 103.36,
+     "end": 103.98
+    },
+    {
+     "w": "gentleman",
+     "start": 104.14,
+     "end": 105.14
+    },
+    {
+     "w": "diciendo",
+     "start": 105.94,
+     "end": 106.82
+    },
+    {
+     "w": "senor",
+     "start": 107.08,
+     "end": 107.58
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 106.68,
+   "pauseAt": 109.86,
+   "spanish": "Pregunta “señor, ¿vendes manzanas?”",
+   "expected": [
+    "Sir, do you sell apples?",
+    "Yes, I sell apples."
+   ],
+   "end": 113.72
+  },
+  {
+   "t": "english",
+   "start": 113.52,
+   "end": 115.92,
+   "text": "Sir, do you sell apples?",
+   "words": [
+    {
+     "w": "sir",
+     "start": 113.52,
+     "end": 114.6
+    },
+    {
+     "w": "do",
+     "start": 114.94,
+     "end": 115.04
+    },
+    {
+     "w": "you",
+     "start": 115.04,
+     "end": 115.22
+    },
+    {
+     "w": "sell",
+     "start": 115.22,
+     "end": 115.52
+    },
+    {
+     "w": "apples",
+     "start": 115.52,
+     "end": 115.92
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 120.62,
+   "end": 122.54,
+   "text": "Yes, I sell apples.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 120.62,
+     "end": 121.38
+    },
+    {
+     "w": "i",
+     "start": 121.74,
+     "end": 121.84
+    },
+    {
+     "w": "sell",
+     "start": 121.84,
+     "end": 122.12
+    },
+    {
+     "w": "apples",
+     "start": 122.12,
+     "end": 122.54
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 123.42,
+   "pauseAt": 128.78,
+   "spanish": "Ahora pregunta “señor, ¿vendes manzanas todos los días?”",
+   "expected": [
+    "Sir, do you sell apples every day?",
+    "Yes, I sell apples every day."
+   ],
+   "end": 133.1
+  },
+  {
+   "t": "english",
+   "start": 132.9,
+   "end": 135.64,
+   "text": "Sir, do you sell apples every day?",
+   "words": [
+    {
+     "w": "sir",
+     "start": 132.9,
+     "end": 133.82
+    },
+    {
+     "w": "do",
+     "start": 134.1,
+     "end": 134.2
+    },
+    {
+     "w": "you",
+     "start": 134.2,
+     "end": 134.32
+    },
+    {
+     "w": "sell",
+     "start": 134.32,
+     "end": 134.56
+    },
+    {
+     "w": "apples",
+     "start": 134.56,
+     "end": 134.96
+    },
+    {
+     "w": "every",
+     "start": 135.12,
+     "end": 135.48
+    },
+    {
+     "w": "day",
+     "start": 135.32,
+     "end": 135.64
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 140.28,
+   "end": 142.78,
+   "text": "Yes, I sell apples every day.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 140.28,
+     "end": 141.0
+    },
+    {
+     "w": "i",
+     "start": 141.34,
+     "end": 141.46
+    },
+    {
+     "w": "sell",
+     "start": 141.46,
+     "end": 141.84
+    },
+    {
+     "w": "apples",
+     "start": 141.84,
+     "end": 142.2
+    },
+    {
+     "w": "every",
+     "start": 142.2,
+     "end": 142.5
+    },
+    {
+     "w": "day",
+     "start": 142.5,
+     "end": 142.78
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 143.74,
+   "end": 148.9,
+   "lines": [
+    "Hablando con otro vendedor ‘seller’ en otro puesto de frutas ‘fruit stand’"
+   ],
+   "words": [
+    {
+     "w": "hablando",
+     "start": 143.73,
+     "end": 144.45
+    },
+    {
+     "w": "con",
+     "start": 144.06,
+     "end": 144.3
+    },
+    {
+     "w": "otro",
+     "start": 144.3,
+     "end": 144.66
+    },
+    {
+     "w": "vendedor",
+     "start": 144.66,
+     "end": 145.28
+    },
+    {
+     "w": "seller",
+     "start": 145.76,
+     "end": 146.46
+    },
+    {
+     "w": "en",
+     "start": 146.58,
+     "end": 146.88
+    },
+    {
+     "w": "otro",
+     "start": 146.7,
+     "end": 147.08
+    },
+    {
+     "w": "puesto",
+     "start": 147.08,
+     "end": 147.46
+    },
+    {
+     "w": "de",
+     "start": 147.46,
+     "end": 147.62
+    },
+    {
+     "w": "frutas",
+     "start": 147.62,
+     "end": 148.08
+    },
+    {
+     "w": "fruit",
+     "start": 148.42,
+     "end": 148.58
+    },
+    {
+     "w": "stand",
+     "start": 148.58,
+     "end": 148.9
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 149.28,
+   "pauseAt": 152.12,
+   "spanish": "pregunta “¿él vende naranjas?”",
+   "expected": [
+    "Does he sell oranges?",
+    "No, he doesn't sell oranges."
+   ],
+   "end": 155.34
+  },
+  {
+   "t": "english",
+   "start": 155.14,
+   "end": 156.88,
+   "text": "Does he sell oranges?",
+   "words": [
+    {
+     "w": "does",
+     "start": 155.14,
+     "end": 156.1
+    },
+    {
+     "w": "he",
+     "start": 156.1,
+     "end": 156.26
+    },
+    {
+     "w": "sell",
+     "start": 156.26,
+     "end": 156.48
+    },
+    {
+     "w": "oranges",
+     "start": 156.48,
+     "end": 156.88
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 160.78,
+   "end": 163.2,
+   "text": "No, he doesn't sell oranges.",
+   "words": [
+    {
+     "w": "no",
+     "start": 160.78,
+     "end": 161.62
+    },
+    {
+     "w": "he",
+     "start": 161.9,
+     "end": 162.06
+    },
+    {
+     "w": "doesnt",
+     "start": 162.06,
+     "end": 162.52
+    },
+    {
+     "w": "sell",
+     "start": 162.52,
+     "end": 162.72
+    },
+    {
+     "w": "oranges",
+     "start": 162.72,
+     "end": 163.2
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 165.08,
+   "end": 168.7,
+   "lines": [
+    "Refiriéndote a una vendedora de otro puesto"
+   ],
+   "words": [
+    {
+     "w": "refiriendote",
+     "start": 165.02,
+     "end": 165.82
+    },
+    {
+     "w": "a",
+     "start": 165.82,
+     "end": 166.04
+    },
+    {
+     "w": "una",
+     "start": 166.04,
+     "end": 166.24
+    },
+    {
+     "w": "vendedora",
+     "start": 166.24,
+     "end": 167.36
+    },
+    {
+     "w": "de",
+     "start": 167.36,
+     "end": 167.62
+    },
+    {
+     "w": "otro",
+     "start": 167.62,
+     "end": 168.02
+    },
+    {
+     "w": "puesto",
+     "start": 168.42,
+     "end": 168.86
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 168.7,
+   "pauseAt": 171.96,
+   "spanish": "pregunta “¿ella vende naranjas?”",
+   "expected": [
+    "Does she sell oranges?",
+    "Yes, she sells oranges.",
+    "But she doesn’t sell apples.",
+    "I sell apples every day."
+   ],
+   "end": 174.78
+  },
+  {
+   "t": "english",
+   "start": 174.58,
+   "end": 176.4,
+   "text": "Does she sell oranges?",
+   "words": [
+    {
+     "w": "does",
+     "start": 174.58,
+     "end": 175.54
+    },
+    {
+     "w": "she",
+     "start": 175.54,
+     "end": 175.78
+    },
+    {
+     "w": "sell",
+     "start": 175.78,
+     "end": 176.04
+    },
+    {
+     "w": "oranges",
+     "start": 176.04,
+     "end": 176.4
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 179.86,
+   "end": 187.14,
+   "text": "Yes, she sells oranges. But she doesn’t sell apples. I sell apples every day.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 179.86,
+     "end": 180.7
+    },
+    {
+     "w": "she",
+     "start": 181.18,
+     "end": 181.56
+    },
+    {
+     "w": "sells",
+     "start": 181.56,
+     "end": 181.98
+    },
+    {
+     "w": "oranges",
+     "start": 181.98,
+     "end": 182.42
+    },
+    {
+     "w": "but",
+     "start": 182.9,
+     "end": 183.32
+    },
+    {
+     "w": "she",
+     "start": 183.12,
+     "end": 183.5
+    },
+    {
+     "w": "doesnt",
+     "start": 183.5,
+     "end": 183.98
+    },
+    {
+     "w": "sell",
+     "start": 183.98,
+     "end": 184.22
+    },
+    {
+     "w": "apples",
+     "start": 184.22,
+     "end": 184.66
+    },
+    {
+     "w": "i",
+     "start": 185.38,
+     "end": 186.08
+    },
+    {
+     "w": "sell",
+     "start": 185.58,
+     "end": 185.9
+    },
+    {
+     "w": "apples",
+     "start": 185.9,
+     "end": 186.46
+    },
+    {
+     "w": "every",
+     "start": 186.46,
+     "end": 186.8
+    },
+    {
+     "w": "day",
+     "start": 186.8,
+     "end": 187.14
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 188.34,
+   "end": 193.5,
+   "lines": [
+    "Refiriéndote a otros ‘sellers’ en otro ‘fruit stand’"
+   ],
+   "words": [
+    {
+     "w": "refiriendote",
+     "start": 188.28,
+     "end": 189.18
+    },
+    {
+     "w": "a",
+     "start": 189.62,
+     "end": 190.18
+    },
+    {
+     "w": "otros",
+     "start": 189.74,
+     "end": 190.16
+    },
+    {
+     "w": "sellers",
+     "start": 190.16,
+     "end": 191.22
+    },
+    {
+     "w": "en",
+     "start": 191.22,
+     "end": 191.88
+    },
+    {
+     "w": "otro",
+     "start": 191.88,
+     "end": 192.26
+    },
+    {
+     "w": "fruit",
+     "start": 192.26,
+     "end": 193.06
+    },
+    {
+     "w": "stand",
+     "start": 193.06,
+     "end": 193.5
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 193.8,
+   "pauseAt": 196.84,
+   "spanish": "pregunta “¿ellos venden bananos?”",
+   "expected": [
+    "Do they sell bananas?",
+    "No, they don’t sell bananas.",
+    "But we sell bananas."
+   ],
+   "end": 198.64
+  },
+  {
+   "t": "english",
+   "start": 198.44,
+   "end": 200.36,
+   "text": "Do they sell bananas?",
+   "words": [
+    {
+     "w": "do",
+     "start": 198.44,
+     "end": 199.5
+    },
+    {
+     "w": "they",
+     "start": 199.5,
+     "end": 199.7
+    },
+    {
+     "w": "sell",
+     "start": 199.7,
+     "end": 199.94
+    },
+    {
+     "w": "bananas",
+     "start": 199.94,
+     "end": 200.36
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 203.59,
+   "end": 207.22,
+   "text": "No, they don’t sell bananas. But we sell bananas.",
+   "words": [
+    {
+     "w": "no",
+     "start": 203.59,
+     "end": 204.23
+    },
+    {
+     "w": "they",
+     "start": 204.16,
+     "end": 204.34
+    },
+    {
+     "w": "dont",
+     "start": 204.34,
+     "end": 204.62
+    },
+    {
+     "w": "sell",
+     "start": 204.62,
+     "end": 204.82
+    },
+    {
+     "w": "bananas",
+     "start": 204.82,
+     "end": 205.32
+    },
+    {
+     "w": "but",
+     "start": 205.8,
+     "end": 206.34
+    },
+    {
+     "w": "we",
+     "start": 206.14,
+     "end": 206.52
+    },
+    {
+     "w": "sell",
+     "start": 206.52,
+     "end": 206.74
+    },
+    {
+     "w": "bananas",
+     "start": 206.74,
+     "end": 207.22
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 207.66,
+   "pauseAt": 211.7,
+   "spanish": "Otra vez, pregunta “¿ellos venden bananos?”",
+   "expected": [
+    "Do they sell bananas?",
+    "No, they don’t sell bananas.",
+    "But I sell bananas."
+   ],
+   "end": 214.08,
+   "leadEnd": 208.56
+  },
+  {
+   "t": "english",
+   "start": 213.88,
+   "end": 215.74,
+   "text": "Do they sell bananas?",
+   "words": [
+    {
+     "w": "do",
+     "start": 213.88,
+     "end": 214.88
+    },
+    {
+     "w": "they",
+     "start": 214.88,
+     "end": 215.08
+    },
+    {
+     "w": "sell",
+     "start": 215.08,
+     "end": 215.3
+    },
+    {
+     "w": "bananas",
+     "start": 215.3,
+     "end": 215.74
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 219.0,
+   "end": 223.64,
+   "text": "No, they don’t sell bananas. But I sell bananas.",
+   "words": [
+    {
+     "w": "no",
+     "start": 219.0,
+     "end": 219.84
+    },
+    {
+     "w": "they",
+     "start": 220.2,
+     "end": 220.62
+    },
+    {
+     "w": "dont",
+     "start": 220.62,
+     "end": 220.86
+    },
+    {
+     "w": "sell",
+     "start": 220.86,
+     "end": 221.02
+    },
+    {
+     "w": "bananas",
+     "start": 221.02,
+     "end": 221.44
+    },
+    {
+     "w": "but",
+     "start": 222.36,
+     "end": 223.0
+    },
+    {
+     "w": "i",
+     "start": 222.64,
+     "end": 222.96
+    },
+    {
+     "w": "sell",
+     "start": 222.96,
+     "end": 223.16
+    },
+    {
+     "w": "bananas",
+     "start": 223.16,
+     "end": 223.64
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 224.58,
+   "pauseAt": 227.84,
+   "spanish": "Ahora pregunta “¿ustedes venden fresas?”",
+   "expected": [
+    "Do you guys sell strawberries?",
+    "Yes, we sell strawberries."
+   ],
+   "end": 229.54
+  },
+  {
+   "t": "english",
+   "start": 229.34,
+   "end": 231.42,
+   "text": "Do you guys sell strawberries?",
+   "words": [
+    {
+     "w": "do",
+     "start": 229.34,
+     "end": 230.3
+    },
+    {
+     "w": "you",
+     "start": 230.3,
+     "end": 230.46
+    },
+    {
+     "w": "guys",
+     "start": 230.46,
+     "end": 230.64
+    },
+    {
+     "w": "sell",
+     "start": 230.64,
+     "end": 230.88
+    },
+    {
+     "w": "strawberries",
+     "start": 230.88,
+     "end": 231.42
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 233.96,
+   "end": 236.26,
+   "text": "Yes, we sell strawberries.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 233.96,
+     "end": 234.72
+    },
+    {
+     "w": "we",
+     "start": 235.16,
+     "end": 235.48
+    },
+    {
+     "w": "sell",
+     "start": 235.48,
+     "end": 235.76
+    },
+    {
+     "w": "strawberries",
+     "start": 235.76,
+     "end": 236.26
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 237.12,
+   "pauseAt": 241.34,
+   "spanish": "Ahora pregunta “¿ustedes venden fresas por las mañanas?”",
+   "expected": [
+    "Do you guys sell strawberries in the mornings?",
+    "No, we don’t sell strawberries in the mornings.",
+    "But we sell strawberries in the afternoons."
+   ],
+   "end": 244.54
+  },
+  {
+   "t": "english",
+   "start": 244.34,
+   "end": 247.2,
+   "text": "Do you guys sell strawberries in the mornings?",
+   "words": [
+    {
+     "w": "do",
+     "start": 244.34,
+     "end": 245.3
+    },
+    {
+     "w": "you",
+     "start": 245.3,
+     "end": 245.44
+    },
+    {
+     "w": "guys",
+     "start": 245.44,
+     "end": 245.62
+    },
+    {
+     "w": "sell",
+     "start": 245.62,
+     "end": 245.88
+    },
+    {
+     "w": "strawberries",
+     "start": 246.04,
+     "end": 246.58
+    },
+    {
+     "w": "in",
+     "start": 246.42,
+     "end": 246.74
+    },
+    {
+     "w": "the",
+     "start": 246.74,
+     "end": 246.82
+    },
+    {
+     "w": "mornings",
+     "start": 246.82,
+     "end": 247.2
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 251.49,
+   "end": 257.68,
+   "text": "No, we don’t sell strawberries in the mornings. But we sell strawberries in the afternoons.",
+   "words": [
+    {
+     "w": "no",
+     "start": 251.49,
+     "end": 252.21
+    },
+    {
+     "w": "we",
+     "start": 252.29,
+     "end": 252.55
+    },
+    {
+     "w": "dont",
+     "start": 252.4,
+     "end": 252.7
+    },
+    {
+     "w": "sell",
+     "start": 252.7,
+     "end": 252.98
+    },
+    {
+     "w": "strawberries",
+     "start": 252.98,
+     "end": 253.62
+    },
+    {
+     "w": "in",
+     "start": 253.62,
+     "end": 253.88
+    },
+    {
+     "w": "the",
+     "start": 253.88,
+     "end": 253.98
+    },
+    {
+     "w": "mornings",
+     "start": 253.98,
+     "end": 254.4
+    },
+    {
+     "w": "but",
+     "start": 254.76,
+     "end": 255.2
+    },
+    {
+     "w": "we",
+     "start": 255.2,
+     "end": 255.58
+    },
+    {
+     "w": "sell",
+     "start": 255.58,
+     "end": 255.88
+    },
+    {
+     "w": "strawberries",
+     "start": 255.88,
+     "end": 256.44
+    },
+    {
+     "w": "in",
+     "start": 256.44,
+     "end": 256.68
+    },
+    {
+     "w": "the",
+     "start": 256.68,
+     "end": 256.8
+    },
+    {
+     "w": "afternoons",
+     "start": 256.8,
+     "end": 257.68
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 258.98,
+   "pauseAt": 262.34,
+   "spanish": "Ahora pregunta “¿ustedes venden cerezas?”",
+   "expected": [
+    "Do you guys sell cherries?",
+    "Yes, we sell cherries.",
+    "We sell cherries every day."
+   ],
+   "end": 265.26
+  },
+  {
+   "t": "english",
+   "start": 265.06,
+   "end": 267.26,
+   "text": "Do you guys sell cherries?",
+   "words": [
+    {
+     "w": "do",
+     "start": 265.06,
+     "end": 266.02
+    },
+    {
+     "w": "you",
+     "start": 266.02,
+     "end": 266.16
+    },
+    {
+     "w": "guys",
+     "start": 266.16,
+     "end": 266.36
+    },
+    {
+     "w": "sell",
+     "start": 266.36,
+     "end": 266.64
+    },
+    {
+     "w": "cherries",
+     "start": 266.64,
+     "end": 267.26
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 271.14,
+   "end": 275.6,
+   "text": "Yes, we sell cherries. We sell cherries every day.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 271.14,
+     "end": 271.9
+    },
+    {
+     "w": "we",
+     "start": 272.42,
+     "end": 272.64
+    },
+    {
+     "w": "sell",
+     "start": 272.64,
+     "end": 273.1
+    },
+    {
+     "w": "cherries",
+     "start": 273.1,
+     "end": 273.7
+    },
+    {
+     "w": "we",
+     "start": 274.06,
+     "end": 274.32
+    },
+    {
+     "w": "sell",
+     "start": 274.16,
+     "end": 274.5
+    },
+    {
+     "w": "cherries",
+     "start": 274.5,
+     "end": 275.1
+    },
+    {
+     "w": "every",
+     "start": 275.1,
+     "end": 275.34
+    },
+    {
+     "w": "day",
+     "start": 275.34,
+     "end": 275.6
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 276.62,
+   "pauseAt": 280.26,
+   "spanish": "Ahora pregunta “¿ustedes venden uvas?”",
+   "expected": [
+    "Do you guys sell grapes?",
+    "Yes, we sell grapes."
+   ],
+   "end": 283.14
+  },
+  {
+   "t": "english",
+   "start": 282.94,
+   "end": 285.42,
+   "text": "Do you guys sell grapes?",
+   "words": [
+    {
+     "w": "do",
+     "start": 282.94,
+     "end": 283.94
+    },
+    {
+     "w": "you",
+     "start": 283.94,
+     "end": 284.08
+    },
+    {
+     "w": "guys",
+     "start": 284.08,
+     "end": 284.22
+    },
+    {
+     "w": "sell",
+     "start": 284.22,
+     "end": 284.5
+    },
+    {
+     "w": "grapes",
+     "start": 284.98,
+     "end": 285.42
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 288.8,
+   "end": 290.6,
+   "text": "Yes, we sell grapes.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 288.8,
+     "end": 289.48
+    },
+    {
+     "w": "we",
+     "start": 289.7,
+     "end": 290.0
+    },
+    {
+     "w": "sell",
+     "start": 290.0,
+     "end": 290.22
+    },
+    {
+     "w": "grapes",
+     "start": 290.22,
+     "end": 290.6
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 291.46,
+   "pauseAt": 296.86,
+   "spanish": "Ahora pregunta “¿ustedes venden uvas todos los días?”",
+   "expected": [
+    "Do you guys sell grapes every day?",
+    "Yes, we sell grapes every day."
+   ],
+   "end": 297.18
+  },
+  {
+   "t": "english",
+   "start": 299.94,
+   "end": 302.08,
+   "text": "Do you guys sell grapes every day?",
+   "words": [
+    {
+     "w": "do",
+     "start": 299.94,
+     "end": 300.5
+    },
+    {
+     "w": "you",
+     "start": 300.5,
+     "end": 300.62
+    },
+    {
+     "w": "guys",
+     "start": 300.62,
+     "end": 300.82
+    },
+    {
+     "w": "sell",
+     "start": 300.82,
+     "end": 301.08
+    },
+    {
+     "w": "grapes",
+     "start": 301.08,
+     "end": 301.46
+    },
+    {
+     "w": "every",
+     "start": 301.62,
+     "end": 301.94
+    },
+    {
+     "w": "day",
+     "start": 301.78,
+     "end": 302.08
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 306.27,
+   "end": 308.18,
+   "text": "Yes, we sell grapes every day.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 306.27,
+     "end": 306.93
+    },
+    {
+     "w": "we",
+     "start": 306.76,
+     "end": 306.86
+    },
+    {
+     "w": "sell",
+     "start": 306.86,
+     "end": 307.2
+    },
+    {
+     "w": "grapes",
+     "start": 307.2,
+     "end": 307.58
+    },
+    {
+     "w": "every",
+     "start": 307.74,
+     "end": 308.06
+    },
+    {
+     "w": "day",
+     "start": 307.9,
+     "end": 308.18
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 308.3,
+   "pauseAt": 312.84,
+   "spanish": "Ahora pregunta “¿ustedes venden limones?”",
+   "expected": [
+    "Do you guys sell limes?",
+    "Yes, we sell limes."
+   ],
+   "end": 315.5
+  },
+  {
+   "t": "english",
+   "start": 315.98,
+   "end": 317.68,
+   "text": "Do you guys sell limes?",
+   "words": [
+    {
+     "w": "do",
+     "start": 315.98,
+     "end": 316.56
+    },
+    {
+     "w": "you",
+     "start": 316.56,
+     "end": 316.72
+    },
+    {
+     "w": "guys",
+     "start": 316.72,
+     "end": 316.92
+    },
+    {
+     "w": "sell",
+     "start": 316.92,
+     "end": 317.18
+    },
+    {
+     "w": "limes",
+     "start": 317.18,
+     "end": 317.68
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 321.46,
+   "end": 323.5,
+   "text": "Yes, we sell limes.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 321.46,
+     "end": 322.22
+    },
+    {
+     "w": "we",
+     "start": 322.54,
+     "end": 322.8
+    },
+    {
+     "w": "sell",
+     "start": 322.8,
+     "end": 323.06
+    },
+    {
+     "w": "limes",
+     "start": 323.06,
+     "end": 323.5
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 325.84,
+   "end": 331.34,
+   "lines": [
+    "Refiriéndote a otra ‘seller’, pregunta “¿ella vende limones?”"
+   ],
+   "words": [
+    {
+     "w": "refiriendote",
+     "start": 325.38,
+     "end": 326.72
+    },
+    {
+     "w": "a",
+     "start": 326.72,
+     "end": 327.04
+    },
+    {
+     "w": "otra",
+     "start": 327.32,
+     "end": 327.98
+    },
+    {
+     "w": "seller",
+     "start": 327.7,
+     "end": 328.36
+    },
+    {
+     "w": "pregunta",
+     "start": 328.84,
+     "end": 329.38
+    },
+    {
+     "w": "ella",
+     "start": 329.5,
+     "end": 330.56
+    },
+    {
+     "w": "vende",
+     "start": 330.56,
+     "end": 330.84
+    },
+    {
+     "w": "limones",
+     "start": 330.84,
+     "end": 331.34
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 334.86,
+   "end": 336.7,
+   "text": "Does she sell limes?",
+   "words": [
+    {
+     "w": "does",
+     "start": 334.86,
+     "end": 335.78
+    },
+    {
+     "w": "she",
+     "start": 335.78,
+     "end": 335.98
+    },
+    {
+     "w": "sell",
+     "start": 335.98,
+     "end": 336.26
+    },
+    {
+     "w": "limes",
+     "start": 336.26,
+     "end": 336.7
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 340.81,
+   "end": 343.92,
+   "text": "No, she doesn’t sell limes. But I sell limes.",
+   "words": [
+    {
+     "w": "no",
+     "start": 340.81,
+     "end": 341.37
+    },
+    {
+     "w": "she",
+     "start": 341.28,
+     "end": 341.54
+    },
+    {
+     "w": "doesnt",
+     "start": 341.54,
+     "end": 341.88
+    },
+    {
+     "w": "sell",
+     "start": 341.88,
+     "end": 342.12
+    },
+    {
+     "w": "limes",
+     "start": 342.12,
+     "end": 342.6
+    },
+    {
+     "w": "but",
+     "start": 342.86,
+     "end": 343.14
+    },
+    {
+     "w": "i",
+     "start": 343.14,
+     "end": 343.28
+    },
+    {
+     "w": "sell",
+     "start": 343.28,
+     "end": 343.5
+    },
+    {
+     "w": "limes",
+     "start": 343.5,
+     "end": 343.92
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 344.9,
+   "pauseAt": 348.34,
+   "spanish": "Ahora pregunta “¿ustedes venden ananás?”",
+   "expected": [
+    "Do you guys sell pineapples?",
+    "Yes, we sell pineapples.",
+    "We sell pineapples every day.",
+    "But we don’t sell mangos."
+   ],
+   "end": 351.36
+  },
+  {
+   "t": "english",
+   "start": 351.16,
+   "end": 353.36,
+   "text": "Do you guys sell pineapples?",
+   "words": [
+    {
+     "w": "do",
+     "start": 351.16,
+     "end": 352.08
+    },
+    {
+     "w": "you",
+     "start": 352.08,
+     "end": 352.22
+    },
+    {
+     "w": "guys",
+     "start": 352.22,
+     "end": 352.42
+    },
+    {
+     "w": "sell",
+     "start": 352.42,
+     "end": 352.66
+    },
+    {
+     "w": "pineapples",
+     "start": 352.66,
+     "end": 353.36
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 356.8,
+   "end": 363.6,
+   "text": "Yes, we sell pineapples. We sell pineapples every day. But we don’t sell mangos.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 356.8,
+     "end": 357.54
+    },
+    {
+     "w": "we",
+     "start": 358.06,
+     "end": 358.18
+    },
+    {
+     "w": "sell",
+     "start": 358.18,
+     "end": 358.52
+    },
+    {
+     "w": "pineapples",
+     "start": 358.52,
+     "end": 359.28
+    },
+    {
+     "w": "we",
+     "start": 359.48,
+     "end": 359.85
+    },
+    {
+     "w": "sell",
+     "start": 360.18,
+     "end": 360.46
+    },
+    {
+     "w": "pineapples",
+     "start": 360.46,
+     "end": 361.3
+    },
+    {
+     "w": "every",
+     "start": 361.3,
+     "end": 361.54
+    },
+    {
+     "w": "day",
+     "start": 361.54,
+     "end": 361.84
+    },
+    {
+     "w": "but",
+     "start": 362.3,
+     "end": 362.74
+    },
+    {
+     "w": "we",
+     "start": 362.74,
+     "end": 363.14
+    },
+    {
+     "w": "dont",
+     "start": 363.14,
+     "end": 363.34
+    },
+    {
+     "w": "sell",
+     "start": 363.34,
+     "end": 363.6
+    },
+    {
+     "w": "mangos",
+     "start": 363.6,
+     "end": 363.6
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 365.44,
+   "end": 371.48,
+   "lines": [
+    "Buen trabajo. Eso es el fin del repaso de la lección 7. Ahora."
+   ],
+   "words": [
+    {
+     "w": "Buen",
+     "start": 364.24,
+     "end": 365.72
+    },
+    {
+     "w": "trabajo",
+     "start": 365.72,
+     "end": 366.18
+    },
+    {
+     "w": "Eso",
+     "start": 366.18,
+     "end": 367.04
+    },
+    {
+     "w": "es",
+     "start": 367.04,
+     "end": 367.2
+    },
+    {
+     "w": "el",
+     "start": 367.2,
+     "end": 367.34
+    },
+    {
+     "w": "fin",
+     "start": 367.34,
+     "end": 367.64
+    },
+    {
+     "w": "del",
+     "start": 367.64,
+     "end": 367.92
+    },
+    {
+     "w": "repaso",
+     "start": 367.92,
+     "end": 368.94
+    },
+    {
+     "w": "de",
+     "start": 368.94,
+     "end": 369.16
+    },
+    {
+     "w": "la",
+     "start": 369.16,
+     "end": 369.76
+    },
+    {
+     "w": "lección",
+     "start": 369.76,
+     "end": 370.24
+    },
+    {
+     "w": "7",
+     "start": 370.24,
+     "end": 370.64
+    },
+    {
+     "w": "Ahora",
+     "start": 370.64,
+     "end": 371.48
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 371.66,
+   "end": 375.02,
+   "lines": [
+    "Escucha la siguiente conversación que usamos para esta lección."
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 371.48,
+     "end": 371.94
+    },
+    {
+     "w": "la",
+     "start": 371.94,
+     "end": 372.06
+    },
+    {
+     "w": "siguiente",
+     "start": 372.06,
+     "end": 372.48
+    },
+    {
+     "w": "conversacion",
+     "start": 372.48,
+     "end": 373.32
+    },
+    {
+     "w": "que",
+     "start": 373.32,
+     "end": 373.5
+    },
+    {
+     "w": "usamos",
+     "start": 373.5,
+     "end": 374.06
+    },
+    {
+     "w": "para",
+     "start": 374.22,
+     "end": 374.5
+    },
+    {
+     "w": "esta",
+     "start": 374.34,
+     "end": 374.58
+    },
+    {
+     "w": "leccion",
+     "start": 374.58,
+     "end": 375.02
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 377.92,
+   "end": 379.7,
+   "text": "Do you live in the city?",
+   "words": [
+    {
+     "w": "do",
+     "start": 377.92,
+     "end": 378.6
+    },
+    {
+     "w": "you",
+     "start": 378.6,
+     "end": 378.9
+    },
+    {
+     "w": "live",
+     "start": 378.9,
+     "end": 379.18
+    },
+    {
+     "w": "in",
+     "start": 379.18,
+     "end": 379.32
+    },
+    {
+     "w": "the",
+     "start": 379.32,
+     "end": 379.42
+    },
+    {
+     "w": "city",
+     "start": 379.42,
+     "end": 379.7
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 380.45,
+   "end": 381.74,
+   "text": "Yes, I live in the city.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 380.45,
+     "end": 380.87
+    },
+    {
+     "w": "i",
+     "start": 380.9,
+     "end": 381.02
+    },
+    {
+     "w": "live",
+     "start": 381.02,
+     "end": 381.22
+    },
+    {
+     "w": "in",
+     "start": 381.22,
+     "end": 381.34
+    },
+    {
+     "w": "the",
+     "start": 381.34,
+     "end": 381.46
+    },
+    {
+     "w": "city",
+     "start": 381.46,
+     "end": 381.74
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 382.51,
+   "end": 384.48,
+   "text": "Where do you live? Do you live downtown?",
+   "words": [
+    {
+     "w": "where",
+     "start": 382.51,
+     "end": 383.03
+    },
+    {
+     "w": "do",
+     "start": 382.68,
+     "end": 382.8
+    },
+    {
+     "w": "you",
+     "start": 382.8,
+     "end": 382.9
+    },
+    {
+     "w": "live",
+     "start": 382.9,
+     "end": 383.18
+    },
+    {
+     "w": "do",
+     "start": 383.7,
+     "end": 384.08
+    },
+    {
+     "w": "you",
+     "start": 383.82,
+     "end": 383.94
+    },
+    {
+     "w": "live",
+     "start": 383.94,
+     "end": 384.14
+    },
+    {
+     "w": "downtown",
+     "start": 384.14,
+     "end": 384.48
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 385.53,
+   "end": 388.42,
+   "text": "Yes, I live downtown. Do you live in the city?",
+   "words": [
+    {
+     "w": "yes",
+     "start": 385.53,
+     "end": 386.01
+    },
+    {
+     "w": "i",
+     "start": 386.06,
+     "end": 386.12
+    },
+    {
+     "w": "live",
+     "start": 386.12,
+     "end": 386.32
+    },
+    {
+     "w": "downtown",
+     "start": 386.6,
+     "end": 386.94
+    },
+    {
+     "w": "do",
+     "start": 387.54,
+     "end": 388.0
+    },
+    {
+     "w": "you",
+     "start": 387.6,
+     "end": 387.74
+    },
+    {
+     "w": "live",
+     "start": 387.74,
+     "end": 387.96
+    },
+    {
+     "w": "in",
+     "start": 387.96,
+     "end": 388.08
+    },
+    {
+     "w": "the",
+     "start": 388.08,
+     "end": 388.18
+    },
+    {
+     "w": "city",
+     "start": 388.18,
+     "end": 388.42
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 388.94,
+   "end": 392.22,
+   "text": "No, I don’t live in the city. I live in the suburbs.",
+   "words": [
+    {
+     "w": "no",
+     "start": 388.94,
+     "end": 389.36
+    },
+    {
+     "w": "i",
+     "start": 389.54,
+     "end": 389.62
+    },
+    {
+     "w": "dont",
+     "start": 389.62,
+     "end": 389.92
+    },
+    {
+     "w": "live",
+     "start": 389.92,
+     "end": 390.1
+    },
+    {
+     "w": "in",
+     "start": 390.1,
+     "end": 390.24
+    },
+    {
+     "w": "the",
+     "start": 390.24,
+     "end": 390.34
+    },
+    {
+     "w": "city",
+     "start": 390.34,
+     "end": 390.58
+    },
+    {
+     "w": "i",
+     "start": 390.86,
+     "end": 391.28
+    },
+    {
+     "w": "live",
+     "start": 391.28,
+     "end": 391.52
+    },
+    {
+     "w": "in",
+     "start": 391.52,
+     "end": 391.66
+    },
+    {
+     "w": "the",
+     "start": 391.66,
+     "end": 391.76
+    },
+    {
+     "w": "suburbs",
+     "start": 391.76,
+     "end": 392.22
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 392.83,
+   "end": 393.56,
+   "text": "Where do they live?",
+   "words": [
+    {
+     "w": "where",
+     "start": 392.83,
+     "end": 393.15
+    },
+    {
+     "w": "do",
+     "start": 392.92,
+     "end": 393.02
+    },
+    {
+     "w": "they",
+     "start": 393.02,
+     "end": 393.18
+    },
+    {
+     "w": "live",
+     "start": 393.18,
+     "end": 393.56
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 394.33,
+   "end": 395.6,
+   "text": "They don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "they",
+     "start": 394.33,
+     "end": 394.89
+    },
+    {
+     "w": "dont",
+     "start": 394.58,
+     "end": 394.86
+    },
+    {
+     "w": "live",
+     "start": 394.86,
+     "end": 395.02
+    },
+    {
+     "w": "in",
+     "start": 395.02,
+     "end": 395.16
+    },
+    {
+     "w": "the",
+     "start": 395.16,
+     "end": 395.26
+    },
+    {
+     "w": "suburbs",
+     "start": 395.26,
+     "end": 395.6
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 395.61,
+   "end": 397.2,
+   "text": "They live in the countryside?",
+   "words": [
+    {
+     "w": "they",
+     "start": 396.02,
+     "end": 396.94
+    },
+    {
+     "w": "live",
+     "start": 396.32,
+     "end": 396.54
+    },
+    {
+     "w": "in",
+     "start": 396.54,
+     "end": 396.66
+    },
+    {
+     "w": "the",
+     "start": 396.66,
+     "end": 396.74
+    },
+    {
+     "w": "countryside",
+     "start": 396.74,
+     "end": 397.2
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 397.95,
+   "end": 399.4,
+   "text": "Yes, they live in the countryside.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 397.95,
+     "end": 398.43
+    },
+    {
+     "w": "they",
+     "start": 398.42,
+     "end": 398.52
+    },
+    {
+     "w": "live",
+     "start": 398.52,
+     "end": 398.74
+    },
+    {
+     "w": "in",
+     "start": 398.74,
+     "end": 398.84
+    },
+    {
+     "w": "the",
+     "start": 398.84,
+     "end": 398.94
+    },
+    {
+     "w": "countryside",
+     "start": 398.94,
+     "end": 399.4
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 402.36,
+   "end": 408.9,
+   "lines": [
+    "Aprendemos otro verbo importante en el presente “vivir\". Escucha y repite."
+   ],
+   "words": [
+    {
+     "w": "aprendemos",
+     "start": 402.65,
+     "end": 403.57
+    },
+    {
+     "w": "otro",
+     "start": 403.26,
+     "end": 403.74
+    },
+    {
+     "w": "verbo",
+     "start": 403.74,
+     "end": 404.22
+    },
+    {
+     "w": "importante",
+     "start": 404.22,
+     "end": 404.88
+    },
+    {
+     "w": "en",
+     "start": 404.88,
+     "end": 405.04
+    },
+    {
+     "w": "el",
+     "start": 405.04,
+     "end": 405.14
+    },
+    {
+     "w": "presente",
+     "start": 405.58,
+     "end": 406.02
+    },
+    {
+     "w": "vivir",
+     "start": 405.86,
+     "end": 406.26
+    },
+    {
+     "w": "escucha",
+     "start": 406.8,
+     "end": 407.66
+    },
+    {
+     "w": "y",
+     "start": 407.94,
+     "end": 408.38
+    },
+    {
+     "w": "repite",
+     "start": 408.1,
+     "end": 408.9
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 409.51,
+   "end": 412.39,
+   "text": "Live. Live.",
+   "words": [
+    {
+     "w": "live",
+     "start": 409.51,
+     "end": 410.03
+    },
+    {
+     "w": "live",
+     "start": 411.59,
+     "end": 412.39
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 413.58,
+   "pauseAt": 415.69,
+   "spanish": "¿Cómo se dice el verbo ‘vivir’?",
+   "expected": [
+    "Live."
+   ],
+   "end": 415.84
+  },
+  {
+   "t": "english",
+   "start": 415.64,
+   "end": 419.1,
+   "text": "Live. Live.",
+   "words": [
+    {
+     "w": "live",
+     "start": 415.84,
+     "end": 416.72
+    },
+    {
+     "w": "live",
+     "start": 418.26,
+     "end": 419.1
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 420.74,
+   "pauseAt": 423.25,
+   "spanish": "¿Cómo se dice “vivo”?",
+   "expected": [
+    "I live."
+   ],
+   "end": 423.4
+  },
+  {
+   "t": "english",
+   "start": 423.2,
+   "end": 426.54,
+   "text": "I live. I live.",
+   "words": [
+    {
+     "w": "i",
+     "start": 423.2,
+     "end": 423.92
+    },
+    {
+     "w": "live",
+     "start": 423.92,
+     "end": 424.3
+    },
+    {
+     "w": "i",
+     "start": 425.4,
+     "end": 426.16
+    },
+    {
+     "w": "live",
+     "start": 426.16,
+     "end": 426.54
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 427.56,
+   "pauseAt": 430.93,
+   "spanish": "Otra vez, ¿Cómo se dice “vivo”?",
+   "expected": [
+    "I live."
+   ],
+   "end": 431.08,
+   "leadEnd": 428.68
+  },
+  {
+   "t": "english",
+   "start": 430.88,
+   "end": 434.3,
+   "text": "I live. I live.",
+   "words": [
+    {
+     "w": "i",
+     "start": 430.88,
+     "end": 431.86
+    },
+    {
+     "w": "live",
+     "start": 431.86,
+     "end": 432.22
+    },
+    {
+     "w": "i",
+     "start": 433.1,
+     "end": 433.88
+    },
+    {
+     "w": "live",
+     "start": 433.88,
+     "end": 434.3
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 435.87,
+   "end": 442.03,
+   "lines": [
+    "Así es cómo dices la frase “vives”. Escucha y repite."
+   ],
+   "words": [
+    {
+     "w": "asi",
+     "start": 434.67,
+     "end": 436.33
+    },
+    {
+     "w": "es",
+     "start": 436.33,
+     "end": 436.53
+    },
+    {
+     "w": "como",
+     "start": 436.53,
+     "end": 436.75
+    },
+    {
+     "w": "dices",
+     "start": 436.75,
+     "end": 437.11
+    },
+    {
+     "w": "la",
+     "start": 437.11,
+     "end": 437.27
+    },
+    {
+     "w": "frase",
+     "start": 437.27,
+     "end": 437.67
+    },
+    {
+     "w": "vives",
+     "start": 437.89,
+     "end": 438.87
+    },
+    {
+     "w": "escucha",
+     "start": 439.75,
+     "end": 440.95
+    },
+    {
+     "w": "y",
+     "start": 440.55,
+     "end": 441.11
+    },
+    {
+     "w": "repite",
+     "start": 441.11,
+     "end": 442.03
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 442.57,
+   "end": 445.96,
+   "text": "You live. You live.",
+   "words": [
+    {
+     "w": "you",
+     "start": 442.57,
+     "end": 443.05
+    },
+    {
+     "w": "live",
+     "start": 442.74,
+     "end": 443.12
+    },
+    {
+     "w": "you",
+     "start": 444.6,
+     "end": 445.56
+    },
+    {
+     "w": "live",
+     "start": 445.56,
+     "end": 445.96
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 447.7,
+   "pauseAt": 450.57,
+   "spanish": "¿Cómo se dice “vives”?",
+   "expected": [
+    "You live."
+   ],
+   "end": 450.72
+  },
+  {
+   "t": "english",
+   "start": 450.52,
+   "end": 454.38,
+   "text": "You live. You live.",
+   "words": [
+    {
+     "w": "you",
+     "start": 450.52,
+     "end": 451.42
+    },
+    {
+     "w": "live",
+     "start": 451.42,
+     "end": 451.74
+    },
+    {
+     "w": "you",
+     "start": 453.7,
+     "end": 454.44
+    },
+    {
+     "w": "live",
+     "start": 454.02,
+     "end": 454.38
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 455.76,
+   "end": 457.0,
+   "lines": [
+    "Buen trabajo."
+   ],
+   "words": [
+    {
+     "w": "Buen",
+     "start": 456.51,
+     "end": 457.15
+    },
+    {
+     "w": "trabajo",
+     "start": 456.68,
+     "end": 457.0
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 457.2,
+   "end": 459.82,
+   "lines": [
+    "Escucha la siguiente oración."
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 456.8,
+     "end": 458.06
+    },
+    {
+     "w": "la",
+     "start": 458.06,
+     "end": 458.22
+    },
+    {
+     "w": "siguiente",
+     "start": 458.22,
+     "end": 458.62
+    },
+    {
+     "w": "oracion",
+     "start": 458.82,
+     "end": 459.82
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 460.71,
+   "end": 461.76,
+   "text": "You live in the city.",
+   "words": [
+    {
+     "w": "you",
+     "start": 460.71,
+     "end": 461.27
+    },
+    {
+     "w": "live",
+     "start": 460.8,
+     "end": 461.1
+    },
+    {
+     "w": "in",
+     "start": 461.1,
+     "end": 461.28
+    },
+    {
+     "w": "the",
+     "start": 461.28,
+     "end": 461.38
+    },
+    {
+     "w": "city",
+     "start": 461.38,
+     "end": 461.76
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 462.56,
+   "end": 474.12,
+   "lines": [
+    "Ella acaba de decir “You live in the city” “You live in the city” significa “vives en la ciudad.” Escucha y repite."
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 462.52,
+     "end": 463.2
+    },
+    {
+     "w": "acaba",
+     "start": 463.2,
+     "end": 463.6
+    },
+    {
+     "w": "de",
+     "start": 463.6,
+     "end": 463.78
+    },
+    {
+     "w": "decir",
+     "start": 463.78,
+     "end": 464.2
+    },
+    {
+     "w": "you",
+     "start": 464.46,
+     "end": 465.42
+    },
+    {
+     "w": "live",
+     "start": 465.42,
+     "end": 465.82
+    },
+    {
+     "w": "in",
+     "start": 465.82,
+     "end": 466.0
+    },
+    {
+     "w": "the",
+     "start": 466.0,
+     "end": 466.12
+    },
+    {
+     "w": "city",
+     "start": 466.12,
+     "end": 466.42
+    },
+    {
+     "w": "you",
+     "start": 467.3,
+     "end": 467.98
+    },
+    {
+     "w": "live",
+     "start": 467.7,
+     "end": 467.96
+    },
+    {
+     "w": "in",
+     "start": 467.96,
+     "end": 468.14
+    },
+    {
+     "w": "the",
+     "start": 468.14,
+     "end": 468.28
+    },
+    {
+     "w": "city",
+     "start": 468.28,
+     "end": 468.6
+    },
+    {
+     "w": "significa",
+     "start": 468.6,
+     "end": 469.46
+    },
+    {
+     "w": "vives",
+     "start": 470.46,
+     "end": 471.24
+    },
+    {
+     "w": "en",
+     "start": 470.9,
+     "end": 471.08
+    },
+    {
+     "w": "la",
+     "start": 471.08,
+     "end": 471.22
+    },
+    {
+     "w": "ciudad",
+     "start": 471.22,
+     "end": 471.54
+    },
+    {
+     "w": "escucha",
+     "start": 472.74,
+     "end": 473.42
+    },
+    {
+     "w": "y",
+     "start": 473.06,
+     "end": 473.4
+    },
+    {
+     "w": "repite",
+     "start": 473.4,
+     "end": 474.12
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 474.68,
+   "end": 480.98,
+   "text": "You live in the city. You live in the city.",
+   "words": [
+    {
+     "w": "you",
+     "start": 475.12,
+     "end": 475.98
+    },
+    {
+     "w": "live",
+     "start": 475.54,
+     "end": 475.76
+    },
+    {
+     "w": "in",
+     "start": 475.76,
+     "end": 475.9
+    },
+    {
+     "w": "the",
+     "start": 475.9,
+     "end": 476.02
+    },
+    {
+     "w": "city",
+     "start": 476.02,
+     "end": 476.28
+    },
+    {
+     "w": "you",
+     "start": 479.76,
+     "end": 480.24
+    },
+    {
+     "w": "live",
+     "start": 480.1,
+     "end": 480.4
+    },
+    {
+     "w": "in",
+     "start": 480.4,
+     "end": 480.58
+    },
+    {
+     "w": "the",
+     "start": 480.58,
+     "end": 480.72
+    },
+    {
+     "w": "city",
+     "start": 480.72,
+     "end": 480.98
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 484.96,
+   "pauseAt": 487.87,
+   "spanish": "¿Cómo se dice “vives en la ciudad”?",
+   "expected": [
+    "You live in the city."
+   ],
+   "end": 488.02
+  },
+  {
+   "t": "english",
+   "start": 487.82,
+   "end": 489.56,
+   "text": "You live in the city.",
+   "words": [
+    {
+     "w": "you",
+     "start": 487.82,
+     "end": 488.66
+    },
+    {
+     "w": "live",
+     "start": 488.66,
+     "end": 488.96
+    },
+    {
+     "w": "in",
+     "start": 488.96,
+     "end": 489.14
+    },
+    {
+     "w": "the",
+     "start": 489.14,
+     "end": 489.26
+    },
+    {
+     "w": "city",
+     "start": 489.26,
+     "end": 489.56
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 492.2,
+   "end": 504.08,
+   "lines": [
+    "En la frase, “You live in the city” ¿qué palabra piensas que significa ‘ciudad’?"
+   ],
+   "words": [
+    {
+     "w": "en",
+     "start": 492.22,
+     "end": 492.22
+    },
+    {
+     "w": "la",
+     "start": 492.24,
+     "end": 492.24
+    },
+    {
+     "w": "frase",
+     "start": 492.26,
+     "end": 492.26
+    },
+    {
+     "w": "you",
+     "start": 492.26,
+     "end": 492.84
+    },
+    {
+     "w": "live",
+     "start": 492.84,
+     "end": 493.1
+    },
+    {
+     "w": "in",
+     "start": 493.26,
+     "end": 493.48
+    },
+    {
+     "w": "the",
+     "start": 493.32,
+     "end": 493.42
+    },
+    {
+     "w": "city",
+     "start": 493.42,
+     "end": 493.78
+    },
+    {
+     "w": "que",
+     "start": 498.62,
+     "end": 500.02
+    },
+    {
+     "w": "palabra",
+     "start": 500.02,
+     "end": 500.52
+    },
+    {
+     "w": "piensas",
+     "start": 500.52,
+     "end": 501.52
+    },
+    {
+     "w": "que",
+     "start": 501.52,
+     "end": 502.38
+    },
+    {
+     "w": "significa",
+     "start": 502.38,
+     "end": 503.14
+    },
+    {
+     "w": "ciudad",
+     "start": 503.14,
+     "end": 504.08
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 506.34,
+   "end": 507.98,
+   "text": "City. City.",
+   "words": [
+    {
+     "w": "city",
+     "start": 506.34,
+     "end": 507.04
+    },
+    {
+     "w": "city",
+     "start": 507.74,
+     "end": 507.98
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 509.0,
+   "pauseAt": 512.47,
+   "spanish": "¿Y cómo dirías ‘una ciudad’?",
+   "expected": [
+    "A city."
+   ],
+   "end": 512.62
+  },
+  {
+   "t": "english",
+   "start": 512.42,
+   "end": 515.96,
+   "text": "A city. A city.",
+   "words": [
+    {
+     "w": "a",
+     "start": 512.42,
+     "end": 513.2
+    },
+    {
+     "w": "city",
+     "start": 513.2,
+     "end": 513.5
+    },
+    {
+     "w": "a",
+     "start": 513.5,
+     "end": 515.6
+    },
+    {
+     "w": "city",
+     "start": 515.6,
+     "end": 515.96
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 517.14,
+   "pauseAt": 521.15,
+   "spanish": "¿Y cómo dirías la frase ‘en la ciudad’?",
+   "expected": [
+    "In the city."
+   ],
+   "end": 521.3
+  },
+  {
+   "t": "english",
+   "start": 521.1,
+   "end": 525.36,
+   "text": "In the city. In the city.",
+   "words": [
+    {
+     "w": "in",
+     "start": 521.1,
+     "end": 521.88
+    },
+    {
+     "w": "the",
+     "start": 521.88,
+     "end": 522.1
+    },
+    {
+     "w": "city",
+     "start": 522.1,
+     "end": 522.48
+    },
+    {
+     "w": "in",
+     "start": 524.12,
+     "end": 524.76
+    },
+    {
+     "w": "the",
+     "start": 524.76,
+     "end": 525.04
+    },
+    {
+     "w": "city",
+     "start": 525.04,
+     "end": 525.36
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 527.06,
+   "pauseAt": 531.75,
+   "spanish": "Otra vez, ¿Cómo se dice “vives en la ciudad”?",
+   "expected": [
+    "You live in the city."
+   ],
+   "end": 531.9,
+   "leadEnd": 527.94
+  },
+  {
+   "t": "english",
+   "start": 532.16,
+   "end": 533.41,
+   "text": "You live in the city. You live in the city.",
+   "words": [
+    {
+     "w": "you",
+     "start": 532.16,
+     "end": 532.5
+    },
+    {
+     "w": "live",
+     "start": 532.24,
+     "end": 532.54
+    },
+    {
+     "w": "in",
+     "start": 532.54,
+     "end": 532.72
+    },
+    {
+     "w": "the",
+     "start": 532.72,
+     "end": 532.82
+    },
+    {
+     "w": "city",
+     "start": 532.82,
+     "end": 533.16
+    },
+    {
+     "w": "you",
+     "start": 533.21,
+     "end": 533.21
+    },
+    {
+     "w": "live",
+     "start": 533.26,
+     "end": 533.26
+    },
+    {
+     "w": "in",
+     "start": 533.31,
+     "end": 533.31
+    },
+    {
+     "w": "the",
+     "start": 533.36,
+     "end": 533.36
+    },
+    {
+     "w": "city",
+     "start": 533.41,
+     "end": 533.41
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 537.04,
+   "end": 539.54,
+   "lines": [
+    "Ahora solo escucha la siguiente pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 536.84,
+     "end": 537.7
+    },
+    {
+     "w": "solo",
+     "start": 537.86,
+     "end": 537.96
+    },
+    {
+     "w": "escucha",
+     "start": 537.96,
+     "end": 538.42
+    },
+    {
+     "w": "la",
+     "start": 538.42,
+     "end": 538.52
+    },
+    {
+     "w": "siguiente",
+     "start": 538.52,
+     "end": 538.88
+    },
+    {
+     "w": "pregunta",
+     "start": 538.88,
+     "end": 539.54
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 539.74,
+   "end": 541.42,
+   "text": "Do you live in the city?",
+   "words": [
+    {
+     "w": "do",
+     "start": 539.74,
+     "end": 540.32
+    },
+    {
+     "w": "you",
+     "start": 540.32,
+     "end": 540.48
+    },
+    {
+     "w": "live",
+     "start": 540.48,
+     "end": 540.82
+    },
+    {
+     "w": "in",
+     "start": 540.82,
+     "end": 540.94
+    },
+    {
+     "w": "the",
+     "start": 540.94,
+     "end": 541.06
+    },
+    {
+     "w": "city",
+     "start": 541.06,
+     "end": 541.42
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 542.08,
+   "pauseAt": 545.92,
+   "spanish": "Responde “sí, vivo en la ciudad.”",
+   "expected": [
+    "Yes, I live in the city."
+   ],
+   "end": 546.18
+  },
+  {
+   "t": "english",
+   "start": 545.98,
+   "end": 548.5,
+   "text": "Yes, I live in the city.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 546.52,
+     "end": 547.36
+    },
+    {
+     "w": "i",
+     "start": 547.6,
+     "end": 547.68
+    },
+    {
+     "w": "live",
+     "start": 547.68,
+     "end": 547.96
+    },
+    {
+     "w": "in",
+     "start": 547.96,
+     "end": 548.1
+    },
+    {
+     "w": "the",
+     "start": 548.1,
+     "end": 548.2
+    },
+    {
+     "w": "city",
+     "start": 548.2,
+     "end": 548.5
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 552.48,
+   "end": 554.06,
+   "lines": [
+    "Ahora escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 552.22,
+     "end": 553.06
+    },
+    {
+     "w": "escucha",
+     "start": 553.06,
+     "end": 553.5
+    },
+    {
+     "w": "esta",
+     "start": 553.5,
+     "end": 553.64
+    },
+    {
+     "w": "pregunta",
+     "start": 553.64,
+     "end": 554.06
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 554.9,
+   "end": 556.74,
+   "text": "Does he live in the city?",
+   "words": [
+    {
+     "w": "does",
+     "start": 554.9,
+     "end": 555.66
+    },
+    {
+     "w": "he",
+     "start": 555.66,
+     "end": 555.86
+    },
+    {
+     "w": "live",
+     "start": 555.86,
+     "end": 556.2
+    },
+    {
+     "w": "in",
+     "start": 556.2,
+     "end": 556.32
+    },
+    {
+     "w": "the",
+     "start": 556.32,
+     "end": 556.44
+    },
+    {
+     "w": "city",
+     "start": 556.44,
+     "end": 556.74
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 557.82,
+   "pauseAt": 561.26,
+   "spanish": "Responde “no, él no vive en la ciudad.”",
+   "expected": [
+    "No, he doesn't live in the city."
+   ],
+   "end": 564.34
+  },
+  {
+   "t": "english",
+   "start": 564.14,
+   "end": 566.86,
+   "text": "No, he doesn't live in the city.",
+   "words": [
+    {
+     "w": "no",
+     "start": 564.14,
+     "end": 564.9
+    },
+    {
+     "w": "he",
+     "start": 565.36,
+     "end": 565.5
+    },
+    {
+     "w": "doesnt",
+     "start": 565.5,
+     "end": 566.02
+    },
+    {
+     "w": "live",
+     "start": 566.02,
+     "end": 566.28
+    },
+    {
+     "w": "in",
+     "start": 566.28,
+     "end": 566.46
+    },
+    {
+     "w": "the",
+     "start": 566.46,
+     "end": 566.56
+    },
+    {
+     "w": "city",
+     "start": 566.56,
+     "end": 566.86
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 570.5,
+   "end": 572.08,
+   "lines": [
+    "Ahora escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 570.26,
+     "end": 571.1
+    },
+    {
+     "w": "escucha",
+     "start": 571.1,
+     "end": 571.54
+    },
+    {
+     "w": "esta",
+     "start": 571.54,
+     "end": 571.66
+    },
+    {
+     "w": "pregunta",
+     "start": 571.66,
+     "end": 572.08
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 573.09,
+   "end": 575.04,
+   "text": "And her? Does she live in the city?",
+   "words": [
+    {
+     "w": "and",
+     "start": 573.09,
+     "end": 573.63
+    },
+    {
+     "w": "her",
+     "start": 573.2,
+     "end": 573.5
+    },
+    {
+     "w": "does",
+     "start": 573.99,
+     "end": 574.37
+    },
+    {
+     "w": "she",
+     "start": 574.1,
+     "end": 574.3
+    },
+    {
+     "w": "live",
+     "start": 574.3,
+     "end": 574.54
+    },
+    {
+     "w": "in",
+     "start": 574.54,
+     "end": 574.64
+    },
+    {
+     "w": "the",
+     "start": 574.64,
+     "end": 574.74
+    },
+    {
+     "w": "city",
+     "start": 574.74,
+     "end": 575.04
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 576.14,
+   "pauseAt": 579.83,
+   "spanish": "Responde “no, ella no vive en la ciudad.”",
+   "expected": [
+    "No, she doesn’t live in the city."
+   ],
+   "end": 579.98
+  },
+  {
+   "t": "english",
+   "start": 579.78,
+   "end": 582.08,
+   "text": "No, she doesn’t live in the city.",
+   "words": [
+    {
+     "w": "no",
+     "start": 579.78,
+     "end": 580.48
+    },
+    {
+     "w": "she",
+     "start": 580.88,
+     "end": 581.02
+    },
+    {
+     "w": "doesnt",
+     "start": 581.02,
+     "end": 581.4
+    },
+    {
+     "w": "live",
+     "start": 581.4,
+     "end": 581.6
+    },
+    {
+     "w": "in",
+     "start": 581.6,
+     "end": 581.72
+    },
+    {
+     "w": "the",
+     "start": 581.72,
+     "end": 581.8
+    },
+    {
+     "w": "city",
+     "start": 581.8,
+     "end": 582.08
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 585.76,
+   "end": 587.38,
+   "lines": [
+    "Ahora escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 585.46,
+     "end": 586.34
+    },
+    {
+     "w": "escucha",
+     "start": 586.34,
+     "end": 586.78
+    },
+    {
+     "w": "esta",
+     "start": 586.78,
+     "end": 586.94
+    },
+    {
+     "w": "pregunta",
+     "start": 586.94,
+     "end": 587.38
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 588.29,
+   "end": 589.4,
+   "text": "Does she live in the suburbs?",
+   "words": [
+    {
+     "w": "does",
+     "start": 588.29,
+     "end": 588.77
+    },
+    {
+     "w": "she",
+     "start": 588.38,
+     "end": 588.58
+    },
+    {
+     "w": "live",
+     "start": 588.58,
+     "end": 588.78
+    },
+    {
+     "w": "in",
+     "start": 588.78,
+     "end": 588.9
+    },
+    {
+     "w": "the",
+     "start": 588.9,
+     "end": 588.98
+    },
+    {
+     "w": "suburbs",
+     "start": 588.98,
+     "end": 589.4
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 589.76,
+   "end": 604.9,
+   "lines": [
+    "Ella acaba de preguntar, “does she live in the suburbs?” “Does she live in the suburbs?” significa “¿ella vive en los suburbios?”. Escucha y repite la palabra para ‘suburbios’ en inglés."
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 590.07,
+     "end": 590.59
+    },
+    {
+     "w": "acaba",
+     "start": 590.28,
+     "end": 590.88
+    },
+    {
+     "w": "de",
+     "start": 590.88,
+     "end": 591.08
+    },
+    {
+     "w": "preguntar",
+     "start": 591.08,
+     "end": 591.9
+    },
+    {
+     "w": "does",
+     "start": 591.98,
+     "end": 592.6
+    },
+    {
+     "w": "she",
+     "start": 592.6,
+     "end": 592.82
+    },
+    {
+     "w": "live",
+     "start": 592.82,
+     "end": 593.1
+    },
+    {
+     "w": "in",
+     "start": 593.1,
+     "end": 593.26
+    },
+    {
+     "w": "the",
+     "start": 593.26,
+     "end": 593.38
+    },
+    {
+     "w": "suburbs",
+     "start": 593.38,
+     "end": 593.9
+    },
+    {
+     "w": "does",
+     "start": 594.78,
+     "end": 595.34
+    },
+    {
+     "w": "she",
+     "start": 594.86,
+     "end": 595.1
+    },
+    {
+     "w": "live",
+     "start": 595.1,
+     "end": 595.38
+    },
+    {
+     "w": "in",
+     "start": 595.38,
+     "end": 595.54
+    },
+    {
+     "w": "the",
+     "start": 595.54,
+     "end": 595.68
+    },
+    {
+     "w": "suburbs",
+     "start": 595.68,
+     "end": 596.28
+    },
+    {
+     "w": "significa",
+     "start": 596.84,
+     "end": 597.4
+    },
+    {
+     "w": "ella",
+     "start": 598.24,
+     "end": 598.7
+    },
+    {
+     "w": "vive",
+     "start": 598.56,
+     "end": 598.84
+    },
+    {
+     "w": "en",
+     "start": 598.84,
+     "end": 599.0
+    },
+    {
+     "w": "los",
+     "start": 599.0,
+     "end": 599.16
+    },
+    {
+     "w": "suburbios",
+     "start": 599.16,
+     "end": 600.06
+    },
+    {
+     "w": "escucha",
+     "start": 600.88,
+     "end": 601.44
+    },
+    {
+     "w": "y",
+     "start": 601.44,
+     "end": 601.68
+    },
+    {
+     "w": "repite",
+     "start": 601.68,
+     "end": 602.22
+    },
+    {
+     "w": "la",
+     "start": 602.22,
+     "end": 602.34
+    },
+    {
+     "w": "palabra",
+     "start": 602.34,
+     "end": 602.64
+    },
+    {
+     "w": "para",
+     "start": 602.64,
+     "end": 602.92
+    },
+    {
+     "w": "suburbios",
+     "start": 603.2,
+     "end": 604.42
+    },
+    {
+     "w": "en",
+     "start": 604.14,
+     "end": 604.6
+    },
+    {
+     "w": "ingles",
+     "start": 604.6,
+     "end": 604.9
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 605.84,
+   "end": 609.42,
+   "text": "Suburbs. Suburbs.",
+   "words": [
+    {
+     "w": "suburbs",
+     "start": 605.84,
+     "end": 606.4
+    },
+    {
+     "w": "suburbs",
+     "start": 608.26,
+     "end": 609.42
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 610.06,
+   "end": 611.12,
+   "lines": [
+    "Suburbs."
+   ],
+   "words": [
+    {
+     "w": "suburbs",
+     "start": 610.06,
+     "end": 611.12
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 611.12,
+   "pauseAt": 613.67,
+   "spanish": "¿Cómo se dice ‘los suburbios’?",
+   "expected": [
+    "The suburbs."
+   ],
+   "end": 613.82
+  },
+  {
+   "t": "english",
+   "start": 613.62,
+   "end": 617.92,
+   "text": "The suburbs. The suburbs.",
+   "words": [
+    {
+     "w": "the",
+     "start": 613.62,
+     "end": 614.36
+    },
+    {
+     "w": "suburbs",
+     "start": 614.36,
+     "end": 614.88
+    },
+    {
+     "w": "the",
+     "start": 614.98,
+     "end": 617.28
+    },
+    {
+     "w": "suburbs",
+     "start": 617.28,
+     "end": 617.92
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 619.28,
+   "pauseAt": 623.69,
+   "spanish": "And ¿Cómo se dice ‘en los suburbios’?",
+   "expected": [
+    "In the suburbs."
+   ],
+   "end": 623.84
+  },
+  {
+   "t": "english",
+   "start": 623.64,
+   "end": 628.96,
+   "text": "In the suburbs. In the suburbs.",
+   "words": [
+    {
+     "w": "in",
+     "start": 623.84,
+     "end": 624.42
+    },
+    {
+     "w": "the",
+     "start": 624.42,
+     "end": 624.6
+    },
+    {
+     "w": "suburbs",
+     "start": 624.6,
+     "end": 625.18
+    },
+    {
+     "w": "in",
+     "start": 626.94,
+     "end": 628.04
+    },
+    {
+     "w": "the",
+     "start": 628.04,
+     "end": 628.22
+    },
+    {
+     "w": "suburbs",
+     "start": 628.22,
+     "end": 628.96
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 630.94,
+   "end": 648.66,
+   "lines": [
+    "Notas que usamos ‘in’ aquí. Usamos ‘in’ en inglés cuando algo se ubica dentro de algo con fronteras como una ciudad, un país, un cuarto o una piscina. Ahora solo escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "notas",
+     "start": 631.45,
+     "end": 632.29
+    },
+    {
+     "w": "que",
+     "start": 631.82,
+     "end": 631.98
+    },
+    {
+     "w": "usamos",
+     "start": 631.98,
+     "end": 632.52
+    },
+    {
+     "w": "in",
+     "start": 632.72,
+     "end": 633.1
+    },
+    {
+     "w": "aqui",
+     "start": 632.9,
+     "end": 633.3
+    },
+    {
+     "w": "usamos",
+     "start": 634.22,
+     "end": 635.06
+    },
+    {
+     "w": "in",
+     "start": 634.62,
+     "end": 635.12
+    },
+    {
+     "w": "en",
+     "start": 635.12,
+     "end": 635.8
+    },
+    {
+     "w": "ingles",
+     "start": 635.8,
+     "end": 636.08
+    },
+    {
+     "w": "cuando",
+     "start": 636.36,
+     "end": 636.78
+    },
+    {
+     "w": "algo",
+     "start": 636.5,
+     "end": 636.86
+    },
+    {
+     "w": "se",
+     "start": 636.86,
+     "end": 637.34
+    },
+    {
+     "w": "ubica",
+     "start": 637.34,
+     "end": 638.32
+    },
+    {
+     "w": "dentro",
+     "start": 638.32,
+     "end": 638.88
+    },
+    {
+     "w": "de",
+     "start": 638.88,
+     "end": 639.14
+    },
+    {
+     "w": "algo",
+     "start": 639.14,
+     "end": 639.44
+    },
+    {
+     "w": "con",
+     "start": 639.44,
+     "end": 639.72
+    },
+    {
+     "w": "fronteras",
+     "start": 639.72,
+     "end": 640.32
+    },
+    {
+     "w": "como",
+     "start": 640.48,
+     "end": 640.64
+    },
+    {
+     "w": "una",
+     "start": 640.64,
+     "end": 641.7
+    },
+    {
+     "w": "ciudad",
+     "start": 641.7,
+     "end": 642.1
+    },
+    {
+     "w": "un",
+     "start": 642.9,
+     "end": 643.32
+    },
+    {
+     "w": "pais",
+     "start": 643.0,
+     "end": 643.38
+    },
+    {
+     "w": "un",
+     "start": 644.22,
+     "end": 644.68
+    },
+    {
+     "w": "cuarto",
+     "start": 644.3,
+     "end": 644.72
+    },
+    {
+     "w": "o",
+     "start": 644.72,
+     "end": 645.34
+    },
+    {
+     "w": "una",
+     "start": 645.34,
+     "end": 645.76
+    },
+    {
+     "w": "piscina",
+     "start": 645.76,
+     "end": 646.52
+    },
+    {
+     "w": "ahora",
+     "start": 647.32,
+     "end": 647.76
+    },
+    {
+     "w": "solo",
+     "start": 647.48,
+     "end": 647.7
+    },
+    {
+     "w": "escucha",
+     "start": 647.7,
+     "end": 648.1
+    },
+    {
+     "w": "esta",
+     "start": 648.1,
+     "end": 648.24
+    },
+    {
+     "w": "pregunta",
+     "start": 648.24,
+     "end": 648.66
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 651.46,
+   "end": 652.69,
+   "lines": [
+    "Ella acaba de preguntar “where does she live?” “Where does she live?” significa “¿dónde vive ella?” Así es",
+    "cómo preguntas “¿dónde vive ella?” Escucha y repite."
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 651.46,
+     "end": 651.46
+    },
+    {
+     "w": "acaba",
+     "start": 651.46,
+     "end": 651.98
+    },
+    {
+     "w": "de",
+     "start": 651.98,
+     "end": 652.14
+    },
+    {
+     "w": "preguntar",
+     "start": 652.14,
+     "end": 652.8
+    },
+    {
+     "w": "where",
+     "start": 653.2,
+     "end": 653.78
+    },
+    {
+     "w": "does",
+     "start": 653.48,
+     "end": 653.76
+    },
+    {
+     "w": "she",
+     "start": 653.76,
+     "end": 654.02
+    },
+    {
+     "w": "live",
+     "start": 654.02,
+     "end": 654.46
+    },
+    {
+     "w": "where",
+     "start": 654.9,
+     "end": 655.66
+    },
+    {
+     "w": "does",
+     "start": 655.66,
+     "end": 655.88
+    },
+    {
+     "w": "she",
+     "start": 655.88,
+     "end": 656.08
+    },
+    {
+     "w": "live",
+     "start": 656.08,
+     "end": 656.5
+    },
+    {
+     "w": "significa",
+     "start": 656.5,
+     "end": 657.44
+    },
+    {
+     "w": "donde",
+     "start": 658.0,
+     "end": 658.72
+    },
+    {
+     "w": "vive",
+     "start": 658.42,
+     "end": 658.76
+    },
+    {
+     "w": "ella",
+     "start": 658.76,
+     "end": 659.18
+    },
+    {
+     "w": "asi",
+     "start": 659.94,
+     "end": 660.62
+    },
+    {
+     "w": "es",
+     "start": 660.4,
+     "end": 660.7
+    },
+    {
+     "w": "como",
+     "start": 660.7,
+     "end": 660.9
+    },
+    {
+     "w": "preguntas",
+     "start": 660.9,
+     "end": 661.44
+    },
+    {
+     "w": "donde",
+     "start": 661.7,
+     "end": 662.44
+    },
+    {
+     "w": "vive",
+     "start": 662.44,
+     "end": 662.76
+    },
+    {
+     "w": "ella",
+     "start": 662.76,
+     "end": 663.26
+    },
+    {
+     "w": "escucha",
+     "start": 664.08,
+     "end": 664.76
+    },
+    {
+     "w": "y",
+     "start": 664.76,
+     "end": 665.06
+    },
+    {
+     "w": "repite",
+     "start": 665.06,
+     "end": 665.96
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 652.7,
+   "end": 654.46,
+   "text": "Where does she live?",
+   "words": [
+    {
+     "w": "where",
+     "start": 652.7,
+     "end": 653.48
+    },
+    {
+     "w": "does",
+     "start": 653.48,
+     "end": 653.78
+    },
+    {
+     "w": "she",
+     "start": 653.78,
+     "end": 654.0
+    },
+    {
+     "w": "live",
+     "start": 654.0,
+     "end": 654.46
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 667.44,
+   "end": 672.04,
+   "text": "Where does she live? Where does she live?",
+   "words": [
+    {
+     "w": "where",
+     "start": 667.44,
+     "end": 668.06
+    },
+    {
+     "w": "does",
+     "start": 668.06,
+     "end": 668.22
+    },
+    {
+     "w": "she",
+     "start": 668.22,
+     "end": 668.38
+    },
+    {
+     "w": "live",
+     "start": 668.38,
+     "end": 668.74
+    },
+    {
+     "w": "where",
+     "start": 671.0,
+     "end": 671.72
+    },
+    {
+     "w": "does",
+     "start": 671.36,
+     "end": 671.5
+    },
+    {
+     "w": "she",
+     "start": 671.5,
+     "end": 671.68
+    },
+    {
+     "w": "live",
+     "start": 671.68,
+     "end": 672.04
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 674.08,
+   "end": 680.94,
+   "lines": [
+    "En la pregunta “where does she live?” ¿qué palabra piensas que significa ‘donde’?"
+   ],
+   "words": [
+    {
+     "w": "en",
+     "start": 673.86,
+     "end": 674.66
+    },
+    {
+     "w": "la",
+     "start": 674.66,
+     "end": 674.76
+    },
+    {
+     "w": "pregunta",
+     "start": 674.76,
+     "end": 675.22
+    },
+    {
+     "w": "where",
+     "start": 675.54,
+     "end": 675.84
+    },
+    {
+     "w": "does",
+     "start": 675.84,
+     "end": 676.02
+    },
+    {
+     "w": "she",
+     "start": 676.02,
+     "end": 676.2
+    },
+    {
+     "w": "live",
+     "start": 676.2,
+     "end": 676.56
+    },
+    {
+     "w": "que",
+     "start": 677.0,
+     "end": 677.48
+    },
+    {
+     "w": "palabra",
+     "start": 677.48,
+     "end": 678.0
+    },
+    {
+     "w": "piensas",
+     "start": 678.0,
+     "end": 678.88
+    },
+    {
+     "w": "que",
+     "start": 678.88,
+     "end": 679.22
+    },
+    {
+     "w": "significa",
+     "start": 679.22,
+     "end": 680.02
+    },
+    {
+     "w": "donde",
+     "start": 680.02,
+     "end": 680.94
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 681.65,
+   "end": 684.38,
+   "text": "Where. Where.",
+   "words": [
+    {
+     "w": "where",
+     "start": 681.65,
+     "end": 682.47
+    },
+    {
+     "w": "where",
+     "start": 683.18,
+     "end": 684.38
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 685.84,
+   "pauseAt": 690.29,
+   "spanish": "Otra vez, ¿Cómo preguntas “¿dónde vive ella?”?",
+   "expected": [
+    "Where does she live?"
+   ],
+   "end": 690.44,
+   "leadEnd": 686.5
+  },
+  {
+   "t": "english",
+   "start": 690.94,
+   "end": 694.19,
+   "text": "Where does she live? Where does she live?",
+   "words": [
+    {
+     "w": "where",
+     "start": 690.94,
+     "end": 691.52
+    },
+    {
+     "w": "does",
+     "start": 691.02,
+     "end": 691.16
+    },
+    {
+     "w": "she",
+     "start": 691.16,
+     "end": 691.34
+    },
+    {
+     "w": "live",
+     "start": 691.34,
+     "end": 691.68
+    },
+    {
+     "w": "where",
+     "start": 691.7,
+     "end": 694.21
+    },
+    {
+     "w": "does",
+     "start": 697.11,
+     "end": 697.55
+    },
+    {
+     "w": "she",
+     "start": 697.18,
+     "end": 697.34
+    },
+    {
+     "w": "live",
+     "start": 697.34,
+     "end": 697.58
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 694.2,
+   "end": 696.04,
+   "lines": [
+    "Ahora escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 694.0,
+     "end": 694.7
+    },
+    {
+     "w": "escucha",
+     "start": 695.02,
+     "end": 695.4
+    },
+    {
+     "w": "esta",
+     "start": 695.4,
+     "end": 695.58
+    },
+    {
+     "w": "pregunta",
+     "start": 695.58,
+     "end": 696.04
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 696.54,
+   "end": 698.74,
+   "text": "Does she live in the suburbs?",
+   "words": [
+    {
+     "w": "does",
+     "start": 696.54,
+     "end": 697.18
+    },
+    {
+     "w": "she",
+     "start": 697.18,
+     "end": 697.34
+    },
+    {
+     "w": "live",
+     "start": 697.34,
+     "end": 697.6
+    },
+    {
+     "w": "in",
+     "start": 697.6,
+     "end": 697.7
+    },
+    {
+     "w": "the",
+     "start": 697.7,
+     "end": 697.8
+    },
+    {
+     "w": "suburbs",
+     "start": 698.28,
+     "end": 698.74
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 698.82,
+   "pauseAt": 703.29,
+   "spanish": "Responde, “sí, ella vive en los suburbios.”",
+   "expected": [
+    "Yes, she lives in the suburbs."
+   ],
+   "end": 703.44
+  },
+  {
+   "t": "english",
+   "start": 703.24,
+   "end": 706.64,
+   "text": "Yes, she lives in the suburbs.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 704.14,
+     "end": 705.6
+    },
+    {
+     "w": "she",
+     "start": 705.34,
+     "end": 705.76
+    },
+    {
+     "w": "lives",
+     "start": 705.48,
+     "end": 705.9
+    },
+    {
+     "w": "in",
+     "start": 705.9,
+     "end": 706.06
+    },
+    {
+     "w": "the",
+     "start": 706.06,
+     "end": 706.18
+    },
+    {
+     "w": "suburbs",
+     "start": 706.18,
+     "end": 706.64
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 710.32,
+   "end": 712.94,
+   "lines": [
+    "Ahora escucha estas preguntas."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 709.12,
+     "end": 711.0
+    },
+    {
+     "w": "escucha",
+     "start": 711.0,
+     "end": 711.86
+    },
+    {
+     "w": "estas",
+     "start": 712.18,
+     "end": 712.74
+    },
+    {
+     "w": "preguntas",
+     "start": 712.42,
+     "end": 712.94
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 713.48,
+   "end": 716.36,
+   "text": "Where do you live? Do you live in the suburbs?",
+   "words": [
+    {
+     "w": "where",
+     "start": 713.86,
+     "end": 714.58
+    },
+    {
+     "w": "do",
+     "start": 714.2,
+     "end": 714.32
+    },
+    {
+     "w": "you",
+     "start": 714.32,
+     "end": 714.44
+    },
+    {
+     "w": "live",
+     "start": 714.44,
+     "end": 714.8
+    },
+    {
+     "w": "do",
+     "start": 715.02,
+     "end": 715.4
+    },
+    {
+     "w": "you",
+     "start": 715.4,
+     "end": 715.52
+    },
+    {
+     "w": "live",
+     "start": 715.52,
+     "end": 715.72
+    },
+    {
+     "w": "in",
+     "start": 715.72,
+     "end": 715.84
+    },
+    {
+     "w": "the",
+     "start": 715.84,
+     "end": 715.94
+    },
+    {
+     "w": "suburbs",
+     "start": 715.94,
+     "end": 716.36
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 717.5,
+   "pauseAt": 721.65,
+   "spanish": "Responde, “No, no vivo en los suburbios.”",
+   "expected": [
+    "No, I don’t live in the suburbs."
+   ],
+   "end": 721.8
+  },
+  {
+   "t": "english",
+   "start": 721.6,
+   "end": 724.36,
+   "text": "No, I don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "no",
+     "start": 721.6,
+     "end": 722.5
+    },
+    {
+     "w": "i",
+     "start": 722.92,
+     "end": 723.04
+    },
+    {
+     "w": "dont",
+     "start": 723.04,
+     "end": 723.38
+    },
+    {
+     "w": "live",
+     "start": 723.38,
+     "end": 723.6
+    },
+    {
+     "w": "in",
+     "start": 723.6,
+     "end": 723.74
+    },
+    {
+     "w": "the",
+     "start": 723.74,
+     "end": 723.86
+    },
+    {
+     "w": "suburbs",
+     "start": 723.86,
+     "end": 724.36
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 728.94,
+   "pauseAt": 731.86,
+   "spanish": "Di, “vivo en la ciudad.”",
+   "expected": [
+    "I live in the city."
+   ],
+   "end": 732.26
+  },
+  {
+   "t": "english",
+   "start": 732.06,
+   "end": 738.46,
+   "text": "I live in the city. I live in the city.",
+   "words": [
+    {
+     "w": "i",
+     "start": 732.54,
+     "end": 733.34
+    },
+    {
+     "w": "live",
+     "start": 732.86,
+     "end": 733.08
+    },
+    {
+     "w": "in",
+     "start": 733.08,
+     "end": 733.22
+    },
+    {
+     "w": "the",
+     "start": 733.22,
+     "end": 733.3
+    },
+    {
+     "w": "city",
+     "start": 733.3,
+     "end": 733.6
+    },
+    {
+     "w": "i",
+     "start": 737.24,
+     "end": 741.18
+    },
+    {
+     "w": "live",
+     "start": 737.58,
+     "end": 737.84
+    },
+    {
+     "w": "in",
+     "start": 737.84,
+     "end": 737.98
+    },
+    {
+     "w": "the",
+     "start": 737.98,
+     "end": 738.08
+    },
+    {
+     "w": "city",
+     "start": 738.08,
+     "end": 738.46
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 741.7,
+   "end": 742.3,
+   "lines": [
+    "Perfecto."
+   ],
+   "words": [
+    {
+     "w": "perfecto",
+     "start": 741.6,
+     "end": 742.34
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 742.94,
+   "pauseAt": 745.11,
+   "spanish": "Di, “vivo en la ciudad.”",
+   "expected": [
+    "I live in the city."
+   ],
+   "end": 745.26
+  },
+  {
+   "t": "english",
+   "start": 745.06,
+   "end": 746.66,
+   "text": "I live in the city.",
+   "words": [
+    {
+     "w": "i",
+     "start": 745.46,
+     "end": 746.2
+    },
+    {
+     "w": "live",
+     "start": 745.8,
+     "end": 746.1
+    },
+    {
+     "w": "in",
+     "start": 746.1,
+     "end": 746.26
+    },
+    {
+     "w": "the",
+     "start": 746.24,
+     "end": 746.36
+    },
+    {
+     "w": "city",
+     "start": 746.4,
+     "end": 746.66
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 750.8,
+   "end": 752.86,
+   "lines": [
+    "Ahora escucha estas preguntas."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 749.6,
+     "end": 751.42
+    },
+    {
+     "w": "escucha",
+     "start": 751.42,
+     "end": 752.04
+    },
+    {
+     "w": "estas",
+     "start": 752.04,
+     "end": 752.26
+    },
+    {
+     "w": "preguntas",
+     "start": 752.26,
+     "end": 752.86
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 753.3,
+   "end": 757.06,
+   "text": "Where do you guys live? Do you guys live in the suburbs?",
+   "words": [
+    {
+     "w": "where",
+     "start": 753.3,
+     "end": 753.96
+    },
+    {
+     "w": "do",
+     "start": 753.96,
+     "end": 754.1
+    },
+    {
+     "w": "you",
+     "start": 754.1,
+     "end": 754.28
+    },
+    {
+     "w": "guys",
+     "start": 754.28,
+     "end": 754.58
+    },
+    {
+     "w": "live",
+     "start": 754.58,
+     "end": 754.94
+    },
+    {
+     "w": "do",
+     "start": 755.32,
+     "end": 755.84
+    },
+    {
+     "w": "you",
+     "start": 755.76,
+     "end": 755.92
+    },
+    {
+     "w": "guys",
+     "start": 755.92,
+     "end": 756.12
+    },
+    {
+     "w": "live",
+     "start": 756.12,
+     "end": 756.4
+    },
+    {
+     "w": "in",
+     "start": 756.4,
+     "end": 756.54
+    },
+    {
+     "w": "the",
+     "start": 756.54,
+     "end": 756.64
+    },
+    {
+     "w": "suburbs",
+     "start": 756.64,
+     "end": 757.06
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 757.76,
+   "pauseAt": 761.99,
+   "spanish": "Responde, “No, no vivimos en los suburbios.”",
+   "expected": [
+    "No, we don't live in the suburbs."
+   ],
+   "end": 762.14
+  },
+  {
+   "t": "english",
+   "start": 761.94,
+   "end": 771.22,
+   "text": "No, we don’t live in the suburbs. No, we don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "no",
+     "start": 761.94,
+     "end": 762.78
+    },
+    {
+     "w": "we",
+     "start": 763.26,
+     "end": 763.54
+    },
+    {
+     "w": "dont",
+     "start": 763.34,
+     "end": 763.64
+    },
+    {
+     "w": "live",
+     "start": 763.64,
+     "end": 763.86
+    },
+    {
+     "w": "in",
+     "start": 763.86,
+     "end": 764.02
+    },
+    {
+     "w": "the",
+     "start": 764.02,
+     "end": 764.14
+    },
+    {
+     "w": "suburbs",
+     "start": 764.14,
+     "end": 764.64
+    },
+    {
+     "w": "no",
+     "start": 768.6,
+     "end": 769.22
+    },
+    {
+     "w": "we",
+     "start": 769.54,
+     "end": 769.9
+    },
+    {
+     "w": "dont",
+     "start": 769.76,
+     "end": 770.16
+    },
+    {
+     "w": "live",
+     "start": 770.16,
+     "end": 770.4
+    },
+    {
+     "w": "in",
+     "start": 770.4,
+     "end": 770.54
+    },
+    {
+     "w": "the",
+     "start": 770.54,
+     "end": 770.66
+    },
+    {
+     "w": "suburbs",
+     "start": 770.66,
+     "end": 771.22
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 776.42,
+   "end": 777.1,
+   "lines": [
+    "Excelente."
+   ],
+   "words": [
+    {
+     "w": "excelente",
+     "start": 776.48,
+     "end": 777.12
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 777.46,
+   "pauseAt": 780.95,
+   "spanish": "¿Cómo se dice “no vivimos en los suburbios”?",
+   "expected": [
+    "We don’t live in the suburbs."
+   ],
+   "end": 781.1
+  },
+  {
+   "t": "english",
+   "start": 780.9,
+   "end": 783.18,
+   "text": "We don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "we",
+     "start": 780.9,
+     "end": 781.78
+    },
+    {
+     "w": "dont",
+     "start": 781.78,
+     "end": 782.2
+    },
+    {
+     "w": "live",
+     "start": 782.2,
+     "end": 782.44
+    },
+    {
+     "w": "in",
+     "start": 782.44,
+     "end": 782.58
+    },
+    {
+     "w": "the",
+     "start": 782.58,
+     "end": 782.66
+    },
+    {
+     "w": "suburbs",
+     "start": 782.66,
+     "end": 783.18
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 787.44,
+   "end": 788.22,
+   "lines": [
+    "Perfecto."
+   ],
+   "words": [
+    {
+     "w": "perfecto",
+     "start": 786.24,
+     "end": 788.26
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 788.56,
+   "end": 790.0,
+   "lines": [
+    "Escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 788.02,
+     "end": 789.34
+    },
+    {
+     "w": "esta",
+     "start": 789.34,
+     "end": 789.54
+    },
+    {
+     "w": "pregunta",
+     "start": 789.54,
+     "end": 790.0
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 791.44,
+   "end": 792.59,
+   "text": "Then you guys live downtown?",
+   "words": [
+    {
+     "w": "then",
+     "start": 791.44,
+     "end": 792.02
+    },
+    {
+     "w": "you",
+     "start": 791.55,
+     "end": 791.73
+    },
+    {
+     "w": "guys",
+     "start": 791.73,
+     "end": 791.97
+    },
+    {
+     "w": "live",
+     "start": 791.97,
+     "end": 792.25
+    },
+    {
+     "w": "downtown",
+     "start": 792.25,
+     "end": 792.59
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 793.6,
+   "end": 808.33,
+   "lines": [
+    "Ella acaba de preguntar “Then you guys live downtown?”. “Then you guys live downtown?” significa “Entonces, ustedes viven en el centro?” Escucha y repite la palabra “centro” en inglés."
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 793.6,
+     "end": 794.38
+    },
+    {
+     "w": "acaba",
+     "start": 794.7,
+     "end": 795.18
+    },
+    {
+     "w": "de",
+     "start": 794.86,
+     "end": 795.0
+    },
+    {
+     "w": "preguntar",
+     "start": 795.0,
+     "end": 795.66
+    },
+    {
+     "w": "then",
+     "start": 796.22,
+     "end": 796.76
+    },
+    {
+     "w": "you",
+     "start": 796.34,
+     "end": 796.46
+    },
+    {
+     "w": "guys",
+     "start": 796.46,
+     "end": 796.7
+    },
+    {
+     "w": "live",
+     "start": 796.7,
+     "end": 796.92
+    },
+    {
+     "w": "downtown",
+     "start": 796.92,
+     "end": 797.38
+    },
+    {
+     "w": "then",
+     "start": 798.66,
+     "end": 799.05
+    },
+    {
+     "w": "you",
+     "start": 798.74,
+     "end": 798.86
+    },
+    {
+     "w": "guys",
+     "start": 798.86,
+     "end": 799.12
+    },
+    {
+     "w": "live",
+     "start": 799.12,
+     "end": 799.32
+    },
+    {
+     "w": "downtown",
+     "start": 799.32,
+     "end": 799.82
+    },
+    {
+     "w": "significa",
+     "start": 800.62,
+     "end": 801.4
+    },
+    {
+     "w": "entonces",
+     "start": 801.76,
+     "end": 802.46
+    },
+    {
+     "w": "ustedes",
+     "start": 802.66,
+     "end": 803.04
+    },
+    {
+     "w": "viven",
+     "start": 803.04,
+     "end": 803.52
+    },
+    {
+     "w": "en",
+     "start": 803.52,
+     "end": 803.72
+    },
+    {
+     "w": "el",
+     "start": 803.72,
+     "end": 803.92
+    },
+    {
+     "w": "centro",
+     "start": 803.92,
+     "end": 804.24
+    },
+    {
+     "w": "escucha",
+     "start": 805.18,
+     "end": 805.96
+    },
+    {
+     "w": "y",
+     "start": 805.96,
+     "end": 806.26
+    },
+    {
+     "w": "repite",
+     "start": 806.26,
+     "end": 807.0
+    },
+    {
+     "w": "la",
+     "start": 807.0,
+     "end": 807.18
+    },
+    {
+     "w": "palabra",
+     "start": 807.18,
+     "end": 807.58
+    },
+    {
+     "w": "centro",
+     "start": 807.58,
+     "end": 807.98
+    },
+    {
+     "w": "en",
+     "start": 808.22,
+     "end": 808.52
+    },
+    {
+     "w": "ingles",
+     "start": 808.28,
+     "end": 808.54
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 808.34,
+   "end": 811.3,
+   "text": "Downtown. Downtown.",
+   "words": [
+    {
+     "w": "downtown",
+     "start": 808.34,
+     "end": 809.94
+    },
+    {
+     "w": "downtown",
+     "start": 809.9,
+     "end": 811.3
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 814.6,
+   "pauseAt": 818.1,
+   "spanish": "¿Cómo se dice ‘centro’ en inglés?",
+   "expected": [
+    "Downtown."
+   ],
+   "end": 818.34
+  },
+  {
+   "t": "english",
+   "start": 818.44,
+   "end": 822.4,
+   "text": "Downtown. Downtown.",
+   "words": [
+    {
+     "w": "downtown",
+     "start": 818.44,
+     "end": 819.0
+    },
+    {
+     "w": "downtown",
+     "start": 821.45,
+     "end": 822.35
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 823.84,
+   "end": 826.26,
+   "lines": [
+    "Escucha la misma pregunta otra vez."
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 824.15,
+     "end": 824.91
+    },
+    {
+     "w": "la",
+     "start": 824.72,
+     "end": 824.88
+    },
+    {
+     "w": "misma",
+     "start": 824.88,
+     "end": 825.26
+    },
+    {
+     "w": "pregunta",
+     "start": 825.26,
+     "end": 825.74
+    },
+    {
+     "w": "otra",
+     "start": 825.74,
+     "end": 825.94
+    },
+    {
+     "w": "vez",
+     "start": 825.94,
+     "end": 826.26
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 826.92,
+   "end": 828.6,
+   "text": "Then you guys live downtown?",
+   "words": [
+    {
+     "w": "then",
+     "start": 826.92,
+     "end": 827.56
+    },
+    {
+     "w": "you",
+     "start": 827.56,
+     "end": 827.72
+    },
+    {
+     "w": "guys",
+     "start": 827.72,
+     "end": 828.0
+    },
+    {
+     "w": "live",
+     "start": 828.0,
+     "end": 828.24
+    },
+    {
+     "w": "downtown",
+     "start": 828.24,
+     "end": 828.6
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 829.82,
+   "pauseAt": 833.46,
+   "spanish": "Responde, “sí, vivimos en el centro.”",
+   "expected": [
+    "Yes, we live downtown."
+   ],
+   "end": 833.9
+  },
+  {
+   "t": "english",
+   "start": 833.7,
+   "end": 835.4,
+   "text": "Yes, we live downtown.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 833.7,
+     "end": 834.28
+    },
+    {
+     "w": "we",
+     "start": 834.66,
+     "end": 834.8
+    },
+    {
+     "w": "live",
+     "start": 834.8,
+     "end": 835.06
+    },
+    {
+     "w": "downtown",
+     "start": 835.06,
+     "end": 835.4
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 836.64,
+   "end": 837.12,
+   "lines": [
+    "Sí."
+   ],
+   "words": [
+    {
+     "w": "sí",
+     "start": 836.64,
+     "end": 837.12
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 839.18,
+   "end": 841.3,
+   "lines": [
+    "Solo escucha su respuesta:"
+   ],
+   "words": [
+    {
+     "w": "solo",
+     "start": 839.02,
+     "end": 839.94
+    },
+    {
+     "w": "escucha",
+     "start": 839.94,
+     "end": 840.4
+    },
+    {
+     "w": "su",
+     "start": 840.4,
+     "end": 840.6
+    },
+    {
+     "w": "respuesta",
+     "start": 840.6,
+     "end": 841.3
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 841.68,
+   "end": 842.48,
+   "text": "What?",
+   "words": [
+    {
+     "w": "what",
+     "start": 841.68,
+     "end": 842.48
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 842.84,
+   "end": 848.08,
+   "lines": [
+    "Ella no entendió lo que dijiste. Di, \"vivimos en el centro.”"
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 842.28,
+     "end": 843.28
+    },
+    {
+     "w": "no",
+     "start": 843.28,
+     "end": 843.52
+    },
+    {
+     "w": "entendio",
+     "start": 843.52,
+     "end": 844.42
+    },
+    {
+     "w": "lo",
+     "start": 844.42,
+     "end": 844.72
+    },
+    {
+     "w": "que",
+     "start": 844.72,
+     "end": 844.9
+    },
+    {
+     "w": "dijiste",
+     "start": 844.9,
+     "end": 845.42
+    },
+    {
+     "w": "di",
+     "start": 845.98,
+     "end": 846.52
+    },
+    {
+     "w": "vivimos",
+     "start": 847.04,
+     "end": 847.64
+    },
+    {
+     "w": "en",
+     "start": 847.46,
+     "end": 847.6
+    },
+    {
+     "w": "el",
+     "start": 847.6,
+     "end": 847.68
+    },
+    {
+     "w": "centro",
+     "start": 847.68,
+     "end": 848.08
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 848.32,
+   "end": 849.7,
+   "text": "We live downtown.",
+   "words": [
+    {
+     "w": "we",
+     "start": 848.32,
+     "end": 849.04
+    },
+    {
+     "w": "live",
+     "start": 849.04,
+     "end": 849.32
+    },
+    {
+     "w": "downtown",
+     "start": 849.32,
+     "end": 849.7
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 852.94,
+   "pauseAt": 854.93,
+   "spanish": "¿Cómo se dice “vivimos en el centro”?",
+   "expected": [
+    "We live downtown."
+   ],
+   "end": 855.08
+  },
+  {
+   "t": "english",
+   "start": 854.88,
+   "end": 856.12,
+   "text": "We live downtown.",
+   "words": [
+    {
+     "w": "we",
+     "start": 854.88,
+     "end": 855.54
+    },
+    {
+     "w": "live",
+     "start": 855.54,
+     "end": 855.82
+    },
+    {
+     "w": "downtown",
+     "start": 855.82,
+     "end": 856.12
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 860.44,
+   "end": 861.2,
+   "lines": [
+    "Exacto."
+   ],
+   "words": [
+    {
+     "w": "exacto",
+     "start": 859.39,
+     "end": 861.41
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 861.56,
+   "pauseAt": 864.19,
+   "spanish": "Ahora di, “vivimos en la ciudad.”",
+   "expected": [
+    "We live in the city."
+   ],
+   "end": 864.34,
+   "leadEnd": 862.14
+  },
+  {
+   "t": "english",
+   "start": 864.14,
+   "end": 865.76,
+   "text": "We live in the city.",
+   "words": [
+    {
+     "w": "we",
+     "start": 864.14,
+     "end": 864.94
+    },
+    {
+     "w": "live",
+     "start": 864.94,
+     "end": 865.26
+    },
+    {
+     "w": "in",
+     "start": 865.26,
+     "end": 865.4
+    },
+    {
+     "w": "the",
+     "start": 865.4,
+     "end": 865.5
+    },
+    {
+     "w": "city",
+     "start": 865.5,
+     "end": 865.76
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 866.88,
+   "end": 867.12,
+   "lines": [
+    "Sí."
+   ],
+   "words": [
+    {
+     "w": "sí",
+     "start": 866.88,
+     "end": 867.12
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 870.1,
+   "pauseAt": 873.63,
+   "spanish": "Di, “no vivimos en los suburbios.”",
+   "expected": [
+    "We don’t live in the suburbs."
+   ],
+   "end": 873.78
+  },
+  {
+   "t": "english",
+   "start": 873.58,
+   "end": 875.9,
+   "text": "We don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "we",
+     "start": 874.12,
+     "end": 875.12
+    },
+    {
+     "w": "dont",
+     "start": 874.58,
+     "end": 874.98
+    },
+    {
+     "w": "live",
+     "start": 874.98,
+     "end": 875.2
+    },
+    {
+     "w": "in",
+     "start": 875.2,
+     "end": 875.34
+    },
+    {
+     "w": "the",
+     "start": 875.34,
+     "end": 875.44
+    },
+    {
+     "w": "suburbs",
+     "start": 875.44,
+     "end": 875.9
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 879.48,
+   "pauseAt": 884.09,
+   "spanish": "And ¿Cómo se dice “pero no vivimos en los suburbios.”?",
+   "expected": [
+    "But we don’t live in the suburbs."
+   ],
+   "end": 884.24
+  },
+  {
+   "t": "english",
+   "start": 884.04,
+   "end": 885.98,
+   "text": "But we don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "but",
+     "start": 884.04,
+     "end": 884.66
+    },
+    {
+     "w": "we",
+     "start": 884.66,
+     "end": 884.8
+    },
+    {
+     "w": "dont",
+     "start": 884.8,
+     "end": 885.08
+    },
+    {
+     "w": "live",
+     "start": 885.08,
+     "end": 885.32
+    },
+    {
+     "w": "in",
+     "start": 885.32,
+     "end": 885.46
+    },
+    {
+     "w": "the",
+     "start": 885.46,
+     "end": 885.56
+    },
+    {
+     "w": "suburbs",
+     "start": 885.56,
+     "end": 885.98
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 889.5,
+   "end": 890.3,
+   "lines": [
+    "Eso."
+   ],
+   "words": [
+    {
+     "w": "eso",
+     "start": 889.46,
+     "end": 890.38
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 890.7,
+   "end": 892.34,
+   "lines": [
+    "Ahora escucha esta pregunta"
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 890.1,
+     "end": 891.16
+    },
+    {
+     "w": "escucha",
+     "start": 891.36,
+     "end": 891.74
+    },
+    {
+     "w": "esta",
+     "start": 891.7,
+     "end": 891.9
+    },
+    {
+     "w": "pregunta",
+     "start": 891.9,
+     "end": 892.34
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 893.02,
+   "end": 894.98,
+   "text": "Do they live in the countryside?",
+   "words": [
+    {
+     "w": "do",
+     "start": 893.02,
+     "end": 893.9
+    },
+    {
+     "w": "they",
+     "start": 893.9,
+     "end": 894.08
+    },
+    {
+     "w": "live",
+     "start": 894.08,
+     "end": 894.32
+    },
+    {
+     "w": "in",
+     "start": 894.32,
+     "end": 894.42
+    },
+    {
+     "w": "the",
+     "start": 894.42,
+     "end": 894.52
+    },
+    {
+     "w": "countryside",
+     "start": 894.52,
+     "end": 894.98
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 895.76,
+   "end": 909.04,
+   "lines": [
+    "Ella acaba de preguntar “Do they live in the countryside?” “Do they live in the countryside?” significa “¿ellos viven en el campo?” Escucha y repite la palabra ‘campo’ en inglés."
+   ],
+   "words": [
+    {
+     "w": "ella",
+     "start": 895.76,
+     "end": 896.54
+    },
+    {
+     "w": "acaba",
+     "start": 896.54,
+     "end": 896.94
+    },
+    {
+     "w": "de",
+     "start": 896.94,
+     "end": 897.08
+    },
+    {
+     "w": "preguntar",
+     "start": 897.08,
+     "end": 897.7
+    },
+    {
+     "w": "do",
+     "start": 898.22,
+     "end": 898.66
+    },
+    {
+     "w": "they",
+     "start": 898.28,
+     "end": 898.42
+    },
+    {
+     "w": "live",
+     "start": 898.42,
+     "end": 898.66
+    },
+    {
+     "w": "in",
+     "start": 898.66,
+     "end": 898.76
+    },
+    {
+     "w": "the",
+     "start": 898.76,
+     "end": 898.86
+    },
+    {
+     "w": "countryside",
+     "start": 898.86,
+     "end": 899.38
+    },
+    {
+     "w": "do",
+     "start": 899.82,
+     "end": 900.42
+    },
+    {
+     "w": "they",
+     "start": 900.42,
+     "end": 900.56
+    },
+    {
+     "w": "live",
+     "start": 900.56,
+     "end": 900.76
+    },
+    {
+     "w": "in",
+     "start": 900.76,
+     "end": 900.84
+    },
+    {
+     "w": "the",
+     "start": 900.84,
+     "end": 900.94
+    },
+    {
+     "w": "countryside",
+     "start": 900.94,
+     "end": 901.44
+    },
+    {
+     "w": "significa",
+     "start": 902.06,
+     "end": 902.84
+    },
+    {
+     "w": "ellos",
+     "start": 903.4,
+     "end": 903.98
+    },
+    {
+     "w": "viven",
+     "start": 903.98,
+     "end": 904.36
+    },
+    {
+     "w": "en",
+     "start": 904.36,
+     "end": 904.46
+    },
+    {
+     "w": "el",
+     "start": 904.46,
+     "end": 904.52
+    },
+    {
+     "w": "campo",
+     "start": 904.52,
+     "end": 904.86
+    },
+    {
+     "w": "escucha",
+     "start": 905.54,
+     "end": 906.32
+    },
+    {
+     "w": "y",
+     "start": 906.32,
+     "end": 906.64
+    },
+    {
+     "w": "repite",
+     "start": 906.64,
+     "end": 907.34
+    },
+    {
+     "w": "la",
+     "start": 907.34,
+     "end": 907.46
+    },
+    {
+     "w": "palabra",
+     "start": 907.46,
+     "end": 907.84
+    },
+    {
+     "w": "campo",
+     "start": 908.2,
+     "end": 908.82
+    },
+    {
+     "w": "en",
+     "start": 908.46,
+     "end": 908.76
+    },
+    {
+     "w": "ingles",
+     "start": 908.76,
+     "end": 909.04
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 909.87,
+   "end": 914.34,
+   "text": "Countryside. Countryside.",
+   "words": [
+    {
+     "w": "countryside",
+     "start": 909.87,
+     "end": 910.62
+    },
+    {
+     "w": "countryside",
+     "start": 913.56,
+     "end": 914.34
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 915.54,
+   "pauseAt": 918.89,
+   "spanish": "Y ¿Cómo se dice ‘en el campo’?",
+   "expected": [
+    "In the countryside."
+   ],
+   "end": 919.04
+  },
+  {
+   "t": "english",
+   "start": 918.84,
+   "end": 924.84,
+   "text": "In the countryside. In the countryside.",
+   "words": [
+    {
+     "w": "in",
+     "start": 918.84,
+     "end": 919.92
+    },
+    {
+     "w": "the",
+     "start": 919.92,
+     "end": 920.06
+    },
+    {
+     "w": "countryside",
+     "start": 920.06,
+     "end": 920.68
+    },
+    {
+     "w": "in",
+     "start": 921.06,
+     "end": 923.82
+    },
+    {
+     "w": "the",
+     "start": 923.82,
+     "end": 924.0
+    },
+    {
+     "w": "countryside",
+     "start": 924.12,
+     "end": 924.84
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 926.86,
+   "end": 929.64,
+   "lines": [
+    "Ahora escucha estas preguntas:"
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 925.66,
+     "end": 927.82
+    },
+    {
+     "w": "escucha",
+     "start": 927.82,
+     "end": 928.42
+    },
+    {
+     "w": "estas",
+     "start": 928.74,
+     "end": 929.4
+    },
+    {
+     "w": "preguntas",
+     "start": 929.08,
+     "end": 929.64
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 930.3,
+   "end": 933.32,
+   "text": "Where do they live? Do they live in the countryside?",
+   "words": [
+    {
+     "w": "where",
+     "start": 930.3,
+     "end": 931.14
+    },
+    {
+     "w": "do",
+     "start": 931.14,
+     "end": 931.26
+    },
+    {
+     "w": "they",
+     "start": 931.26,
+     "end": 931.42
+    },
+    {
+     "w": "live",
+     "start": 931.42,
+     "end": 931.78
+    },
+    {
+     "w": "do",
+     "start": 932.22,
+     "end": 932.5
+    },
+    {
+     "w": "they",
+     "start": 932.28,
+     "end": 932.42
+    },
+    {
+     "w": "live",
+     "start": 932.42,
+     "end": 932.7
+    },
+    {
+     "w": "in",
+     "start": 932.7,
+     "end": 932.82
+    },
+    {
+     "w": "the",
+     "start": 932.82,
+     "end": 932.9
+    },
+    {
+     "w": "countryside",
+     "start": 932.9,
+     "end": 933.32
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 934.42,
+   "pauseAt": 938.99,
+   "spanish": "Responde, “sí, viven en el campo.”",
+   "expected": [
+    "Yes, they live in the countryside.",
+    "They live in the countryside."
+   ],
+   "end": 939.14
+  },
+  {
+   "t": "english",
+   "start": 939.14,
+   "end": 949.5,
+   "text": "Yes, they live in the countryside. They live in the countryside.",
+   "words": [
+    {
+     "w": "yes",
+     "start": 939.14,
+     "end": 940.06
+    },
+    {
+     "w": "they",
+     "start": 940.54,
+     "end": 940.82
+    },
+    {
+     "w": "live",
+     "start": 940.82,
+     "end": 941.12
+    },
+    {
+     "w": "in",
+     "start": 941.12,
+     "end": 941.28
+    },
+    {
+     "w": "the",
+     "start": 941.28,
+     "end": 941.38
+    },
+    {
+     "w": "countryside",
+     "start": 941.38,
+     "end": 941.94
+    },
+    {
+     "w": "they",
+     "start": 948.03,
+     "end": 948.47
+    },
+    {
+     "w": "live",
+     "start": 948.18,
+     "end": 948.6
+    },
+    {
+     "w": "in",
+     "start": 948.6,
+     "end": 948.76
+    },
+    {
+     "w": "the",
+     "start": 948.76,
+     "end": 948.9
+    },
+    {
+     "w": "countryside",
+     "start": 948.9,
+     "end": 949.5
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 952.9,
+   "pauseAt": 957.39,
+   "spanish": "Otra vez, di, “ellos viven en el campo.”",
+   "expected": [
+    "They live in the countryside."
+   ],
+   "end": 957.54,
+   "leadEnd": 954.02
+  },
+  {
+   "t": "english",
+   "start": 957.34,
+   "end": 959.28,
+   "text": "They live in the countryside.",
+   "words": [
+    {
+     "w": "they",
+     "start": 957.34,
+     "end": 958.22
+    },
+    {
+     "w": "live",
+     "start": 958.22,
+     "end": 958.52
+    },
+    {
+     "w": "in",
+     "start": 958.52,
+     "end": 958.66
+    },
+    {
+     "w": "the",
+     "start": 958.66,
+     "end": 958.76
+    },
+    {
+     "w": "countryside",
+     "start": 958.76,
+     "end": 959.28
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 962.24,
+   "end": 963.44,
+   "lines": [
+    "Buen trabajo."
+   ],
+   "words": [
+    {
+     "w": "Buen",
+     "start": 962.36,
+     "end": 963.06
+    },
+    {
+     "w": "trabajo",
+     "start": 963.06,
+     "end": 963.44
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 964.0,
+   "end": 965.32,
+   "lines": [
+    "Escucha esta pregunta:"
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 963.24,
+     "end": 964.58
+    },
+    {
+     "w": "esta",
+     "start": 964.58,
+     "end": 964.84
+    },
+    {
+     "w": "pregunta",
+     "start": 964.84,
+     "end": 965.32
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 966.0,
+   "end": 967.52,
+   "text": "Do they live downtown?",
+   "words": [
+    {
+     "w": "do",
+     "start": 966.0,
+     "end": 966.72
+    },
+    {
+     "w": "they",
+     "start": 966.72,
+     "end": 966.88
+    },
+    {
+     "w": "live",
+     "start": 966.88,
+     "end": 967.14
+    },
+    {
+     "w": "downtown",
+     "start": 967.14,
+     "end": 967.52
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 968.42,
+   "pauseAt": 972.28,
+   "spanish": "Di, “ellos no viven en el centro.”",
+   "expected": [
+    "They don’t live downtown."
+   ],
+   "end": 972.72
+  },
+  {
+   "t": "english",
+   "start": 972.9,
+   "end": 974.1,
+   "text": "They don’t live downtown.",
+   "words": [
+    {
+     "w": "they",
+     "start": 972.9,
+     "end": 973.5
+    },
+    {
+     "w": "dont",
+     "start": 973.12,
+     "end": 973.52
+    },
+    {
+     "w": "live",
+     "start": 973.52,
+     "end": 973.74
+    },
+    {
+     "w": "downtown",
+     "start": 973.74,
+     "end": 974.1
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 978.32,
+   "end": 979.62,
+   "lines": [
+    "Eso. Y"
+   ],
+   "words": [
+    {
+     "w": "eso",
+     "start": 978.67,
+     "end": 979.39
+    },
+    {
+     "w": "y",
+     "start": 979.55,
+     "end": 979.85
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 979.62,
+   "end": 980.88,
+   "lines": [
+    "Escucha esta pregunta:"
+   ],
+   "words": [
+    {
+     "w": "escucha",
+     "start": 979.62,
+     "end": 980.22
+    },
+    {
+     "w": "esta",
+     "start": 980.22,
+     "end": 980.42
+    },
+    {
+     "w": "pregunta",
+     "start": 980.42,
+     "end": 980.88
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 981.24,
+   "end": 983.04,
+   "text": "Do they live in the suburbs?",
+   "words": [
+    {
+     "w": "do",
+     "start": 981.24,
+     "end": 981.98
+    },
+    {
+     "w": "they",
+     "start": 981.98,
+     "end": 982.12
+    },
+    {
+     "w": "live",
+     "start": 982.12,
+     "end": 982.42
+    },
+    {
+     "w": "in",
+     "start": 982.42,
+     "end": 982.54
+    },
+    {
+     "w": "the",
+     "start": 982.54,
+     "end": 982.64
+    },
+    {
+     "w": "suburbs",
+     "start": 982.64,
+     "end": 983.04
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 983.88,
+   "pauseAt": 988.21,
+   "spanish": "Di, “no, no viven en los suburbios.”",
+   "expected": [
+    "No, they don’t live in the suburbs."
+   ],
+   "end": 988.36
+  },
+  {
+   "t": "english",
+   "start": 988.16,
+   "end": 991.36,
+   "text": "No, they don’t live in the suburbs.",
+   "words": [
+    {
+     "w": "no",
+     "start": 988.16,
+     "end": 989.08
+    },
+    {
+     "w": "they",
+     "start": 989.6,
+     "end": 989.72
+    },
+    {
+     "w": "dont",
+     "start": 989.72,
+     "end": 990.18
+    },
+    {
+     "w": "live",
+     "start": 990.18,
+     "end": 990.48
+    },
+    {
+     "w": "in",
+     "start": 990.48,
+     "end": 990.68
+    },
+    {
+     "w": "the",
+     "start": 990.68,
+     "end": 990.82
+    },
+    {
+     "w": "suburbs",
+     "start": 990.82,
+     "end": 991.36
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 995.98,
+   "end": 997.84,
+   "lines": [
+    "Ahora escucha esta pregunta."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 995.82,
+     "end": 996.74
+    },
+    {
+     "w": "escucha",
+     "start": 996.74,
+     "end": 997.2
+    },
+    {
+     "w": "esta",
+     "start": 997.2,
+     "end": 997.38
+    },
+    {
+     "w": "pregunta",
+     "start": 997.38,
+     "end": 997.84
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 998.2,
+   "end": 999.6,
+   "text": "They live in the city?",
+   "words": [
+    {
+     "w": "they",
+     "start": 998.2,
+     "end": 998.78
+    },
+    {
+     "w": "live",
+     "start": 998.78,
+     "end": 999.0
+    },
+    {
+     "w": "in",
+     "start": 999.0,
+     "end": 999.14
+    },
+    {
+     "w": "the",
+     "start": 999.14,
+     "end": 999.26
+    },
+    {
+     "w": "city",
+     "start": 999.26,
+     "end": 999.6
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 1000.56,
+   "end": 1020.78,
+   "lines": [
+    "¿Escuchaste eso? Podemos crear preguntas usando la estructura normal de una oración. Si haces una pregunta así en el futuro, no olvides usar una entonación ascendente al final para diferenciarla de una oración normal. Di, \"no, no viven en la ciudad.”"
+   ],
+   "words": [
+    {
+     "w": "escuchaste",
+     "start": 1000.61,
+     "end": 1001.43
+    },
+    {
+     "w": "eso",
+     "start": 1001.28,
+     "end": 1001.6
+    },
+    {
+     "w": "podemos",
+     "start": 1002.36,
+     "end": 1003.18
+    },
+    {
+     "w": "crear",
+     "start": 1003.18,
+     "end": 1003.42
+    },
+    {
+     "w": "preguntas",
+     "start": 1003.42,
+     "end": 1004.02
+    },
+    {
+     "w": "usando",
+     "start": 1004.02,
+     "end": 1004.52
+    },
+    {
+     "w": "la",
+     "start": 1004.52,
+     "end": 1004.74
+    },
+    {
+     "w": "estructura",
+     "start": 1004.74,
+     "end": 1005.28
+    },
+    {
+     "w": "normal",
+     "start": 1005.28,
+     "end": 1005.64
+    },
+    {
+     "w": "de",
+     "start": 1005.64,
+     "end": 1005.94
+    },
+    {
+     "w": "una",
+     "start": 1005.94,
+     "end": 1006.1
+    },
+    {
+     "w": "oracion",
+     "start": 1006.1,
+     "end": 1006.68
+    },
+    {
+     "w": "si",
+     "start": 1007.24,
+     "end": 1007.82
+    },
+    {
+     "w": "haces",
+     "start": 1007.56,
+     "end": 1007.86
+    },
+    {
+     "w": "una",
+     "start": 1007.86,
+     "end": 1008.02
+    },
+    {
+     "w": "pregunta",
+     "start": 1008.02,
+     "end": 1008.48
+    },
+    {
+     "w": "asi",
+     "start": 1008.48,
+     "end": 1008.94
+    },
+    {
+     "w": "en",
+     "start": 1008.94,
+     "end": 1009.16
+    },
+    {
+     "w": "el",
+     "start": 1009.16,
+     "end": 1009.24
+    },
+    {
+     "w": "futuro",
+     "start": 1009.24,
+     "end": 1009.62
+    },
+    {
+     "w": "no",
+     "start": 1010.26,
+     "end": 1010.8
+    },
+    {
+     "w": "olvides",
+     "start": 1010.48,
+     "end": 1011.2
+    },
+    {
+     "w": "usar",
+     "start": 1011.2,
+     "end": 1011.56
+    },
+    {
+     "w": "una",
+     "start": 1011.56,
+     "end": 1011.88
+    },
+    {
+     "w": "entonacion",
+     "start": 1011.88,
+     "end": 1012.8
+    },
+    {
+     "w": "ascendente",
+     "start": 1012.8,
+     "end": 1013.88
+    },
+    {
+     "w": "al",
+     "start": 1014.32,
+     "end": 1014.84
+    },
+    {
+     "w": "final",
+     "start": 1014.4,
+     "end": 1014.72
+    },
+    {
+     "w": "para",
+     "start": 1014.72,
+     "end": 1015.04
+    },
+    {
+     "w": "diferenciarla",
+     "start": 1015.04,
+     "end": 1015.94
+    },
+    {
+     "w": "de",
+     "start": 1015.94,
+     "end": 1016.46
+    },
+    {
+     "w": "una",
+     "start": 1016.46,
+     "end": 1016.66
+    },
+    {
+     "w": "oracion",
+     "start": 1016.66,
+     "end": 1017.12
+    },
+    {
+     "w": "normal",
+     "start": 1017.12,
+     "end": 1017.5
+    },
+    {
+     "w": "di",
+     "start": 1018.46,
+     "end": 1019.06
+    },
+    {
+     "w": "no",
+     "start": 1019.28,
+     "end": 1019.76
+    },
+    {
+     "w": "no",
+     "start": 1019.78,
+     "end": 1019.78
+    },
+    {
+     "w": "viven",
+     "start": 1019.78,
+     "end": 1020.2
+    },
+    {
+     "w": "en",
+     "start": 1020.2,
+     "end": 1020.32
+    },
+    {
+     "w": "la",
+     "start": 1020.32,
+     "end": 1020.42
+    },
+    {
+     "w": "ciudad",
+     "start": 1020.42,
+     "end": 1020.78
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 1021.12,
+   "end": 1023.74,
+   "text": "No, they don’t live in the city.",
+   "words": [
+    {
+     "w": "no",
+     "start": 1021.12,
+     "end": 1021.98
+    },
+    {
+     "w": "they",
+     "start": 1022.46,
+     "end": 1022.74
+    },
+    {
+     "w": "dont",
+     "start": 1022.62,
+     "end": 1022.98
+    },
+    {
+     "w": "live",
+     "start": 1022.98,
+     "end": 1023.22
+    },
+    {
+     "w": "in",
+     "start": 1023.22,
+     "end": 1023.38
+    },
+    {
+     "w": "the",
+     "start": 1023.38,
+     "end": 1023.46
+    },
+    {
+     "w": "city",
+     "start": 1023.46,
+     "end": 1023.74
+    }
+   ]
+  },
+  {
+   "t": "prompt",
+   "start": 1028.72,
+   "pauseAt": 1032.19,
+   "spanish": "¿Cómo se dice “viven en el campo.”?",
+   "expected": [
+    "They live in the countryside."
+   ],
+   "end": 1032.34
+  },
+  {
+   "t": "english",
+   "start": 1032.14,
+   "end": 1033.82,
+   "text": "They live in the countryside.",
+   "words": [
+    {
+     "w": "they",
+     "start": 1032.14,
+     "end": 1032.84
+    },
+    {
+     "w": "live",
+     "start": 1032.84,
+     "end": 1033.12
+    },
+    {
+     "w": "in",
+     "start": 1033.12,
+     "end": 1033.24
+    },
+    {
+     "w": "the",
+     "start": 1033.24,
+     "end": 1033.34
+    },
+    {
+     "w": "countryside",
+     "start": 1033.34,
+     "end": 1033.82
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 1038.28,
+   "end": 1039.12,
+   "lines": [
+    "Excelente."
+   ],
+   "words": [
+    {
+     "w": "excelente",
+     "start": 1038.69,
+     "end": 1039.45
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 1039.48,
+   "end": 1041.36,
+   "lines": [
+    "Ahora, solo escucha lo siguiente."
+   ],
+   "words": [
+    {
+     "w": "ahora",
+     "start": 1038.92,
+     "end": 1039.72
+    },
+    {
+     "w": "solo",
+     "start": 1039.72,
+     "end": 1040.1
+    },
+    {
+     "w": "escucha",
+     "start": 1040.38,
+     "end": 1040.96
+    },
+    {
+     "w": "lo",
+     "start": 1040.68,
+     "end": 1040.78
+    },
+    {
+     "w": "siguiente",
+     "start": 1040.78,
+     "end": 1041.36
+    }
+   ]
+  },
+  {
+   "t": "english",
+   "start": 1042.33,
+   "end": 1044.0,
+   "text": "But they want to live in the mountains.",
+   "words": [
+    {
+     "w": "but",
+     "start": 1042.33,
+     "end": 1042.79
+    },
+    {
+     "w": "they",
+     "start": 1042.4,
+     "end": 1042.62
+    },
+    {
+     "w": "want",
+     "start": 1042.62,
+     "end": 1042.94
+    },
+    {
+     "w": "to",
+     "start": 1042.94,
+     "end": 1043.1
+    },
+    {
+     "w": "live",
+     "start": 1043.1,
+     "end": 1043.34
+    },
+    {
+     "w": "in",
+     "start": 1043.34,
+     "end": 1043.48
+    },
+    {
+     "w": "the",
+     "start": 1043.48,
+     "end": 1043.58
+    },
+    {
+     "w": "mountains",
+     "start": 1043.58,
+     "end": 1044.0
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 1044.98,
+   "end": 1123.06,
+   "lines": [
+    "Él acaba de decir “But they want to live in the mountains.” “But they want to live in the mountains” significa “pero quieren vivir en las montañas.” La palabra ‘mountain’ es montaña. Volvamos a escuchar la conversación completa.",
+    "Este es el fin de la lección 8. Repite esta lección tantas veces como sea necesario para que te sientas cómodo respondiendo a mis preguntas.",
+    "No necesitas ser mañana, pero en una semana o un mes para estar seguro que entendiste todo y todo está grabado en tu mente. Y gracias por estar aquí conmigo, mi querido, querida estudiante. Nos vemos en la lección nueve. Gracias. Gracias. Gracias."
+   ],
+   "words": [
+    {
+     "w": "el",
+     "start": 1045.45,
+     "end": 1046.01
+    },
+    {
+     "w": "acaba",
+     "start": 1045.54,
+     "end": 1045.78
+    },
+    {
+     "w": "de",
+     "start": 1045.78,
+     "end": 1046.0
+    },
+    {
+     "w": "decir",
+     "start": 1046.0,
+     "end": 1046.36
+    },
+    {
+     "w": "but",
+     "start": 1047.02,
+     "end": 1047.06
+    },
+    {
+     "w": "they",
+     "start": 1047.06,
+     "end": 1047.24
+    },
+    {
+     "w": "want",
+     "start": 1047.24,
+     "end": 1047.54
+    },
+    {
+     "w": "to",
+     "start": 1047.54,
+     "end": 1047.66
+    },
+    {
+     "w": "live",
+     "start": 1047.66,
+     "end": 1047.8
+    },
+    {
+     "w": "in",
+     "start": 1047.8,
+     "end": 1047.96
+    },
+    {
+     "w": "the",
+     "start": 1047.96,
+     "end": 1048.06
+    },
+    {
+     "w": "mountains",
+     "start": 1048.06,
+     "end": 1048.5
+    },
+    {
+     "w": "but",
+     "start": 1049.46,
+     "end": 1050.02
+    },
+    {
+     "w": "they",
+     "start": 1049.52,
+     "end": 1049.68
+    },
+    {
+     "w": "want",
+     "start": 1049.68,
+     "end": 1049.92
+    },
+    {
+     "w": "to",
+     "start": 1049.92,
+     "end": 1050.04
+    },
+    {
+     "w": "live",
+     "start": 1050.04,
+     "end": 1050.18
+    },
+    {
+     "w": "in",
+     "start": 1050.18,
+     "end": 1050.3
+    },
+    {
+     "w": "the",
+     "start": 1050.3,
+     "end": 1050.4
+    },
+    {
+     "w": "mountains",
+     "start": 1050.4,
+     "end": 1050.82
+    },
+    {
+     "w": "significa",
+     "start": 1051.48,
+     "end": 1052.04
+    },
+    {
+     "w": "pero",
+     "start": 1052.72,
+     "end": 1053.24
+    },
+    {
+     "w": "quieren",
+     "start": 1052.96,
+     "end": 1053.48
+    },
+    {
+     "w": "vivir",
+     "start": 1053.48,
+     "end": 1053.84
+    },
+    {
+     "w": "en",
+     "start": 1053.84,
+     "end": 1054.26
+    },
+    {
+     "w": "las",
+     "start": 1054.26,
+     "end": 1054.5
+    },
+    {
+     "w": "montanas",
+     "start": 1054.5,
+     "end": 1055.26
+    },
+    {
+     "w": "la",
+     "start": 1055.26,
+     "end": 1056.06
+    },
+    {
+     "w": "palabra",
+     "start": 1056.06,
+     "end": 1056.44
+    },
+    {
+     "w": "mountain",
+     "start": 1056.44,
+     "end": 1057.3
+    },
+    {
+     "w": "es",
+     "start": 1057.3,
+     "end": 1058.16
+    },
+    {
+     "w": "montana",
+     "start": 1058.44,
+     "end": 1059.42
+    },
+    {
+     "w": "volvamos",
+     "start": 1059.98,
+     "end": 1060.82
+    },
+    {
+     "w": "a",
+     "start": 1060.44,
+     "end": 1060.6
+    },
+    {
+     "w": "escuchar",
+     "start": 1060.6,
+     "end": 1061.04
+    },
+    {
+     "w": "la",
+     "start": 1061.04,
+     "end": 1061.2
+    },
+    {
+     "w": "conversacion",
+     "start": 1061.2,
+     "end": 1062.06
+    },
+    {
+     "w": "completa",
+     "start": 1062.06,
+     "end": 1062.56
+    },
+    {
+     "w": "este",
+     "start": 1089.72,
+     "end": 1090.16
+    },
+    {
+     "w": "es",
+     "start": 1090.16,
+     "end": 1090.46
+    },
+    {
+     "w": "el",
+     "start": 1090.46,
+     "end": 1090.66
+    },
+    {
+     "w": "fin",
+     "start": 1090.66,
+     "end": 1090.92
+    },
+    {
+     "w": "de",
+     "start": 1090.92,
+     "end": 1091.18
+    },
+    {
+     "w": "la",
+     "start": 1091.18,
+     "end": 1091.32
+    },
+    {
+     "w": "leccion",
+     "start": 1091.32,
+     "end": 1091.76
+    },
+    {
+     "w": "8",
+     "start": 1091.78,
+     "end": 1092.89
+    },
+    {
+     "w": "repite",
+     "start": 1094.02,
+     "end": 1094.74
+    },
+    {
+     "w": "esta",
+     "start": 1094.74,
+     "end": 1094.98
+    },
+    {
+     "w": "leccion",
+     "start": 1094.98,
+     "end": 1095.42
+    },
+    {
+     "w": "tantas",
+     "start": 1095.42,
+     "end": 1096.08
+    },
+    {
+     "w": "veces",
+     "start": 1096.08,
+     "end": 1096.38
+    },
+    {
+     "w": "como",
+     "start": 1096.38,
+     "end": 1096.62
+    },
+    {
+     "w": "sea",
+     "start": 1096.62,
+     "end": 1096.88
+    },
+    {
+     "w": "necesario",
+     "start": 1096.88,
+     "end": 1097.44
+    },
+    {
+     "w": "para",
+     "start": 1097.44,
+     "end": 1097.7
+    },
+    {
+     "w": "que",
+     "start": 1097.7,
+     "end": 1097.86
+    },
+    {
+     "w": "te",
+     "start": 1097.86,
+     "end": 1098.08
+    },
+    {
+     "w": "sientas",
+     "start": 1098.08,
+     "end": 1098.74
+    },
+    {
+     "w": "comodo",
+     "start": 1098.74,
+     "end": 1099.2
+    },
+    {
+     "w": "respondiendo",
+     "start": 1099.6,
+     "end": 1100.82
+    },
+    {
+     "w": "a",
+     "start": 1100.42,
+     "end": 1100.58
+    },
+    {
+     "w": "mis",
+     "start": 1100.58,
+     "end": 1100.68
+    },
+    {
+     "w": "preguntas",
+     "start": 1100.68,
+     "end": 1101.2
+    },
+    {
+     "w": "no",
+     "start": 1101.92,
+     "end": 1102.4
+    },
+    {
+     "w": "necesitas",
+     "start": 1102.06,
+     "end": 1102.56
+    },
+    {
+     "w": "ser",
+     "start": 1102.56,
+     "end": 1102.72
+    },
+    {
+     "w": "mañana",
+     "start": 1102.72,
+     "end": 1103.12
+    },
+    {
+     "w": "pero",
+     "start": 1103.76,
+     "end": 1104.44
+    },
+    {
+     "w": "en",
+     "start": 1104.0,
+     "end": 1104.26
+    },
+    {
+     "w": "una",
+     "start": 1104.26,
+     "end": 1104.42
+    },
+    {
+     "w": "semana",
+     "start": 1104.42,
+     "end": 1104.84
+    },
+    {
+     "w": "o",
+     "start": 1104.84,
+     "end": 1105.2
+    },
+    {
+     "w": "un",
+     "start": 1105.2,
+     "end": 1105.48
+    },
+    {
+     "w": "mes",
+     "start": 1105.48,
+     "end": 1105.74
+    },
+    {
+     "w": "para",
+     "start": 1105.74,
+     "end": 1106.0
+    },
+    {
+     "w": "estar",
+     "start": 1106.0,
+     "end": 1106.26
+    },
+    {
+     "w": "seguro",
+     "start": 1106.26,
+     "end": 1106.62
+    },
+    {
+     "w": "que",
+     "start": 1106.62,
+     "end": 1106.92
+    },
+    {
+     "w": "entendiste",
+     "start": 1106.92,
+     "end": 1108.26
+    },
+    {
+     "w": "todo",
+     "start": 1108.74,
+     "end": 1109.42
+    },
+    {
+     "w": "y",
+     "start": 1108.94,
+     "end": 1109.6
+    },
+    {
+     "w": "todo",
+     "start": 1110.0,
+     "end": 1110.64
+    },
+    {
+     "w": "está",
+     "start": 1110.24,
+     "end": 1111.0
+    },
+    {
+     "w": "grabado",
+     "start": 1111.0,
+     "end": 1111.78
+    },
+    {
+     "w": "en",
+     "start": 1111.78,
+     "end": 1112.12
+    },
+    {
+     "w": "tu",
+     "start": 1112.12,
+     "end": 1112.28
+    },
+    {
+     "w": "mente",
+     "start": 1112.28,
+     "end": 1112.72
+    },
+    {
+     "w": "y",
+     "start": 1112.72,
+     "end": 1113.72
+    },
+    {
+     "w": "gracias",
+     "start": 1113.72,
+     "end": 1114.12
+    },
+    {
+     "w": "por",
+     "start": 1114.36,
+     "end": 1114.7
+    },
+    {
+     "w": "estar",
+     "start": 1114.46,
+     "end": 1114.72
+    },
+    {
+     "w": "aquí",
+     "start": 1114.72,
+     "end": 1114.96
+    },
+    {
+     "w": "conmigo",
+     "start": 1114.96,
+     "end": 1115.56
+    },
+    {
+     "w": "mi",
+     "start": 1116.2,
+     "end": 1116.86
+    },
+    {
+     "w": "querido",
+     "start": 1116.48,
+     "end": 1117.44
+    },
+    {
+     "w": "querida",
+     "start": 1118.08,
+     "end": 1118.86
+    },
+    {
+     "w": "estudiante",
+     "start": 1118.46,
+     "end": 1119.16
+    },
+    {
+     "w": "nos",
+     "start": 1119.76,
+     "end": 1120.18
+    },
+    {
+     "w": "vemos",
+     "start": 1119.86,
+     "end": 1120.16
+    },
+    {
+     "w": "en",
+     "start": 1120.58,
+     "end": 1121.14
+    },
+    {
+     "w": "la",
+     "start": 1120.72,
+     "end": 1120.86
+    },
+    {
+     "w": "lección",
+     "start": 1120.86,
+     "end": 1121.42
+    },
+    {
+     "w": "nueve",
+     "start": 1121.42,
+     "end": 1122.32
+    },
+    {
+     "w": "gracias",
+     "start": 1122.56,
+     "end": 1122.6
+    },
+    {
+     "w": "gracias",
+     "start": 1122.6,
+     "end": 1122.64
+    },
+    {
+     "w": "gracias",
+     "start": 1122.64,
+     "end": 1123.06
+    }
+   ]
+  }
+ ]
+}
