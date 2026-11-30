@@ -34,6 +34,20 @@ export type GenerateMonthInput = {
   occurrences: GenerateOccurrence[];
 };
 
+export function normalizeGeneratedOccurrences(
+  rows: GenerateOccurrence[]
+): GenerateOccurrence[] | null {
+  const sorted = [...rows].sort((a, b) =>
+    a.sessionDate.localeCompare(b.sessionDate)
+  );
+  const seen = new Set<string>();
+  for (const row of sorted) {
+    if (seen.has(row.sessionDate)) return null;
+    seen.add(row.sessionDate);
+  }
+  return sorted;
+}
+
 export type GenerateMonthResult =
   | { ok: true; courseId: string; archivedIds: string[] }
   | { ok: false; error: string };
@@ -104,7 +118,12 @@ export async function generateMonth(
     return { ok: false, error: "Máximo 8 clases por mes." };
   }
 
-  for (const row of input.occurrences) {
+  const occurrences = normalizeGeneratedOccurrences(input.occurrences);
+  if (!occurrences) {
+    return { ok: false, error: "Dos clases no pueden caer el mismo día." };
+  }
+
+  for (const row of occurrences) {
     if (!sessionDateFitsGeneratedMonth(row.sessionDate, input.yearMonth)) {
       return { ok: false, error: "Las fechas tienen que ser de ese mes." };
     }
@@ -115,7 +134,7 @@ export async function generateMonth(
   }
 
   const monthKey = courseMonthKey(
-    input.occurrences.map((row) => ({ sessionDate: row.sessionDate })),
+    occurrences.map((row) => ({ sessionDate: row.sessionDate })),
     `${input.yearMonth}-01T00:00:00.000Z`
   );
   if (monthKey !== input.yearMonth) {
@@ -227,7 +246,7 @@ export async function generateMonth(
     return { ok: false, error: "No pude crear el curso. Inténtalo de nuevo." };
   }
 
-  const sessionRows = input.occurrences.map((row, index) => {
+  const sessionRows = occurrences.map((row, index) => {
     const start = new Date(row.startIso);
     const end = new Date(
       start.getTime() + GENERATED_SESSION_MINUTES * 60 * 1000

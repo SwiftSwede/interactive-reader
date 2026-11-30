@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { cohortForNewMonth, coursesToArchive } from "./generate-month";
+import {
+  cohortForNewMonth,
+  coursesToArchive,
+  normalizeGeneratedOccurrences,
+} from "./generate-month";
 
 describe("cohortForNewMonth", () => {
   test("a second group in a month that already has the usual one starts empty", () => {
@@ -13,6 +17,30 @@ describe("cohortForNewMonth", () => {
 
   test("choosing the other horario stays the other horario", () => {
     assert.equal(cohortForNewMonth("extra", ["main"]), "extra");
+  });
+});
+
+describe("normalizeGeneratedOccurrences", () => {
+  test("sorts by date so the moved class stays last", () => {
+    const rows = normalizeGeneratedOccurrences([
+      { sessionDate: "2026-12-29", startIso: "2026-12-29T23:00:00.000Z" },
+      { sessionDate: "2026-12-01", startIso: "2026-12-01T23:00:00.000Z" },
+      { sessionDate: "2026-12-03", startIso: "2026-12-03T23:00:00.000Z" },
+    ]);
+    assert.deepEqual(
+      rows?.map((row) => row.sessionDate),
+      ["2026-12-01", "2026-12-03", "2026-12-29"]
+    );
+  });
+
+  test("rejects two classes on the same day", () => {
+    assert.equal(
+      normalizeGeneratedOccurrences([
+        { sessionDate: "2026-12-29", startIso: "2026-12-29T23:00:00.000Z" },
+        { sessionDate: "2026-12-29", startIso: "2026-12-29T23:00:00.000Z" },
+      ]),
+      null
+    );
   });
 });
 

@@ -8,7 +8,9 @@ import {
 import {
   courseMonthKey,
   currentYearMonth,
+  latestMonthEndSpilloverDate,
   monthLabelFromYearMonth,
+  sessionDateFitsGeneratedMonth,
 } from "@/lib/teacher-month";
 import {
   WEEKDAY_SHORT,
@@ -17,6 +19,8 @@ import {
   formatClassPreview,
   generateMonthDates,
   monthCalendarDays,
+  moveClassDate,
+  type ClassOccurrence,
 } from "@/lib/monthly-template";
 import { patternFromSessionStarts } from "@/lib/monthly-template";
 import ActionButton from "@/components/ActionButton";
@@ -123,6 +127,10 @@ export default function NewMonthWizard({
   const [yearMonth, setYearMonth] = useState(currentYearMonth());
   const [weekdays, setWeekdays] = useState<number[]>([]);
   const [startDate, setStartDate] = useState<string | null>(null);
+  const [moveMode, setMoveMode] = useState(false);
+  const [movingFrom, setMovingFrom] = useState<string | null>(null);
+  const [movedDates, setMovedDates] = useState<ClassOccurrence[] | null>(null);
+  const [moveError, setMoveError] = useState<string | null>(null);
   const [hour, setHour] = useState("");
   const [minute, setMinute] = useState("");
   const [name, setName] = useState("");
@@ -152,17 +160,39 @@ export default function NewMonthWizard({
     setName(cohort === EXTRA_COHORT ? `${base} B` : base);
   }, [level, yearMonth, nameTouched, cohort]);
 
-  const dates = useMemo(
+  const patternDates = useMemo(
     () => generateMonthDates(yearMonth, weekdays, undefined, startDate),
     [yearMonth, weekdays, startDate]
   );
+  const patternKey = patternDates.map((row) => row.sessionDate).join("|");
+  useEffect(() => {
+    setMovedDates(null);
+    setMovingFrom(null);
+    setMoveError(null);
+    setMoveMode(false);
+  }, [patternKey]);
+  const dates = movedDates ?? patternDates;
   const classDates = useMemo(
     () => new Set(dates.map((row) => row.sessionDate)),
     [dates]
   );
+  const movedDateSet = useMemo(() => {
+    const pattern = new Set(patternDates.map((row) => row.sessionDate));
+    return new Set(
+      dates
+        .filter((row) => !pattern.has(row.sessionDate))
+        .map((row) => row.sessionDate)
+    );
+  }, [patternDates, dates]);
+  const calendarThrough = useMemo(() => {
+    const lastClass = dates[dates.length - 1]?.sessionDate ?? null;
+    if (!moveMode) return lastClass;
+    const spilloverEnd = latestMonthEndSpilloverDate(yearMonth);
+    return [lastClass, spilloverEnd].filter(Boolean).sort().at(-1) ?? null;
+  }, [dates, moveMode, yearMonth]);
   const calendarDays = useMemo(
-    () => monthCalendarDays(yearMonth, dates[dates.length - 1]?.sessionDate),
-    [yearMonth, dates]
+    () => monthCalendarDays(yearMonth, calendarThrough),
+    [yearMonth, calendarThrough]
   );
   const firstClass = dates[0]?.sessionDate ?? null;
 
@@ -195,7 +225,41 @@ export default function NewMonthWizard({
     setCohort(sameMonthCourse ? EXTRA_COHORT : MAIN_COHORT);
   }, [sameMonthCourse, yearMonth, level]);
 
-  const preview = formatClassPreview(dates);
+  const preview = formatClassPreview(dates, movedDateSet);
+
+  function onCalendarDay(sessionDate: string) {
+    const isClass = classDates.has(sessionDate);
+    if (moveMode) {
+      if (!movingFrom) {
+        if (!isClass) return;
+        setMovingFrom(sessionDate);
+        setMoveError(null);
+        return;
+      }
+      if (sessionDate === movingFrom) {
+        setMovingFrom(null);
+        setMoveError(null);
+        return;
+      }
+      if (isClass) {
+        setMovingFrom(sessionDate);
+        setMoveError(null);
+        return;
+      }
+      const next = moveClassDate(dates, movingFrom, sessionDate, yearMonth);
+      if (!next) {
+        setMoveError("Ese día no cabe en este mes.");
+        return;
+      }
+      setMovedDates(next);
+      setMovingFrom(null);
+      setMoveError(null);
+      return;
+    }
+    if (canStartMonthOn(sessionDate, yearMonth, weekdays)) {
+      setStartDate(sessionDate);
+    }
+  }
   const canPattern = weekdays.length > 0 && hour !== "" && minute !== "";
   const canGenerate =
     Boolean(level) &&
@@ -385,8 +449,30 @@ export default function NewMonthWizard({
                 Primera clase
               </legend>
               <p className="mb-3 text-label-sm text-text-muted">
-                Toca el día en que empieza. Las 8 clases se marcan solas.
+                {moveMode
+                  ? movingFrom
+                    ? "Toca el día nuevo. Toca la misma clase para cancelar."
+                    : "Toca la clase que quieres mover."
+                  : "Toca el día en que empieza. Las 8 clases se marcan solas."}
               </p>
+              {dates.length > 0 ? (
+                <button
+                  type="button"
+                  aria-pressed={moveMode}
+                  onClick={() => {
+                    setMoveMode((on) => !on);
+                    setMovingFrom(null);
+                    setMoveError(null);
+                  }}
+                  className={`mb-3 inline-flex min-h-11 items-center rounded-card border px-3 text-label-sm font-medium ${
+                    moveMode
+                      ? "border-accent bg-accent-soft text-text-accent"
+                      : "border-paper-line text-text-primary hover:bg-surface-hover"
+                  }`}
+                >
+                  {moveMode ? "Cancelar movimiento" : "Mover una clase"}
+                </button>
+              ) : null}
               <p className="mb-2 text-label-sm text-text-secondary">
                 {monthLabelFromYearMonth(yearMonth)}
               </p>
@@ -401,19 +487,18 @@ export default function NewMonthWizard({
                 ))}
                 {calendarDays.map((cell) => {
                   const isClass = classDates.has(cell.sessionDate);
-                  const selectable = canStartMonthOn(
-                    cell.sessionDate,
-                    yearMonth,
-                    weekdays
-                  );
+                  const isArmed = movingFrom === cell.sessionDate;
                   const isStart = cell.sessionDate === firstClass;
+                  const selectable = moveMode
+                    ? isClass ||
+                      sessionDateFitsGeneratedMonth(cell.sessionDate, yearMonth)
+                    : canStartMonthOn(cell.sessionDate, yearMonth, weekdays);
+                  const label = dayAriaLabel(cell.sessionDate, isStart && !moveMode);
                   if (!selectable) {
                     return (
                       <div
                         key={cell.sessionDate}
-                        aria-label={
-                          isClass ? dayAriaLabel(cell.sessionDate, false) : undefined
-                        }
+                        aria-label={isClass ? label : undefined}
                         className={`flex min-h-11 items-center justify-center text-label-sm ${
                           isClass
                             ? "rounded-card border border-accent bg-accent font-medium text-white"
@@ -430,12 +515,16 @@ export default function NewMonthWizard({
                     <button
                       key={cell.sessionDate}
                       type="button"
-                      aria-pressed={isClass}
-                      aria-label={dayAriaLabel(cell.sessionDate, isStart)}
-                      onClick={() => setStartDate(cell.sessionDate)}
+                      aria-pressed={moveMode ? isArmed : isClass}
+                      aria-label={
+                        isArmed ? `${label}, seleccionada para mover` : label
+                      }
+                      onClick={() => onCalendarDay(cell.sessionDate)}
                       className={`flex min-h-11 items-center justify-center rounded-card border text-label-sm font-medium ${
                         isClass
-                          ? "border-accent bg-accent text-white"
+                          ? `border-accent bg-accent text-white${
+                              isArmed ? " ring-2 ring-inset ring-white" : ""
+                            }`
                           : "border-paper-line text-text-primary hover:bg-surface-hover"
                       }`}
                     >
@@ -453,6 +542,22 @@ export default function NewMonthWizard({
               Elige los días y la hora para ver las fechas.
             </p>
           )}
+          {moveError ? (
+            <p className="text-label-sm text-error">{moveError}</p>
+          ) : null}
+          {movedDates ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMovedDates(null);
+                setMovingFrom(null);
+                setMoveError(null);
+              }}
+              className="inline-flex min-h-11 items-center text-label-sm font-medium text-text-accent hover:underline"
+            >
+              Volver al patrón
+            </button>
+          ) : null}
         </div>
       ) : null}
 

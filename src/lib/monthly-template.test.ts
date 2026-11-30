@@ -8,6 +8,7 @@ import {
   canStartMonthOn,
   generateMonthDates,
   monthCalendarDays,
+  moveClassDate,
   occurrencesInMonth,
   patternFromSessionStarts,
   shouldArchiveMonthKey,
@@ -104,6 +105,38 @@ describe("defaultCourseName", () => {
       defaultCourseName("pre-intermediate", "2026-09"),
       "Pre-intermediate 2026 SEP"
     );
+  });
+});
+
+describe("moveClassDate", () => {
+  test("moves the December 24 class to the 29th and keeps the month", () => {
+    const pattern = generateMonthDates("2026-12", [2, 4]);
+    assert.equal(pattern[7]?.sessionDate, "2026-12-24");
+    const moved = moveClassDate(pattern, "2026-12-24", "2026-12-29", "2026-12");
+    assert.ok(moved);
+    assert.equal(moved.length, 8);
+    assert.equal(moved.some((row) => row.sessionDate === "2026-12-24"), false);
+    assert.equal(moved[7]?.sessionDate, "2026-12-29");
+    assert.equal(moved[7]?.weekday, 2);
+    assert.equal(
+      formatClassPreview(
+        moved,
+        new Set(["2026-12-29"])
+      ),
+      "8 clases: mar 1 dic, jue 3 dic, mar 8 dic, jue 10 dic, mar 15 dic, jue 17 dic, mar 22 dic, mar 29 dic (movida)"
+    );
+  });
+
+  test("allows a class in the next month's first two weeks", () => {
+    const pattern = generateMonthDates("2026-12", [2, 4]);
+    const moved = moveClassDate(pattern, "2026-12-24", "2027-01-05", "2026-12");
+    assert.equal(moved?.[7]?.sessionDate, "2027-01-05");
+  });
+
+  test("rejects a duplicate day and a day past the spillover", () => {
+    const pattern = generateMonthDates("2026-12", [2, 4]);
+    assert.equal(moveClassDate(pattern, "2026-12-24", "2026-12-22", "2026-12"), null);
+    assert.equal(moveClassDate(pattern, "2026-12-24", "2027-01-15", "2026-12"), null);
   });
 });
 

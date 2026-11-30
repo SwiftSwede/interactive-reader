@@ -17,6 +17,11 @@ const MONTH_START_SPILLOVER_DAYS = 3;
 /** Last class can land in the first two weeks of the next month. */
 const MONTH_END_SPILLOVER_DAYS = 14;
 
+export function latestMonthEndSpilloverDate(yearMonth: string): string {
+  const following = addMonthsToYearMonth(yearMonth, 1);
+  return `${following}-${String(MONTH_END_SPILLOVER_DAYS).padStart(2, "0")}`;
+}
+
 function addMonthsToYearMonth(yearMonth: string, delta: number): string {
   const [year, month] = yearMonth.split("-").map(Number);
   if (!year || !month) return yearMonth;

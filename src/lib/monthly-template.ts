@@ -181,6 +181,36 @@ export function monthCalendarDays(
   return cells;
 }
 
+export function moveClassDate(
+  rows: ClassOccurrence[],
+  fromDate: string,
+  toDate: string,
+  yearMonth: string
+): ClassOccurrence[] | null {
+  if (!rows.some((row) => row.sessionDate === fromDate)) return null;
+  if (fromDate === toDate) return rows;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(toDate)) return null;
+  if (rows.some((row) => row.sessionDate === toDate)) return null;
+  if (!sessionDateFitsGeneratedMonth(toDate, yearMonth)) return null;
+  const next = rows
+    .map((row) =>
+      row.sessionDate === fromDate
+        ? {
+            sessionDate: toDate,
+            day: Number(toDate.slice(8, 10)),
+            weekday: weekdayOfSessionDate(toDate),
+          }
+        : row
+    )
+    .sort((a, b) => a.sessionDate.localeCompare(b.sessionDate));
+  const key = courseMonthKey(
+    next.map((row) => ({ sessionDate: row.sessionDate })),
+    `${yearMonth}-01T00:00:00.000Z`
+  );
+  if (key !== yearMonth) return null;
+  return next;
+}
+
 export function canStartMonthOn(
   sessionDate: string,
   yearMonth: string,
@@ -202,7 +232,10 @@ export function defaultCourseName(
   return `${levelName} ${year} ${code}`;
 }
 
-export function formatClassPreview(rows: ClassOccurrence[]): string {
+export function formatClassPreview(
+  rows: ClassOccurrence[],
+  movedDates?: ReadonlySet<string>
+): string {
   if (rows.length === 0) return "";
   const parts = rows.map((row) => {
     const weekday = WEEKDAY_SHORT[row.weekday]?.toLowerCase() ?? "";
@@ -211,7 +244,8 @@ export function formatClassPreview(rows: ClassOccurrence[]): string {
     const monthLabel = date
       .toLocaleDateString("es", { month: "short", timeZone: "UTC" })
       .replace(/\./g, "");
-    return `${weekday} ${row.day} ${monthLabel}`;
+    const moved = movedDates?.has(row.sessionDate) ? " (movida)" : "";
+    return `${weekday} ${row.day} ${monthLabel}${moved}`;
   });
   return `${rows.length} ${rows.length === 1 ? "clase" : "clases"}: ${parts.join(", ")}`;
 }
