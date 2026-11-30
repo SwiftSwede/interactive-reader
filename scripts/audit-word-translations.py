@@ -29,7 +29,7 @@ EXPECTED = {
     #  IN fear -> con, BUT in "nothing but" -> más que). A running-sentence smear
     # produces words like the=>edificio or She=>También — never in these lists.
     "the": ["el", "la", "los", "las", "lo", "de la", "del", "de los", "a los", "a la", "al", "toda la", "todo el", "la ", "el ", "punta", "límite", "un", "ni"],
-    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en"],
+    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en", "a la/por"],
     "and": ["y", "e", "mientras"],
     "of": ["de", "del", "por", "con", "en"],
     "to": ["a", "para", "que", "de", "al", "hacia", "ser", "darse", "continuar", "verla", "darte", "ir", "seguir", "hasta", "(infinitivo)", "(preposición de infinitivo)", "contigo"],
@@ -39,7 +39,7 @@ EXPECTED = {
     "he": ["él", "el"],
     "her": ["su", "sus", "la", "le", "ella", "a su", "a ella", "se"],
     "his": ["su", "sus"],
-    "was": ["era", "estaba", "fue", "estuvo", "iba", "estaría", "había", "hubo", "quedaba", "eran", "estuviera", "fui"],
+    "was": ["era", "estaba", "fue", "estuvo", "iba", "estaría", "había", "hubo", "quedaba", "eran", "estuviera", "fui", "tenía"],
     "is": ["es", "está", "esta", "sea", "hay"],  # "Is there..." => hay
     "are": ["son", "están", "estan", "sean"],
     "when": ["cuando", "cuándo"],
