@@ -217,6 +217,28 @@ function weekdayFromDate(date: Date, timeZone?: string): number {
   return map[weekday] ?? date.getDay();
 }
 
+/** Wall clock Kyle uses when he builds a month. The dashboard labels rooms in this zone. */
+export const CLASS_CLOCK_ZONE = "America/New_York";
+
+export function classClockKey(
+  iso: string,
+  timeZone = CLASS_CLOCK_ZONE
+): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  let hour = parts.find((part) => part.type === "hour")?.value ?? "";
+  const minute = parts.find((part) => part.type === "minute")?.value ?? "00";
+  if (hour === "24") hour = "00";
+  if (!/^\d{2}$/.test(hour) || !/^\d{2}$/.test(minute)) return "";
+  return `${hour}:${minute}`;
+}
+
 export function formatDayTimePattern(
   sessionStarts: string[],
   timeZone?: string

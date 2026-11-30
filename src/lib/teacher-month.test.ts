@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+  classClockKey,
   courseMonthKey,
   formatDayTimePattern,
   isCourseInCurrentOrFutureMonth,
@@ -137,6 +138,13 @@ describe("sessionsInMonth", () => {
       rows.map((row) => row.id),
       ["opener", "next"]
     );
+  });
+});
+
+describe("classClockKey", () => {
+  test("reads the Eastern wall clock, including winter time", () => {
+    assert.equal(classClockKey("2026-12-02T01:00:00.000Z"), "20:00");
+    assert.equal(classClockKey("2026-12-01T23:30:00.000Z"), "18:30");
   });
 });
 

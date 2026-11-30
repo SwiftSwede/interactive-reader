@@ -11,6 +11,7 @@ import {
   shouldArchiveMonthKey,
 } from "@/lib/monthly-template";
 import {
+  classClockKey,
   courseMonthKey,
   sessionDateFitsGeneratedMonth,
 } from "@/lib/teacher-month";
@@ -53,6 +54,44 @@ export type GenerateMonthResult =
   | { ok: false; error: string };
 
 const LEVELS: CourseLevel[] = ["pre-intermediate", "intermediate"];
+
+export type PriorClockCourse = {
+  cohort: string | null;
+  clock: string;
+  monthKey: string;
+  archived: boolean;
+};
+
+/**
+ * The new month keeps the room that met at this hour last month.
+ * A brand-new hour still uses creation order: the first group is main.
+ */
+export function cohortForGeneratedMonth(input: {
+  clock: string;
+  requested: string | null | undefined;
+  priors: PriorClockCourse[];
+  yearMonth: string;
+}): { ok: true; cohort: ClassroomCohort } | { ok: false; error: string } {
+  const sameMonth = input.priors.filter(
+    (row) => row.monthKey === input.yearMonth && !row.archived
+  );
+  if (input.clock && sameMonth.some((row) => row.clock === input.clock)) {
+    return { ok: false, error: "Ya hay un grupo a esa hora este mes." };
+  }
+  const earlier = input.priors
+    .filter((row) => row.clock === input.clock && row.monthKey < input.yearMonth)
+    .sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+  if (input.clock && earlier[0]) {
+    return { ok: true, cohort: normalizeClassroomCohort(earlier[0].cohort) };
+  }
+  return {
+    ok: true,
+    cohort: cohortForNewMonth(
+      input.requested,
+      sameMonth.map((row) => row.cohort)
+    ),
+  };
+}
 
 /**
  * A second group in a month that already has the usual one starts as the
@@ -195,17 +234,25 @@ export async function generateMonth(
     sessionsByCourse.set(row.course_id, list);
   }
 
-  const sameMonthCohorts = prior
-    .filter((course) => !course.archived)
-    .filter((course) => {
-      const key = courseMonthKey(
-        sessionsByCourse.get(course.id) ?? [],
-        course.created_at
-      );
-      return key === input.yearMonth;
-    })
-    .map((course) => course.cohort);
-  const cohort = cohortForNewMonth(input.cohort, sameMonthCohorts);
+  const clockPriors: PriorClockCourse[] = prior.map((course) => {
+    const sessions = sessionsByCourse.get(course.id) ?? [];
+    return {
+      cohort: course.cohort,
+      clock:
+        sessions.map((session) => classClockKey(session.start)).find(Boolean) ??
+        "",
+      monthKey: courseMonthKey(sessions, course.created_at),
+      archived: course.archived,
+    };
+  });
+  const picked = cohortForGeneratedMonth({
+    clock: classClockKey(occurrences[0]?.startIso ?? ""),
+    requested: input.cohort,
+    priors: clockPriors,
+    yearMonth: input.yearMonth,
+  });
+  if (!picked.ok) return picked;
+  const cohort = picked.cohort;
   const cohortPrior = prior.filter(
     (course) => normalizeClassroomCohort(course.cohort) === cohort
   );

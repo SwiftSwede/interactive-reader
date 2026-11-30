@@ -1,10 +1,98 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+  cohortForGeneratedMonth,
   cohortForNewMonth,
   coursesToArchive,
   normalizeGeneratedOccurrences,
 } from "./generate-month";
+
+describe("cohortForGeneratedMonth", () => {
+  const late = {
+    cohort: "main",
+    clock: "20:00",
+    monthKey: "2026-11",
+    archived: true,
+  };
+  const early = {
+    cohort: "extra",
+    clock: "18:30",
+    monthKey: "2026-11",
+    archived: true,
+  };
+
+  test("the same hour keeps last month's room, even when that room was created second", () => {
+    const picked = cohortForGeneratedMonth({
+      clock: "18:30",
+      requested: "main",
+      priors: [late, early],
+      yearMonth: "2026-12",
+    });
+    assert.deepEqual(picked, { ok: true, cohort: "extra" });
+  });
+
+  test("a later month at that hour wins over an older one", () => {
+    const picked = cohortForGeneratedMonth({
+      clock: "20:00",
+      requested: "extra",
+      priors: [
+        late,
+        { ...late, monthKey: "2026-10", cohort: "extra" },
+      ],
+      yearMonth: "2026-12",
+    });
+    assert.deepEqual(picked, { ok: true, cohort: "main" });
+  });
+
+  test("a new hour still uses creation order", () => {
+    const picked = cohortForGeneratedMonth({
+      clock: "19:00",
+      requested: "main",
+      priors: [late],
+      yearMonth: "2026-12",
+    });
+    assert.deepEqual(picked, { ok: true, cohort: "main" });
+  });
+
+  test("a second new hour in the same month starts as the other room", () => {
+    const picked = cohortForGeneratedMonth({
+      clock: "19:00",
+      requested: "main",
+      priors: [
+        late,
+        {
+          cohort: "main",
+          clock: "21:00",
+          monthKey: "2026-12",
+          archived: false,
+        },
+      ],
+      yearMonth: "2026-12",
+    });
+    assert.deepEqual(picked, { ok: true, cohort: "extra" });
+  });
+
+  test("the same hour twice in one month is refused", () => {
+    const picked = cohortForGeneratedMonth({
+      clock: "18:30",
+      requested: "extra",
+      priors: [
+        early,
+        {
+          cohort: "extra",
+          clock: "18:30",
+          monthKey: "2026-12",
+          archived: false,
+        },
+      ],
+      yearMonth: "2026-12",
+    });
+    assert.deepEqual(picked, {
+      ok: false,
+      error: "Ya hay un grupo a esa hora este mes.",
+    });
+  });
+});
 
 describe("cohortForNewMonth", () => {
   test("a second group in a month that already has the usual one starts empty", () => {

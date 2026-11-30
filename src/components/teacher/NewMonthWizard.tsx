@@ -6,6 +6,7 @@ import {
   type GenerateMonthActionResult,
 } from "@/app/teacher/actions";
 import {
+  classClockKey,
   courseMonthKey,
   currentYearMonth,
   latestMonthEndSpilloverDate,
@@ -221,9 +222,33 @@ export default function NewMonthWizard({
     );
   }, [courses, level, yearMonth]);
 
+  const matchedCohort = useMemo(() => {
+    const startIso = occurrences[0]?.startIso;
+    if (!level || !startIso) return null;
+    const clock = classClockKey(startIso);
+    if (!clock) return null;
+    const matches = courses
+      .filter((course) => course.level === level)
+      .map((course) => ({
+        course,
+        monthKey: courseMonthKey(
+          course.sessionDates.map((sessionDate) => ({ sessionDate })),
+          course.createdAt
+        ),
+        clock: course.sessionStarts.map((iso) => classClockKey(iso)).find(Boolean) ?? "",
+      }))
+      .filter((row) => row.clock === clock && row.monthKey < yearMonth)
+      .sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+    return matches[0]?.course.cohort ?? null;
+  }, [courses, level, occurrences, yearMonth]);
+
   useEffect(() => {
+    if (matchedCohort) {
+      setCohort(matchedCohort);
+      return;
+    }
     setCohort(sameMonthCourse ? EXTRA_COHORT : MAIN_COHORT);
-  }, [sameMonthCourse, yearMonth, level]);
+  }, [matchedCohort, sameMonthCourse, yearMonth, level]);
 
   const preview = formatClassPreview(dates, movedDateSet);
 
@@ -306,7 +331,6 @@ export default function NewMonthWizard({
           <div className="grid grid-cols-1 gap-2">
             <button
               type="button"
-              disabled={Boolean(sameMonthCourse)}
               onClick={() => setCohort(MAIN_COHORT)}
               className={`min-h-11 rounded-card border px-4 py-3 text-left disabled:opacity-60 ${
                 cohort === MAIN_COHORT
@@ -342,7 +366,7 @@ export default function NewMonthWizard({
                   cohort === EXTRA_COHORT ? "text-white/80" : "text-text-muted"
                 }`}
               >
-                Empieza vacío. Quien muevas se queda el próximo mes.
+                La otra hora. El mes siguiente copia esta hora.
               </span>
             </button>
           </div>
@@ -442,6 +466,9 @@ export default function NewMonthWizard({
                 ))}
               </select>
             </div>
+            <p className="mt-2 text-label-sm text-text-muted">
+              Los alumnos salen del grupo del mes pasado a esta misma hora.
+            </p>
           </div>
           {weekdays.length > 0 ? (
             <fieldset>

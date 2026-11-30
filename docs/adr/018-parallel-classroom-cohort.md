@@ -16,8 +16,10 @@ The teacher moves a student to the other cohort. That drops them from live cours
 
 Archiving a new month, and copying its Zoom link, stays inside the same cohort. Creating the extra December month does not archive the main November month.
 
+Nuevo mes picks the cohort from the previous month that met at the same Eastern hour. The first group of a month is `main` only when that hour is new. A second group at an hour that already exists this month is refused.
+
 ## Consequences
 
 - A third room needs a new cohort value and a CHECK update (ADR 007).
-- The extra month starts empty. Kyle moves people onto it. Next month, Nuevo mes on that cohort enrolls them again. A second group created for a month that already has the usual one is forced to `extra`, so the existing roster is not copied. A move with no destination month is refused, so students are not dropped from the only live group.
+- A brand-new hour starts empty when it is the second group of the month. Kyle moves people onto it. Next month, Nuevo mes at that same hour enrolls them again. A move with no destination month is refused, so students are not dropped from the only live group.
 - A student who opens the other room's class link sees the wrong-group state. The link does not switch their cohort.
