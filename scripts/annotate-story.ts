@@ -20,6 +20,7 @@ import { createClient } from "@supabase/supabase-js";
 import { WebSocket } from "ws";
 import { KYLE_IPA_ALPHA_RULE } from "../src/lib/ipa-conventions";
 import { movieTalkSpokenText } from "../src/lib/movietalk";
+import { richPlainText } from "../src/lib/rich-text";
 import { captureOpenRouterGeneration, shutdownPosthogAi } from "./posthog-ai";
 
 // Spoken-text stream for dialogues: drop stage-direction lines and inline
@@ -527,12 +528,15 @@ async function main() {
   console.log(`Story: ${story.title}`);
   console.log(`Body length: ${story.body_text.length} chars`);
   const kind = typeof story.kind === "string" ? story.kind : "story";
+  // Strip ** / * / __ and [[letter]] fences before speaker-prefix stripping.
+  // Same rules as src/lib/rich-text.ts. The words table stays marker-free.
+  const plainBody = richPlainText(story.body_text);
   const textForLlm =
     kind === "movie_talk"
-      ? movieTalkSpokenText(story.body_text)
+      ? movieTalkSpokenText(plainBody)
       : kind === "dialogue"
-        ? dialogueSpokenText(story.body_text)
-        : story.body_text;
+        ? dialogueSpokenText(plainBody)
+        : plainBody;
   if (kind === "movie_talk") {
     console.log(
       "Movie Talk: skipping speaker names, *** dividers, and stage directions in the annotation stream."

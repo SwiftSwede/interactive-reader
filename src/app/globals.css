@@ -143,6 +143,41 @@ select:not([multiple]) {
   letter-spacing: 0.01em;
 }
 
+/* A letter inside a story. Italic Palatino, quiet rule, first line flush. */
+.story-letter {
+  margin-block: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--paper-line);
+  color: inherit;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-style: italic;
+}
+
+.story-letter .text-story-body {
+  margin: 0;
+  font-family: inherit;
+  font-style: italic;
+  line-height: 36px;
+  text-indent: 24px;
+}
+
+.story-letter .text-story-body:first-child {
+  text-indent: 0;
+}
+
+.word-bold {
+  font-weight: 700;
+}
+
+.word-italic {
+  font-style: italic;
+}
+
+.word-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Dialogue and Movie Talk: one speaker turn per line, not a story paragraph.
    Shared name column (longest speaker) so spoken text shares one left edge. */
 .script-stack {

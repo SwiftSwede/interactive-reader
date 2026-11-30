@@ -4,6 +4,7 @@ import {
   MOVIE_TALK_SPEAKER_RE,
   speakerOfLine,
 } from "@/lib/movietalk";
+import { richPlainText } from "@/lib/rich-text";
 
 export type SentenceHighlightKind = "story" | "dialogue" | "movie_talk" | "song";
 
@@ -22,10 +23,11 @@ export function spokenTokenLines(
   bodyText: string,
   kind: SentenceHighlightKind
 ): { tokens: string[]; perLine: boolean }[] {
+  const plain = richPlainText(bodyText);
   const lyricLayout = kind === "song";
   const paragraphs = lyricLayout
-    ? bodyText.split("\n")
-    : bodyText.split("\n").filter((paragraph) => paragraph.trim());
+    ? plain.split("\n")
+    : plain.split("\n").filter((paragraph) => paragraph.trim());
   const perLine = kind === "dialogue" || kind === "movie_talk" || lyricLayout;
   const lines: { tokens: string[]; perLine: boolean }[] = [];
 

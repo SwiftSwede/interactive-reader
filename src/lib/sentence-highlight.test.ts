@@ -36,6 +36,15 @@ describe("sentenceIdsForBody", () => {
     assert.deepEqual(ids, [0, 0, 1, 1, 1, 2]);
   });
 
+  test("strips inline markers and letter fences before numbering", () => {
+    const plain = sentenceIdsForBody("Hello there. How are you?", "story");
+    const marked = sentenceIdsForBody(
+      "**Hello** there. *How* are you?\n[[letter]]\n[[/letter]]",
+      "story"
+    );
+    assert.deepEqual(marked, plain);
+  });
+
   test("highlights a dialogue Name: line as one sentence", () => {
     const ids = sentenceIdsForBody(
       "Maya: Hello there. How are you?\nLuis: Fine thanks.",

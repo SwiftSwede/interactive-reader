@@ -41,6 +41,10 @@ describe("storyWordCount", () => {
   test("splits on whitespace", () => {
     assert.equal(storyWordCount("one two  three"), 3);
     assert.equal(storyWordCount("   "), 0);
+    assert.equal(
+      storyWordCount("**one** two\n[[letter]]\nthree\n[[/letter]]"),
+      3
+    );
   });
 });
 

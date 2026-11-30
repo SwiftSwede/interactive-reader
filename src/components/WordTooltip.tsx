@@ -59,6 +59,7 @@ type WordTooltipProps = {
   flagNote?: string | null;
   onOpenNote?: () => void;
   onSaveNote?: (note: string) => void;
+  markClass?: string;
 };
 
 function WordTooltip({
@@ -88,6 +89,7 @@ function WordTooltip({
   flagNote = null,
   onOpenNote,
   onSaveNote,
+  markClass,
 }: WordTooltipProps) {
   const spanRef = useRef<HTMLSpanElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -208,7 +210,7 @@ function WordTooltip({
             isActive && !expression ? "word-active" : ""
           } ${isExpressionActive ? "word-expr-active" : ""} ${hintClass || ""} ${
             stageDir ? "italic" : ""
-          } ${flagClasses}`.trim()}
+          } ${markClass || ""} ${flagClasses}`.trim()}
           data-word-text={anchorText}
           data-word-occurrence={String(occurrenceIndex)}
           role="button"

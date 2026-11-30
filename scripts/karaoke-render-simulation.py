@@ -54,6 +54,33 @@ def sb_select(url, key, table, params):
         return json.load(resp)
 
 
+# Keep in sync with src/lib/rich-text.ts. Scene break "***" must survive.
+INLINE_MARKERS = (
+    re.compile(r"^__([^_]+)__$"),
+    re.compile(r"^\*\*([^*]+)\*\*$"),
+    re.compile(r"^\*([^*]+)\*$"),
+)
+LETTER_FENCE = re.compile(r"^\[\[/?letter\]\]$")
+
+
+def strip_inline(token):
+    for pattern in INLINE_MARKERS:
+        match = pattern.match(token)
+        if match:
+            return match.group(1)
+    return token
+
+
+def rich_plain_paragraphs(body_text):
+    paragraphs = []
+    for line in body_text.split("\n"):
+        if LETTER_FENCE.match(line.strip()):
+            continue
+        if line.strip():
+            paragraphs.append(line)
+    return paragraphs
+
+
 def clean(text):
     text = text.replace("\u2018", "'").replace("\u2019", "'")
     text = text.replace("\u201c", '"').replace("\u201d", '"')
@@ -89,7 +116,7 @@ def simulate(slug, url, key):
     words_by_pos = {w["position"]: w["text"] for w in words}
 
     # ── replicate component tokenization ─────────────────────────
-    paragraphs = [p for p in body_text.split("\n") if p.strip()]
+    paragraphs = rich_plain_paragraphs(body_text)
     # Dialogue display format: bracket asides are skipped entirely and
     # "Name:" prefixes are stripped — mirroring InteractiveStory.tsx.
     name_prefix = re.compile(r"^[A-Za-z\u00c1\u00c9\u00cd\u00d3\u00da\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00d1.' -]+:\s*")
@@ -100,7 +127,7 @@ def simulate(slug, url, key):
         spoken = name_prefix.sub("", p.strip()) if kind == "dialogue" else p.strip()
         for t in re.split(r"\s+", spoken):
             if t:
-                tokens.append((pi, t))
+                tokens.append((pi, strip_inline(t)))
 
     # ── replicate render: which tokens get .word-span? ────────────
     rendered = []  # (story_pos, para_idx, token) for each DOM span, in order

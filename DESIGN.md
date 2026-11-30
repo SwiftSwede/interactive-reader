@@ -38,12 +38,14 @@ accent_roles:
 typography:
   families:
     reading_and_headlines: Lora        # serif
+    story_letter: "Iowan Old Style, Palatino, Palatino Linotype, Book Antiqua, Georgia"  # italic, system stack, no download
     ui_labels: Roboto Flex             # sans
     ipa: system monospace stack only
   type_scale:
     headline-lg: { font: Lora, size: 24px, weight: 700, line: 32px }
     headline-md: { font: Lora, size: 18px, weight: 600, line: 24px }
     story-body: { font: Lora, size: 18px, weight: 400, line: 32px }
+    story-letter: { font: "Iowan Old Style, Palatino, Palatino Linotype, Book Antiqua, Georgia, serif", style: italic, size: 18px, line: 36px, indent: 24px, rule: "1px paper-line" }
     body-main: { font: Lora, size: 16px, weight: 400, line: 28px }
     nav-ui: { font: Roboto Flex, size: 16px, weight: 500, line: 24px }
     label-md: { font: Roboto Flex, size: 14px, weight: 600, line: 20px }
@@ -175,10 +177,11 @@ The personality is grounded, intellectual, and tactile. A trusted mentor, not a 
 
 ### Font Families
 - **Headlines and story text:** Lora (serif, literary, "printed book" quality)
+- **Letter block inside a story:** italic system Palatino stack (`Iowan Old Style`, Palatino, `Palatino Linotype`, `Book Antiqua`, Georgia). No extra download.
 - **UI labels, navigation, metadata:** Roboto Flex (structured, precise, functional)
 - **Monospace (IPA):** `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
 
-Two font families for the UI (Lora + Roboto Flex). Monospace is a system fallback for IPA only.
+Two downloaded families (Lora + Roboto Flex). The letter stack and monospace are system fonts.
 
 ### Font Performance
 Self-host both fonts using `next/font` with `font-display: swap` to prevent flash of unstyled text. Load only the weights specified below. The target audience is on phones in Latin America, arriving from WhatsApp links, potentially on slow connections. Do not load additional font weights.
@@ -189,6 +192,7 @@ Self-host both fonts using `next/font` with `font-display: swap` to prevent flas
 | `headline-lg` | Lora | 24px | 700 | 32px | Story title, one per screen |
 | `headline-md` | Lora | 18px | 600 | 24px | Section headings, step titles |
 | `story-body` | Lora | 18px | 400 | 32px | Story text (generous size + line height for learner comprehension) |
+| `story-letter` | Palatino stack, italic | 18px | 400 | 36px | `[[letter]]` block. 20px left padding, 1px paper-line rule. First line flush, later lines 24px text-indent. Inherits text color. |
 | `story-english` | Roboto Flex | 18px | 400 | 32px | English under Spanish in Traducción. Same size as story-body, sans so the two languages do not blend. |
 | `body-main` | Lora | 16px | 400 | 28px | General body text, callouts |
 | `nav-ui` | Roboto Flex | 16px | 500 | 24px | Navigation labels, button text |
@@ -939,7 +943,7 @@ On a classroom student's first visit (`welcome-seen` unset), `kind=story` only: 
 Step 1 - El cuento (Story):
 - The lesson header already shows the story title. On `kind=story`, the content column opens with the step heading **Lee la historia** (`headline-md`), one instruction line (`label-md`), and a **Cómo** sheet for the rest, then the dismissable why callout from `LESSON_COPY.story`. On `kind=dialogue`, the same block uses `DIALOGUE_READ_COPY` (heading **El diálogo**, dismiss key `dialogue`).
 - One play control, labeled "Escuchar". Skip, speed, and seek appear on the sticky bar only after play starts.
-- Story text (Lora, 18px, line-height 32px, `--text-primary`). Every interactive word has a resting dotted underline (`--paper-line`) so the tap stays obvious after the first visit. Until the first tap, the first four words also pulse a soft `--accent-soft` wash. `prefers-reduced-motion`: no pulse. The dotted underline stays. While audio plays, highlight the **current sentence** (dialogue: that `Name:` line) with a quiet mix of `--accent-soft` on `--paper`. The page does not scroll to follow the narrator. Not per-word yellow karaoke. Songs keep Truquitos karaoke. Teaching-note yellow stays on notes only. `prefers-reduced-motion`: static sentence mark, no chasing animation. A finger or mouse selection in that text uses the same quiet wash (`--accent-soft` at 55% on `--paper`, `--text-primary`), including the spaces between word spans (`.word-gap`). Word spans pad vertically only, so the wash does not break into per-word boxes. Each word is a keyboard control (`role="button"`).
+- Story text (Lora, 18px, line-height 32px, `--text-primary`). A `[[letter]]` block renders as `.story-letter`: italic Palatino stack, 18px, line-height 36px, 20px left padding, 1px `--paper-line` rule. The first line is flush. Later lines use a 24px text-indent. Text color is inherited. Markers `**bold**`, `*italic*`, and `__underline__` are stripped before the word match and drawn as `.word-bold`, `.word-italic`, and `.word-underline`. Every interactive word has a resting dotted underline (`--paper-line`) so the tap stays obvious after the first visit. Until the first tap, the first four words also pulse a soft `--accent-soft` wash. `prefers-reduced-motion`: no pulse. The dotted underline stays. While audio plays, highlight the **current sentence** (dialogue: that `Name:` line) with a quiet mix of `--accent-soft` on `--paper`. The page does not scroll to follow the narrator. Not per-word yellow karaoke. Songs keep Truquitos karaoke. Teaching-note yellow stays on notes only. `prefers-reduced-motion`: static sentence mark, no chasing animation. A finger or mouse selection in that text uses the same quiet wash (`--accent-soft` at 55% on `--paper`, `--text-primary`), including the spaces between word spans (`.word-gap`). Word spans pad vertically only, so the wash does not break into per-word boxes. Each word is a keyboard control (`role="button"`).
 - Sentence reference numbers (`kind = "story"` only): every 5th sentence (5, 10, 15…) gets a muted 1-based digit as the first child of `.sentence-unit` (`label-sm`, `--text-muted`, `tabular-nums`, 4px after the number). Inline in the sentence, not a gutter. `pointer-events: none`, `aria-hidden`. Digits only: no brackets, no circle, no accent. Same sentence, same number at 375px and desktop. Song bios, dialogue, Movie Talk, and songs do not show them.
 - Tap a word: short word help sheet (see Word help sheet). A multi-word expression opens as one phrase. A looked-up word keeps a 2px solid `--text-secondary` underline. The dotted underline on the other words stays. Teacher drag-selection keeps that sheet closed and shows Negrita, Subrayar, and Nota above the selection. The menu stays until a pointer down outside it.
 - `/lesson/[slug]` with no `?session=`: render the reader if `stories.is_free`, logged out or signed in. A class login does not turn a free lesson into "todavía no tienes". Else a Kyle-voice wall, **do not** render `body_text`. Distinct from "No encontré esa lección". Session links stay login-first. Writing, exam, presentation, conversation: no logged-out preview. Video summary stays class-only. Free preview while logged out: no persist lookups or answers; a short line that class is the Zoom/session link. Contenido toggle: "Vista previa sin cuenta" writes `is_free` (default off).

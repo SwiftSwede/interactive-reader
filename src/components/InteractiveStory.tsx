@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef, useMemo, type Dispatch, type SetStateAction } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import WordTooltip, {
   type WordData,
   type ExpressionData,
@@ -34,6 +34,11 @@ import {
 } from "@/lib/movietalk";
 import { createClient } from "@/lib/supabase/client";
 import {
+  inlineMarkClass,
+  parseRichBody,
+  stripInlineMarkers,
+} from "@/lib/rich-text";
+import {
   flagAnchorKey,
   nextOccurrenceIndex,
   requestCountByAnchor,
@@ -42,6 +47,34 @@ import {
   wordFlagClassName,
 } from "@/lib/word-flags";
 import type { WordFlag, WordFlagging, WordFlagRequest, WordFlagType } from "@/types";
+
+function groupStoryBlocks(
+  pieces: { inLetter: boolean; node: ReactNode }[]
+): ReactNode[] {
+  const out: ReactNode[] = [];
+  let bucket: ReactNode[] = [];
+  let bucketKey = "";
+  const flush = () => {
+    if (bucket.length === 0) return;
+    out.push(
+      <div key={bucketKey} className="story-letter">
+        {bucket}
+      </div>
+    );
+    bucket = [];
+  };
+  pieces.forEach((piece, index) => {
+    if (piece.inLetter) {
+      if (bucket.length === 0) bucketKey = `letter-${index}`;
+      if (piece.node) bucket.push(piece.node);
+      return;
+    }
+    flush();
+    if (piece.node) out.push(piece.node);
+  });
+  flush();
+  return out;
+}
 
 function isSelectionMenuTarget(target: EventTarget | null) {
   return (
@@ -812,13 +845,31 @@ export default function InteractiveStory({
     };
   }, [isAudioPlaying, karaokeTick]);
 
-  // Split body text into paragraphs, then tokenize each paragraph.
   // Songs keep blank lines so stanzas match Completa la canción.
+  // Letter fences are not tokens. Inline markers stay until each token is stripped.
   const lyricLayout = kind === "song";
   const scriptLayout = kind === "dialogue" || kind === "movie_talk";
-  const paragraphs = lyricLayout
-    ? bodyText.split("\n")
-    : bodyText.split("\n").filter((p) => p.trim());
+  const storyLines: { key: string; paragraph: string; inLetter: boolean }[] =
+    [];
+  parseRichBody(bodyText, { preserveBlankLines: lyricLayout }).forEach(
+    (segment, index) => {
+      if (segment.kind === "letter") {
+        segment.lines.forEach((line, lineIndex) => {
+          storyLines.push({
+            key: `letter-${index}-${lineIndex}`,
+            paragraph: line,
+            inLetter: true,
+          });
+        });
+        return;
+      }
+      storyLines.push({
+        key: `line-${index}`,
+        paragraph: segment.line,
+        inLetter: false,
+      });
+    }
+  );
 
   const handleActivate = useCallback((word: WordData) => {
     setActivePosition(word.position);
@@ -928,29 +979,28 @@ export default function InteractiveStory({
           lyricLayout ? undefined : scriptLayout ? "script-stack" : "space-y-4"
         }
       >
-        {paragraphs.map((paragraph, paraIdx) => {
+        {groupStoryBlocks(storyLines.map(({ paragraph, key: lineKey, inLetter }) => {
+          const lineNode = (node: ReactNode) => ({ inLetter, node });
           if (lyricLayout && !paragraph.trim()) {
-            return <div key={paraIdx} className="h-8" />;
+            return lineNode(<div key={lineKey} className="h-8" />);
           }
           const tokens = paragraph.split(/\s+/).filter((t) => t);
           const sceneBreak =
             kind === "movie_talk" && isMovieTalkSceneBreak(paragraph);
           if (sceneBreak) {
             lastSpeaker = null;
+            const sceneNumber = currentScene + 1;
             const divider =
               visibleSceneIndex == null ? (
                 <p
-                  key={paraIdx}
+                  key={lineKey}
                   className="border-t border-paper-line pt-4 text-center text-label-sm text-text-muted"
                 >
-                  Escena{" "}
-                  {paragraphs
-                    .slice(0, paraIdx)
-                    .filter((line) => isMovieTalkSceneBreak(line)).length + 1}
+                  Escena {sceneNumber}
                 </p>
               ) : null;
             currentScene += 1;
-            return divider;
+            return lineNode(divider);
           }
 
           const movieTalkName =
@@ -974,10 +1024,10 @@ export default function InteractiveStory({
             isMovieTalkStageDirection(paragraph)
           ) {
             lastSpeaker = null;
-            if (!inView) return null;
-            return (
+            if (!inView) return lineNode(null);
+            return lineNode(
               <p
-                key={paraIdx}
+                key={lineKey}
                 className="script-line script-stage-direction text-label-sm italic text-text-muted"
               >
                 <span className="script-speaker" aria-hidden="true" />
@@ -986,7 +1036,7 @@ export default function InteractiveStory({
             );
           }
 
-          const spokenTokens = speakerName
+          const spokenTokens = (speakerName
             ? paragraph
                 .replace(
                   movieTalkName
@@ -996,22 +1046,23 @@ export default function InteractiveStory({
                 )
                 .split(/\s+/)
                 .filter((t) => t)
-            : tokens;
+            : tokens
+          ).map((token) => stripInlineMarkers(token));
 
           if (!inView) {
             for (const token of spokenTokens) {
               wordPosition++;
-              nextOccurrenceIndex(occurrenceCounts, token);
+              nextOccurrenceIndex(occurrenceCounts, token.text);
             }
-            return null;
+            return lineNode(null);
           }
 
           const highlighted =
             Boolean(highlightSpeaker) && turnSpeaker === highlightSpeaker;
 
-          return (
+          return lineNode(
             <p
-              key={paraIdx}
+              key={lineKey}
               data-speaker={turnSpeaker ?? undefined}
               className={`text-story-body text-text-primary${lyricLayout ? " mb-0" : ""}${
                 scriptTurn ? " script-line" : ""
@@ -1036,7 +1087,7 @@ export default function InteractiveStory({
                 const groups: {
                   sentenceId: number;
                   start: number;
-                  tokens: { token: string; tokenIdx: number }[];
+                  tokens: { text: string; styles: string[]; tokenIdx: number }[];
                 }[] = [];
                 spokenTokens.forEach((token, tokenIdx) => {
                   const sid = sentenceIds[wordPosition + tokenIdx] ?? 0;
@@ -1045,10 +1096,14 @@ export default function InteractiveStory({
                     groups.push({
                       sentenceId: sid,
                       start: wordPosition + tokenIdx,
-                      tokens: [{ token, tokenIdx }],
+                      tokens: [{ text: token.text, styles: token.styles, tokenIdx }],
                     });
                   } else {
-                    last.tokens.push({ token, tokenIdx });
+                    last.tokens.push({
+                      text: token.text,
+                      styles: token.styles,
+                      tokenIdx,
+                    });
                   }
                 });
                 let inStageDir = false;
@@ -1070,14 +1125,15 @@ export default function InteractiveStory({
                         {refLabel}
                       </span>
                     ) : null}
-                    {group.tokens.map(({ token, tokenIdx }) => {
+                    {group.tokens.map(({ text, styles, tokenIdx }) => {
                 const currentPos = wordPosition++;
+                const markClass = inlineMarkClass(styles);
                 const occurrenceIndex = nextOccurrenceIndex(
                   occurrenceCounts,
-                  token
+                  text
                 );
                 const word = wordsByPosition.get(currentPos);
-                const flagKey = flagAnchorKey(token, occurrenceIndex);
+                const flagKey = flagAnchorKey(text, occurrenceIndex);
                 const types = flagTypeMap.get(flagKey) ?? [];
                 const isBold = types.includes("bold");
                 const isUnderline = types.includes("underline");
@@ -1091,9 +1147,9 @@ export default function InteractiveStory({
                 const trailing = tokenIdx < spokenTokens.length - 1;
                 const gap = trailing ? <span className="word-gap"> </span> : null;
                 const stageDir =
-                  inStageDir || opensMovieTalkStageDirection(token);
+                  inStageDir || opensMovieTalkStageDirection(text);
                 if (stageDir) {
-                  inStageDir = !closesMovieTalkStageDirection(token);
+                  inStageDir = !closesMovieTalkStageDirection(text);
                 }
                 const flagClass = `${wordFlagClassName({
                   bold: isBold,
@@ -1102,7 +1158,7 @@ export default function InteractiveStory({
                 })}${flagNote ? " word-flag-has-note" : ""}`.trim();
 
                 const unannotated = !word || (() => {
-                  const tokenNorm = token
+                  const tokenNorm = text
                     .replace(/\u2018/g, "'")
                     .replace(/\u2019/g, "'")
                     .replace(/\u201C/g, '"')
@@ -1119,11 +1175,11 @@ export default function InteractiveStory({
                   return (
                     <span key={tokenIdx}>
                       <span
-                        data-word-text={token}
+                        data-word-text={text}
                         data-word-occurrence={String(occurrenceIndex)}
                         className={`${
                           flagClass ? `${flagClass} ` : ""
-                        }${
+                        }${markClass ? `${markClass} ` : ""}${
                           stageDir ? "italic" : ""
                         }`.trim()}
                         onClick={
@@ -1135,7 +1191,7 @@ export default function InteractiveStory({
                             : undefined
                         }
                       >
-                        {token}
+                        {text}
                       </span>
                       {gap}
                     </span>
@@ -1181,7 +1237,8 @@ export default function InteractiveStory({
                       }
                       onFirstInteraction={() => setHasInteracted(true)}
                       onLookup={handleLookup}
-                      flagText={token}
+                      flagText={text}
+                      markClass={markClass}
                       occurrenceIndex={occurrenceIndex}
                       isBold={isBold}
                       isUnderline={isUnderline}
@@ -1199,7 +1256,7 @@ export default function InteractiveStory({
                         flagNote ? () => setOpenNote(flagNote) : undefined
                       }
                       onSaveNote={(note) =>
-                        handleSaveNote(token, occurrenceIndex, note)
+                        handleSaveNote(text, occurrenceIndex, note)
                       }
                     />
                     {bridgeSpace ? gap : null}
@@ -1219,7 +1276,7 @@ export default function InteractiveStory({
               })()}
             </p>
           );
-        })}
+        }))}
       </div>
       {selectionMenu && flagging?.enabled ? (
         <SelectionFlagMenu

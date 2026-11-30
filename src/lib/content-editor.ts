@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { richPlainText } from "@/lib/rich-text";
 import type {
   ConversationQuestion,
   CourseLevel,
@@ -123,7 +124,7 @@ export function contentLevelLabel(level: string): string {
 }
 
 export function storyWordCount(body: string): number {
-  const tokens = body.trim().split(/\s+/).filter(Boolean);
+  const tokens = richPlainText(body).trim().split(/\s+/).filter(Boolean);
   return tokens.length;
 }
 
