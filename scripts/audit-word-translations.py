@@ -29,19 +29,19 @@ EXPECTED = {
     #  IN fear -> con, BUT in "nothing but" -> más que). A running-sentence smear
     # produces words like the=>edificio or She=>También — never in these lists.
     "the": ["el", "la", "los", "las", "lo", "de la", "del", "de los", "a los", "a la", "al", "toda la", "todo el", "la ", "el ", "punta", "límite", "un", "ni", "ese"],
-    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en", "a la/por"],
+    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en", "a la/por", "hace"],
     "and": ["y", "e", "mientras"],
     "of": ["de", "del", "por", "con", "en"],
     "to": ["a", "para", "que", "de", "al", "hacia", "ser", "darse", "continuar", "verla", "darte", "ir", "seguir", "hasta", "(infinitivo)", "(preposición de infinitivo)", "contigo"],
-    "in": ["en", "dentro", "a", "con", "frente", "en la", "en el", "para", "del", "por"],
-    "on": ["en", "sobre", "encima", "adelante", "partícula", "en ello", "al", "el", "de", "a bordo", "con", "por"],  # "call me ON the phone" => por teléfono
+    "in": ["en", "dentro", "a", "con", "frente", "en la", "en el", "para", "del", "por", "después"],
+    "on": ["en", "sobre", "encima", "adelante", "partícula", "en ello", "al", "el", "de", "a bordo", "con", "por", "además"],  # "call me ON the phone" => por teléfono
     "she": ["ella"],
     "he": ["él", "el"],
     "her": ["su", "sus", "la", "le", "ella", "a su", "a ella", "se"],
     "his": ["su", "sus"],
     "was": ["era", "estaba", "fue", "estuvo", "iba", "estaría", "había", "hubo", "quedaba", "eran", "estuviera", "fui", "tenía"],
-    "is": ["es", "está", "esta", "sea", "hay"],  # "Is there..." => hay
-    "are": ["son", "están", "estan", "sean"],
+    "is": ["es", "está", "esta", "sea", "hay", "tiene"],  # "Is there..." => hay
+    "are": ["son", "están", "estan", "sean", "vas", "estamos"],
     "when": ["cuando", "cuándo"],
     "for": ["para", "por", "durante", "de", "por ", "en"],
     "with": ["con"],
@@ -52,7 +52,7 @@ EXPECTED = {
     "how": ["cómo", "como", "cuánto", "cuanto", "qué tan", "qué tal"],  # "How about..." => qué tal
     "why": ["por qué", "porque"],
     "who": ["quién", "quien", "que", "podían", "a quién"],
-    "are": ["son", "están", "estan", "sean", "estás", "eres", "sois", "estaría", "van a", "hay"],
+    "are": ["son", "están", "estan", "sean", "estás", "eres", "sois", "estaría", "van a", "hay", "vas", "estamos"],
 }
 
 
