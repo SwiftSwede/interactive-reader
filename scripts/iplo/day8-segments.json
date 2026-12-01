@@ -3362,8 +3362,8 @@
   {
    "t": "prompt",
    "start": 496.88,
-   "end": 508.1,
-   "pauseAt": 508.04,
+   "end": 504.4,
+   "pauseAt": 504.3,
    "spanish": "En la frase, “You live in the city,” ¿qué palabra piensas que significa ‘ciudad’?",
    "expected": [
     "City."
@@ -4537,6 +4537,81 @@
      "w": "ella",
      "start": 658.74,
      "end": 659.18
+    }
+   ]
+  },
+  {
+   "t": "narration",
+   "start": 659.72,
+   "end": 667.22,
+   "lines": [
+    "Así es como preguntas “¿dónde vive ella?” Escucha y repite después de Sara."
+   ],
+   "words": [
+    {
+     "w": "asi",
+     "start": 659.72,
+     "end": 660.4
+    },
+    {
+     "w": "es",
+     "start": 660.4,
+     "end": 660.7
+    },
+    {
+     "w": "como",
+     "start": 660.7,
+     "end": 660.9
+    },
+    {
+     "w": "preguntas",
+     "start": 660.9,
+     "end": 661.44
+    },
+    {
+     "w": "donde",
+     "start": 661.72,
+     "end": 662.48
+    },
+    {
+     "w": "vive",
+     "start": 662.48,
+     "end": 662.78
+    },
+    {
+     "w": "ella",
+     "start": 662.78,
+     "end": 663.28
+    },
+    {
+     "w": "escucha",
+     "start": 663.98,
+     "end": 664.76
+    },
+    {
+     "w": "y",
+     "start": 664.76,
+     "end": 665.08
+    },
+    {
+     "w": "repite",
+     "start": 665.08,
+     "end": 665.98
+    },
+    {
+     "w": "despues",
+     "start": 665.98,
+     "end": 666.5
+    },
+    {
+     "w": "de",
+     "start": 666.5,
+     "end": 666.84
+    },
+    {
+     "w": "sara",
+     "start": 666.84,
+     "end": 667.2
     }
    ]
   },
@@ -6815,7 +6890,7 @@
    "start": 1000.56,
    "end": 1017.5,
    "lines": [
-    "¿Escuchaste eso? Podemos crear preguntas usando la estructura normal de una oración. Si haces una pregunta así en el futuro, no olvides usar una entonación ascendente al final para diferenciarla de una oración normal. Di, \"no, no viven en la ciudad.”"
+    "¿Escuchaste eso? Podemos crear preguntas usando la estructura normal de una oración. Si haces una pregunta así en el futuro, no olvides usar una entonación ascendente al final para diferenciarla de una oración normal."
    ],
    "words": [
     {
@@ -6994,7 +7069,7 @@
    "t": "prompt",
    "start": 1018.28,
    "pauseAt": 1020.85,
-   "spanish": "Di, “no, no viven en la ciudad.”",
+   "spanish": "Di, “no viven en la ciudad.”",
    "expected": [
     "No, they don't live in the city."
    ],
@@ -7776,7 +7851,7 @@
    "start": 1089.16,
    "end": 1122.32,
    "lines": [
-    "Este es el fin de la lección 8. Repite esta lección tantas veces como sea necesario para que te sientas cómodo respondiendo a mis preguntas.",
+    "Este es el fin de la lección 8. Felicidades. Repite esta lección tantas veces como sea necesario para que te sientas cómodo respondiendo a mis preguntas.",
     "No necesita ser mañana, pero en una semana o un mes para estar seguro que entendiste todo y todo está grabado en tu mente. Y gracias por estar aquí conmigo, mi querido, querida estudiante. Nos vemos en la lección 9."
    ],
    "words": [
@@ -7818,7 +7893,12 @@
     {
      "w": "8",
      "start": 1091.78,
-     "end": 1092.89
+     "end": 1092.38
+    },
+    {
+     "w": "felicidades",
+     "start": 1092.56,
+     "end": 1093.42
     },
     {
      "w": "repite",
