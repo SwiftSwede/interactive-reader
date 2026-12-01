@@ -22,11 +22,19 @@ docs/skill notes (multi-course-data-model.md QA section):
   SYNTHETIC_TOKEN_RUN       interpolated ~0.5s-step karaoke tokens (text races audio)
   UNCOVERED_SPOKEN_WORD     whisper hears a word (Excelente/Felicidades class)
                             no segment covers
+  FALSE_DOUBLE               english text is 'X. X.' but only one voice burst
+                            in the span (day 8: audio says it once, aligner
+                            copied the script's doubled line)
+  PHANTOM_PRAISE             short praise/ad-lib caption whose window has no
+                            voice energy (day 8: whisper hallucinated 'Sí.'/
+                            'Gracias.' into silence and the caption shipped)
   DURATION_MISMATCH         last segment end vs ffprobe audio duration
 
 Exit code 0 when clean apart from TIGHT_WINDOW notes, 1 otherwise.
 """
+import array
 import json
+import math
 import re
 import subprocess
 import sys
@@ -83,6 +91,76 @@ def audio_duration(day: int):
     return None, None
 
 
+# --- audio burst helpers (FALSE_DOUBLE / PHANTOM_PRAISE checks) ---
+# Decoded once per day, 16-bit mono 16kHz. numpy is NOT required: the RMS
+# math runs on array('h') + math so lint stays dependency-free.
+_PCM_CACHE: dict = {}
+
+
+def load_pcm(day: int):
+    if day in _PCM_CACHE:
+        return _PCM_CACHE[day]
+    pcm = None
+    for name in (f"day-{day}-filled.m4a", f"day-{day}.m4a"):
+        path = AUDIO / name
+        if path.exists():
+            try:
+                raw = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-i", str(path),
+                     "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                    capture_output=True, timeout=120,
+                ).stdout
+                pcm = array.array("h", raw)
+            except Exception:
+                pcm = None
+            break
+    _PCM_CACHE[day] = (pcm, 16000)
+    return _PCM_CACHE[day]
+
+
+def burst_count(day: int, t0: float, t1: float, frame_s: float = 0.02):
+    """Distinct voice bursts in [t0, t1]. A burst = >= 2 consecutive 20ms
+    frames above max(0.02, 0.35 * window peak) — threshold is RELATIVE to
+    the window's own peak so the day-6/7 noise-floor flag storm (fixed rms
+    floor below the 128k mp3 noise) cannot recur."""
+    pcm, sr = load_pcm(day)
+    if pcm is None:
+        return None
+    i0, i1 = int(t0 * sr), int(t1 * sr)
+    i0 = max(0, i0)
+    i1 = min(i1, len(pcm))
+    if i1 - i0 < int(0.1 * sr):
+        return None
+    fr = int(frame_s * sr)
+    vals = []
+    for i in range(i0, i1 - fr, fr):
+        acc = 0.0
+        for j in range(i, i + fr):
+            acc += pcm[j] * pcm[j]
+        vals.append(math.sqrt(acc / fr) / 32768.0)
+    if not vals:
+        return None
+    peak = max(vals)
+    if peak < 0.02:
+        return 0
+    thr = max(0.02, 0.35 * peak)
+    count = 0
+    run_ = 0
+    for v in (v > thr for v in vals):
+        if v:
+            run_ += 1
+            if run_ == 2:
+                count += 1
+        else:
+            run_ = 0
+    return count
+
+
+# short praise/ad-lib caption line tokens (PHANTOM_PRAISE scope)
+PRAISE_LINE_TOKENS = {"excelente", "perfecto", "exacto", "felicidades", "listo",
+                      "muybien", "buentrabajo", "si", "eso", "asi", "y", "bien"}
+
+
 def lint_day(day: int, findings: list):
     segs, whisper, fills = load(day)
     if segs is None:
@@ -134,6 +212,17 @@ def lint_day(day: int, findings: list):
             if words:
                 parts = [p.strip() for p in re.split(r"(?<=[.?!])\s+", seg["text"]) if p.strip()]
                 doubled_text = len(parts) >= 2 and fold(parts[0]) == fold(parts[-1])
+                # FALSE_DOUBLE (day 8): text claims 'X. X.' but the audio may
+                # say it once — the aligner copies the script's doubled lines
+                # regardless. One voice burst in the span = collapse to a
+                # single instance (text + words) or move the second instance
+                # to its true burst.
+                if doubled_text and len(parts) == 2 and fold(parts[0]) == fold(parts[1]):
+                    bursts = burst_count(day, seg["start"] - 0.2, seg["end"] + 0.2)
+                    if bursts is not None and bursts < 2:
+                        findings.append((at, "FALSE_DOUBLE",
+                                         f"text {seg['text']!r} but only {bursts} voice burst(s) in span "
+                                         f"{seg['start']:.2f}-{seg['end']:.2f} -> collapse or re-place second instance"))
                 gap = seg["end"] - words[-1]["end"]
                 if not doubled_text and gap >= 2.0:
                     tokens = [fold(t) for t in re.findall(r"[A-Za-z\u00C0-\u024F\u2019']+", parts[0]) if fold(t)]
@@ -169,6 +258,18 @@ def lint_day(day: int, findings: list):
         # --- narration checks
         if seg["t"] == "narration":
             words = seg.get("words", [])
+            # PHANTOM_PRAISE (day 8): whisper can hallucinate short praise words
+            # into silence ('Sí.' 836.6/866.9, 'Gracias.' x3 1122.6) and a kept
+            # caption then renders text with no audio behind it. Any short
+            # praise/ad-lib caption must have voice energy in its window.
+            line = (seg.get("lines") or [""])[0]
+            line_toks = [fold(t) for t in re.findall(r"[A-Za-z\u00C0-\u024F\u2019']+", line) if fold(t)]
+            if 1 <= len(line_toks) <= 3 and all(t in PRAISE_LINE_TOKENS for t in line_toks):
+                bursts = burst_count(day, seg["start"] - 0.15, seg["end"] + 0.3)
+                if bursts == 0:
+                    findings.append((at, "PHANTOM_PRAISE",
+                                     f"caption {line!r} spans {seg['start']:.2f}-{seg['end']:.2f} "
+                                     "but the window has no voice energy -> whisper hallucination, delete the caption"))
             for i in range(len(words) - 4):
                 starts = [words[i + j]["start"] for j in range(5)]
                 if all(abs((starts[k + 1] - starts[k]) - 0.5) < 0.02 for k in range(4)):
