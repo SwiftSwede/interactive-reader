@@ -7071,7 +7071,8 @@
    "pauseAt": 1020.85,
    "spanish": "Di, “no viven en la ciudad.”",
    "expected": [
-    "No, they don't live in the city."
+    "No, they don't live in the city.",
+    "They don't live in the city."
    ],
    "end": 1021.05
   },
