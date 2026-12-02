@@ -119,7 +119,19 @@ def main():
             spoken = name_prefix.sub("", para.strip())
             body_tokens.extend(t for t in spoken.split() if t)
     else:
-        body_tokens = [t for t in body_text.split() if t.strip()]
+        # Rich-text aware (keep in sync with src/lib/rich-text.ts and the
+        # karaoke simulation): skip [[letter]] / [[/letter]] fence lines and
+        # strip ** / * / __ inline markers per token. Scene break "***" survives.
+        def strip_inline(token):
+            m = re.match(r"^__([^_]+)__$", token) or re.match(r"^\*\*([^*]+)\*\*$", token) or re.match(r"^\*([^*]+)\*$", token)
+            return m.group(1) if m else token
+
+        body_lines = []
+        for line in body_text.split("\n"):
+            if line.strip() in ("[[letter]]", "[[/letter]]"):
+                continue
+            body_lines.append(" ".join(strip_inline(t) for t in line.split() if t.strip()))
+        body_tokens = [t for line in body_lines for t in line.split() if t.strip()]
 
     # ── Step 5 first (cheap): words table must mirror body_text tokens ──
     # Use the same quote normalization as InteractiveStory.tsx's render check
