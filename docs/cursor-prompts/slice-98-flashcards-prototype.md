@@ -1,0 +1,62 @@
+# Slice 98: Flashcards prototype (student-facing, unified collection)
+
+If the PRD number is taken, use the next free number and note it in the header.
+
+**Merge danger:** two-way door but touches the live prod DB. New tables + one new source_type whitelist entry + a new DrillTagType value. Existing drill flows must not change behavior: every existing test must stay green. Migration runs against prod; new tables start empty, so blast radius is additive. Do NOT modify existing CHECK constraints on drill_items (add the vocabulary tag type via the new code path only, or a table CHECK if drill_items is reused, Kyle-approved table shape recorded in plan review).
+
+## Goal
+
+Student-facing flashcards (Idea 6, storylearning-app-ideas.md). One unified collection per student. Three sources feed it:
+
+1. Student-captured words: a plus icon in the word tooltip's bottom sheet; deliberate tap saves word + its English sentence.
+2. Pre-made decks: a text-only slice of Kyle's beginner Anki deck (Most Common Words, no images/audio faces in this slice).
+3. Error-tag cloze cards: built from the already-saved error-tag example sentences (drill content style).
+
+Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to graduate). No new scheduler. Level routing is automatic: the student's classroom level selects their deck. No manual deck filters in v1.
+
+## Ratified decisions (Kyle, 2026-12-03) — do not re-litigate
+
+- ONE collection per student. Deck-by-skill separation is future.
+- Capture is deliberate (plus icon + confirm), NOT one-tap on lookup. Lookup alone never creates a card.
+- Capture stores the WORD AND ITS SENTENCE from the story it appeared in.
+- Review face for captured words: English sentence cloze, the Spanish translation sits in/at the blank, student types the English word. Same interaction as the group exam fill-in-the-translation.
+- Separable phrasal verbs: blank spans the WHOLE verb phrase; expected answers use the engine's existing ` / ` split mechanism to accept both valid noun-object orders (put off the meeting / put the meeting off). Pronoun objects accept ONLY the grammatical order (turn it off). Never a particle-only blank.
+- Error-tagged students get that tag's flashcards auto-added to their collection.
+- No em dashes anywhere in student-facing copy. Written Spanish accents mandatory.
+
+## Code reality (audited 2026-12-03, verified)
+
+- Engine `src/lib/drills.ts` is input-agnostic: applyResult/nextPracticeAt/buildDeck/answersMatch/recordDrillAttempt operate on DrillItem objects + a state Map. mapItemRow (line ~391) is the only drill_items shim. DrillFormat: teach|cloze|translation|order. DrillLevel: pre_int|int only.
+- Tooltip: `src/components/WordTooltip.tsx` (WordData: id, text, spanish_translation, audio_url, position). Parent `src/components/InteractiveStory.tsx` handleLookup (~897) calls server action `recordWordLookup` in `src/app/lesson/[slug]/actions.ts` (~170-263). word_lookups has UNIQUE(user_id, word_id) and stores NO sentence; the sentence must be reconstructed from words.position at capture time, not on every lookup.
+- Level: `browsingClassroomLevel(profile, preview)` in `src/lib/browsing-auth.ts` (lines 37-41); `toDrillLevel` in drills.ts (82-84); null level silently yields no practice today (keep that behavior for flashcards too).
+- One-time callouts: `src/components/MicroExplanation.tsx`, localStorage key `micro-explained:${dismissKey}`.
+- Error hook: `src/app/api/check-answer/route.ts` (~394-420) logs learning_events with error tag NAMES only. Name-to-UUID resolution pattern exists in `recordTeacherObservation` (`src/lib/topic-evidence.ts` ~363-440). New source_type must be registered in SOURCE_TAG_TYPES (topic-evidence.ts ~201) if evidence rows are written.
+- Mission gate: `submitDrillAttempt` (`src/lib/drill-attempt.ts` ~55-70) 403s items outside the active mission tag. Flashcard attempts need their own acceptance rule; do not weaken the mission gate for drill items.
+- Attempt route: `src/app/api/drills/attempt/route.ts` (zod, teacher 403, sanitized union response). UI: `src/components/drills/DrillSession.tsx`; session page `src/app/tools/practica/page.tsx`; pipeline `src/lib/student-drills.ts`.
+
+## Build
+
+1. **Storage** (shape up to plan review, recommend in the file before building):
+   - Global content table for flashcard items (word/expression cards): word reference or text, spanish translation, optional source deck, level, content jsonb (sentence, blank, expected answers split by ` / `).
+   - Per-student state table reusing the drill_item_state column set (rounds, clean_recalls, next_practice_at, status) plus captured context: source_sentence, source_story_id nullable, capture_origin (captured_word | deck | error_tag).
+   - A student "owns" a card when their state row exists (state row = collection membership).
+2. **Capture**: plus icon inside the existing WordTooltip bottom sheet, near the translation. Tap opens the confirm state in the same sheet: word, translation, and the sentence it appeared in (reconstructed from the story body via words.position). Confirm creates (find-or-create) the global item for that word and the student's state row. Second capture of the same word updates the context sentence, never duplicates. Show a quiet confirmation. Add a MicroExplanation one-time callout (new dismissKey) explaining that the plus adds the word AND its sentence to their flashcards. Copy: 1-2 sentences, tu voice, accents, no em dashes.
+3. **Seed content**: seeder script(s) that (a) insert a text-only subset of the Anki Most Common Words deck (word + spanish; static JSON is fine for this slice, full .apkg conversion stays parked), (b) insert cloze cards derived from existing error-tag example sentences. Seeds idempotent.
+4. **Review**: flashcards surface in the existing unified queue. Recommend and implement the simplest integration: the /tools/practica deck build (or a sibling page, plan review decides) mixes due flashcards with due drill items, flashcards graded as cloze via the same answersMatch path. Captured-word cards use the English-sentence cloze face with Spanish in the blank.
+5. **Error-tag auto-add**: when check-answer resolves error tags, resolve name-to-id and insert state rows for that tag's flashcard items for the student (service role, fail-soft). Optionally write user_topic_evidence with a new registered source_type; recommend in plan review.
+6. **Attempt acceptance**: extend the attempt path so a student may attempt any item they own state for (their collection), independent of the mission gate; drill mission behavior unchanged.
+7. **Counts**: "Tu coleccion" style count where it already exists; collection count = owned flashcards + graduated drill items stays consistent with current semantics.
+
+## Verify (include in PR)
+
+- `npx tsx --test` on every touched test file; `npx tsc --noEmit`.
+- New tests: capture idempotency, phrasal-verb dual-answer grading (both noun orders pass; pronoun wrong-order fails), error-tag auto-add on check-answer, level routing (null level = no cards), deck build mixing flashcards with drill items.
+- Grep for em dashes in all new student-facing strings.
+- Prod-probe migration: temp script with admin client, head:true count:"exact" on the new tables, then DELETE the script.
+
+## Out of scope (parked)
+
+- Anki media/images/audio faces, R2 upload, .apkg conversion.
+- Student-customizable schedules (SM-2 or interval editing).
+- Deck-by-skill splitting, manual deck pickers.
+- Phrasal-verb list deck seeding (list exists; separate content slice after Kyle QA).
