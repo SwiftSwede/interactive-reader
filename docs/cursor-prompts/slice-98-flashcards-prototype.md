@@ -45,7 +45,7 @@ Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to gr
 4. **Review**: flashcards surface in the existing unified queue. Recommend and implement the simplest integration: the /tools/practica deck build (or a sibling page, plan review decides) mixes due flashcards with due drill items, flashcards graded as cloze via the same answersMatch path. Captured-word cards use the English-sentence cloze face with Spanish in the blank.
 5. **Error-tag auto-add**: when check-answer resolves error tags, resolve name-to-id and insert state rows for that tag's flashcard items for the student (service role, fail-soft). Optionally write user_topic_evidence with a new registered source_type; recommend in plan review.
 6. **Attempt acceptance**: extend the attempt path so a student may attempt any item they own state for (their collection), independent of the mission gate; drill mission behavior unchanged.
-7. **Counts**: "Tu coleccion" style count where it already exists; collection count = owned flashcards + graduated drill items stays consistent with current semantics.
+7. **Counts**: the existing collection count keeps counting GRADUATED items only (current semantics, Cursor Q4 ratified): flashcards join the number when they graduate, capture alone never moves it. Relabel "Tu colección" to "Tarjetas dominadas" (cards, not palabras: multiple cloze cards per tag mean the tally is not words learned) and add a sibling count of non-graduated owned cards as "Aprendiendo: N" on the same line. Both numbers in the sanitized attempt response as today.
 
 ## Verify (include in PR)
 
