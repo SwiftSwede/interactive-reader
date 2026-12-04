@@ -12,7 +12,7 @@ Student-facing flashcards (Idea 6, storylearning-app-ideas.md). One unified coll
 2. Pre-made decks: a text-only slice of Kyle's beginner Anki deck (Most Common Words, no images/audio faces in this slice).
 3. Error-tag cloze cards: built from the already-saved error-tag example sentences (drill content style).
 
-Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to graduate). No new scheduler. Level routing is automatic: the student's classroom level selects their deck. No manual deck filters in v1.
+Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to graduate). No new scheduler. Level routing is automatic: the student's classroom level selects their deck. No manual deck filters in v1. IMPORTANT: no pre-made pre-int/int vocab decks exist; a new buyer starts as a blank slate and their collection grows ONLY via capture and error-tag auto-add. Seeded content is exactly: the Anki MCW slice (beginner-routed) and the existing error-tag cloze content (make_vs_do, age_expression).
 
 ## Ratified decisions (Kyle, 2026-12-03) — do not re-litigate
 
