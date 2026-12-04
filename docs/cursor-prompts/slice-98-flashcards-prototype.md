@@ -60,3 +60,4 @@ Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to gr
 - Student-customizable schedules (SM-2 or interval editing).
 - Deck-by-skill splitting, manual deck pickers.
 - Phrasal-verb list deck seeding (list exists; separate content slice after Kyle QA).
+- Beginner level routing (ratified by Kyle 2026-12-03: beginner classroom_level maps to the Most Common Words deck ONLY, never int drills; teach toDrillLevel 'beginner' in the Anki-deck slice, not here).
