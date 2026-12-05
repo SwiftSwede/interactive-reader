@@ -1,0 +1,3674 @@
+[
+ {
+  "word": "dog",
+  "spanish": null,
+  "image": "paste-5111011082595.jpg",
+  "audio": "rec1501962046.mp3"
+ },
+ {
+  "word": "cat",
+  "spanish": null,
+  "image": "e3c7a6ef04f47abf25d750fa2d369dd3.jpg",
+  "audio": "rec1501961929.mp3"
+ },
+ {
+  "word": "fish",
+  "spanish": null,
+  "image": "5f8119b8ca22e6677ade3ab72653c7f3--colorful-fish-tropical-fish.jpg",
+  "audio": "rec1501962094.mp3"
+ },
+ {
+  "word": "bird",
+  "spanish": null,
+  "image": "f280a840785e0d3dd78e489987f684fe.jpg",
+  "audio": "rec1501961858.mp3"
+ },
+ {
+  "word": "cow",
+  "spanish": null,
+  "image": "01-vaca.jpg",
+  "audio": "rec1501961984.mp3"
+ },
+ {
+  "word": "pig",
+  "spanish": null,
+  "image": "72221puerco.jpg",
+  "audio": "rec1501961032.mp3"
+ },
+ {
+  "word": "mouse",
+  "spanish": null,
+  "image": "default-1464365403-903-what-happens-when-you-put-a-mouse-in-mountain-dew-for-30-days.jpg",
+  "audio": "rec1501962320.mp3"
+ },
+ {
+  "word": "horse",
+  "spanish": null,
+  "image": "caballo-andaluz-al-galope.jpg",
+  "audio": "rec1501962272.mp3"
+ },
+ {
+  "word": "wing",
+  "spanish": null,
+  "image": "220px-Duerer_wing_of_a_blue_roller.jpg",
+  "audio": "rec1501962442.mp3"
+ },
+ {
+  "word": "animal",
+  "spanish": null,
+  "image": "pets.jpg",
+  "audio": "rec1501961490.mp3"
+ },
+ {
+  "word": "train",
+  "spanish": null,
+  "image": "TREN-A-VAPOR-1-1.jpg",
+  "audio": "rec1501962533.mp3"
+ },
+ {
+  "word": "plane",
+  "spanish": null,
+  "image": "1007035.jpg",
+  "audio": "rec1501962580.mp3"
+ },
+ {
+  "word": "car",
+  "spanish": null,
+  "image": "melhores-carros-15mil-euros-renault-clio.jpg",
+  "audio": "rec1501962673.mp3"
+ },
+ {
+  "word": "truck",
+  "spanish": null,
+  "image": "232865.jpg",
+  "audio": "rec1501962721.mp3"
+ },
+ {
+  "word": "bicycle",
+  "spanish": null,
+  "image": "shakira-carlos_vives-bicicleta_MILIMA20160708_0102_11.jpg",
+  "audio": "rec1501962806.mp3"
+ },
+ {
+  "word": "bus",
+  "spanish": null,
+  "image": "tica_bus.gif",
+  "audio": "rec1501962896.mp3"
+ },
+ {
+  "word": "boat",
+  "spanish": null,
+  "image": "Lancha-Motor.jpg",
+  "audio": "rec1501962947.mp3"
+ },
+ {
+  "word": "ship",
+  "spanish": null,
+  "image": "mediterranea.jpg",
+  "audio": "rec1501962989.mp3"
+ },
+ {
+  "word": "tire",
+  "spanish": null,
+  "image": "llanta-hankook-k110-v12_22.png",
+  "audio": "rec1501963047.mp3"
+ },
+ {
+  "word": "gasoline",
+  "spanish": null,
+  "image": "Entenda-o-preço-da-gasolina-no-Brasil.jpg",
+  "audio": "rec1501963115.mp3"
+ },
+ {
+  "word": "engine",
+  "spanish": null,
+  "image": "car-engine-animated-3d-model-animated-rigged-max-obj-3ds-fbx.jpg",
+  "audio": "rec1501963253.mp3"
+ },
+ {
+  "word": "ticket",
+  "spanish": null,
+  "image": "mybus2-travelten-concession-round-stock.jpg",
+  "audio": "rec1501963357.mp3"
+ },
+ {
+  "word": "transportation",
+  "spanish": null,
+  "image": "export1.png",
+  "audio": "rec1501963435.mp3"
+ },
+ {
+  "word": "city",
+  "spanish": null,
+  "image": "222453_1.jpg",
+  "audio": "rec1501963599.mp3"
+ },
+ {
+  "word": "house",
+  "spanish": null,
+  "image": "3002129e22a276acdd33b693eb93850a.jpg",
+  "audio": "rec1501963651.mp3"
+ },
+ {
+  "word": "apartment",
+  "spanish": null,
+  "image": "600px-Shkodër_apartment_building.JPG",
+  "audio": "rec1501963752.mp3"
+ },
+ {
+  "word": "street",
+  "spanish": null,
+  "image": "Calle-De-La-Amargura.JPG",
+  "audio": "rec1501963831.mp3"
+ },
+ {
+  "word": "airport",
+  "spanish": null,
+  "image": "Aeropuerto-Internacional-de-Johannesburgo.jpg",
+  "audio": "rec1501963873.mp3"
+ },
+ {
+  "word": "train station",
+  "spanish": null,
+  "image": "kievsky-railway-station.jpg",
+  "audio": "rec1501963946.mp3"
+ },
+ {
+  "word": "bridge",
+  "spanish": null,
+  "image": "Puente_Internacional_397.jpg",
+  "audio": "rec1501964781.mp3"
+ },
+ {
+  "word": "hotel",
+  "spanish": null,
+  "image": "140596_275_z.jpg",
+  "audio": "rec1501964840.mp3"
+ },
+ {
+  "word": "restaurant",
+  "spanish": null,
+  "image": "restaurante-elchurra-8.jpg",
+  "audio": "rec1501964928.mp3"
+ },
+ {
+  "word": "farm",
+  "spanish": null,
+  "image": "Partes-de-una-granja.jpg",
+  "audio": "rec1501965128.mp3"
+ },
+ {
+  "word": "court",
+  "spanish": null,
+  "image": "billboard-jackson_rdax_100.jpg",
+  "audio": "rec1501965200.mp3"
+ },
+ {
+  "word": "school",
+  "spanish": null,
+  "image": "Escuela_Primaria_de_Springfield_de_Los_Simpsons_MILIMA20150806_0193_11.jpg",
+  "audio": "rec1501965307.mp3"
+ },
+ {
+  "word": "office",
+  "spanish": null,
+  "image": "b82fc0d0eb6c952b1cbcd4a1e6e0b0e2.jpg",
+  "audio": "rec1501965364.mp3"
+ },
+ {
+  "word": "room",
+  "spanish": null,
+  "image": "paste-9401683411429.jpg",
+  "audio": "rec1501965425.mp3"
+ },
+ {
+  "word": "town",
+  "spanish": null,
+  "image": "rutlandcity-keck-vpr-012017_custom-ca01813d168d74e19bb77ed4cb7ec99b18ab6899-s900-c85.jpg",
+  "audio": "rec1501965609.mp3"
+ },
+ {
+  "word": "university",
+  "spanish": null,
+  "image": "o5mmnhnte6g_9oxw-p8u5hwfdpokjxy5-large.jpg",
+  "audio": "rec1501965856.mp3"
+ },
+ {
+  "word": "club",
+  "spanish": null,
+  "image": "discoteca-despedida-de-soltero-Madrid.jpg",
+  "audio": "rec1501965924.mp3"
+ },
+ {
+  "word": "bar",
+  "spanish": null,
+  "image": "image.jpg",
+  "audio": "rec1501965982.mp3"
+ },
+ {
+  "word": "park",
+  "spanish": null,
+  "image": "Interesting-Facts-About-Central-Park-Tours.jpg",
+  "audio": "rec1501966048.mp3"
+ },
+ {
+  "word": "camp",
+  "spanish": null,
+  "image": "camp-pic1.jpg",
+  "audio": "rec1501966124.mp3"
+ },
+ {
+  "word": "store",
+  "spanish": null,
+  "image": "Tienda-Pro.jpg",
+  "audio": "rec1501966456.mp3"
+ },
+ {
+  "word": "theater",
+  "spanish": null,
+  "image": "58339103fe84063b78f06377_Panida_from-balcony-AllerGale-1920x1080px-v3.jpg",
+  "audio": "rec1501966522.mp3"
+ },
+ {
+  "word": "library",
+  "spanish": null,
+  "image": "paste-10458245366260.jpg",
+  "audio": "rec1501966596.mp3"
+ },
+ {
+  "word": "hospital",
+  "spanish": null,
+  "image": "paste-10539849745546.jpg",
+  "audio": "rec1501966694.mp3"
+ },
+ {
+  "word": "church",
+  "spanish": null,
+  "image": "Cunducacan.Iglesia.jpg",
+  "audio": "rec1501966765.mp3"
+ },
+ {
+  "word": "market",
+  "spanish": null,
+  "image": "mercado-ribeira-2000.jpg",
+  "audio": "rec1501966829.mp3"
+ },
+ {
+  "word": "country",
+  "spanish": null,
+  "image": "pais.jpg",
+  "audio": "rec1501967023.mp3"
+ },
+ {
+  "word": "building",
+  "spanish": null,
+  "image": "edificio.jpg",
+  "audio": "rec1501967117.mp3"
+ },
+ {
+  "word": "ground",
+  "spanish": null,
+  "image": "ground_texture888.jpg",
+  "audio": "rec1501967191.mp3"
+ },
+ {
+  "word": "space",
+  "spanish": null,
+  "image": "paste-11154030068912.jpg",
+  "audio": "rec1501967239.mp3"
+ },
+ {
+  "word": "bank",
+  "spanish": null,
+  "image": "paste-11287174054160.jpg",
+  "audio": "rec1501967362.mp3"
+ },
+ {
+  "word": "location",
+  "spanish": null,
+  "image": "ubicacic3b3n-como-estrategia-de-marketing.jpg",
+  "audio": "rec1501967437.mp3"
+ },
+ {
+  "word": "hat",
+  "spanish": null,
+  "image": "690a9b98807775bdacfab81d86c30188--straw-fedora-fedora-hats.jpg",
+  "audio": "rec1502045292.mp3"
+ },
+ {
+  "word": "dress",
+  "spanish": null,
+  "image": "40d62547ce2bb6dd75657eb58022e1ac.jpg",
+  "audio": "rec1502045351.mp3"
+ },
+ {
+  "word": "suit",
+  "spanish": null,
+  "image": "8053adec95695f960fe23ed5a5a15b6a.jpg",
+  "audio": "rec1502045526.mp3"
+ },
+ {
+  "word": "skirt",
+  "spanish": null,
+  "image": "Sexy-Falda-de-Las-Mujeres-de-Moda-Oto&ntilde;o-Invierno-Faldas-Plus-de-Cintura-Alta-Plisada-Falda.jpg",
+  "audio": "rec1502045598.mp3"
+ },
+ {
+  "word": "shirt",
+  "spanish": null,
+  "image": "D_Q_NP_467915-MLB25333882810_022017-Q.jpg",
+  "audio": "rec1502045698.mp3"
+ },
+ {
+  "word": "t-shirt",
+  "spanish": null,
+  "image": "paste-13086765351646.jpg",
+  "audio": "rec1502045752.mp3"
+ },
+ {
+  "word": "pants",
+  "spanish": null,
+  "image": "paste-13202729469105.jpg",
+  "audio": "rec1502045866.mp3"
+ },
+ {
+  "word": "shoes",
+  "spanish": null,
+  "image": "monk_strap_carmina_80250_l.jpg",
+  "audio": "rec1502045920.mp3"
+ },
+ {
+  "word": "pocket",
+  "spanish": null,
+  "image": "ec70a-frontjeanspocket.jpg",
+  "audio": "rec1502046022.mp3"
+ },
+ {
+  "word": "coat",
+  "spanish": null,
+  "image": "LF10142_dakota_BritishKhaki_f.jpg",
+  "audio": "rec1502046531.mp3"
+ },
+ {
+  "word": "stain",
+  "spanish": null,
+  "image": "stain.jpg",
+  "audio": "rec1502046598.mp3"
+ },
+ {
+  "word": "clothing",
+  "spanish": null,
+  "image": "ropa-tendida.jpg",
+  "audio": "rec1502046667.mp3"
+ },
+ {
+  "word": "red",
+  "spanish": null,
+  "image": "FF0000.png",
+  "audio": "rec1502047111.mp3"
+ },
+ {
+  "word": "green",
+  "spanish": null,
+  "image": "darkGreenSquare.gif",
+  "audio": "rec1502047179.mp3"
+ },
+ {
+  "word": "blue",
+  "spanish": null,
+  "image": "225px-Solid_blue.svg.png",
+  "audio": "rec1502047253.mp3"
+ },
+ {
+  "word": "yellow",
+  "spanish": null,
+  "image": "1200x630bb.jpg",
+  "audio": "rec1502050780.mp3"
+ },
+ {
+  "word": "brown",
+  "spanish": null,
+  "image": "paste-15028090568887.jpg",
+  "audio": "rec1502050828.mp3"
+ },
+ {
+  "word": "pink",
+  "spanish": null,
+  "image": "paste-15092515078444.jpg",
+  "audio": "rec1502050896.mp3"
+ },
+ {
+  "word": "orange",
+  "spanish": null,
+  "image": "paste-15139759719600.jpg",
+  "audio": "rec1502050940.mp3"
+ },
+ {
+  "word": "black",
+  "spanish": null,
+  "image": "1200px-Flag_of_Afghanistan_(1880–1901).svg.png",
+  "audio": "rec1502051003.mp3"
+ },
+ {
+  "word": "white",
+  "spanish": null,
+  "image": "MGoFVr.jpg",
+  "audio": "rec1502051079.mp3"
+ },
+ {
+  "word": "gray",
+  "spanish": null,
+  "image": "f65ae07fc1d27037a782b098a7ae9772--colors-for-bedrooms-bedroom-paint-colors.jpg",
+  "audio": "rec1502051125.mp3"
+ },
+ {
+  "word": "color",
+  "spanish": null,
+  "image": "paste-15436112462799.jpg",
+  "audio": "rec1502051166.mp3"
+ },
+ {
+  "word": "son",
+  "spanish": null,
+  "image": "nino-agresivo.jpg",
+  "audio": "rec1504713440.mp3"
+ },
+ {
+  "word": "daughter",
+  "spanish": null,
+  "image": "lazo-padre-e-hija-520x272.jpg",
+  "audio": "rec1504713802.mp3"
+ },
+ {
+  "word": "mother",
+  "spanish": null,
+  "image": "Día_de_la_Madre_en_Chile.jpg",
+  "audio": "rec1504713836.mp3"
+ },
+ {
+  "word": "father",
+  "spanish": null,
+  "image": "padre.jpg",
+  "audio": "rec1504713899.mp3"
+ },
+ {
+  "word": "parent",
+  "spanish": null,
+  "image": "paste-5055176507593.jpg",
+  "audio": "rec1504713945.mp3"
+ },
+ {
+  "word": "baby",
+  "spanish": null,
+  "image": "Les-premiers-soins-de-bebe.jpg",
+  "audio": "rec1504714027.mp3"
+ },
+ {
+  "word": "man",
+  "spanish": null,
+  "image": "paste-5252745004139.jpg",
+  "audio": "rec1504714070.mp3"
+ },
+ {
+  "word": "woman",
+  "spanish": null,
+  "image": "mujer-de-cabello-negro-con-blusa-rosa.jpg",
+  "audio": "rec1504714131.mp3"
+ },
+ {
+  "word": "brother",
+  "spanish": null,
+  "image": "paste-5381594022071.jpg",
+  "audio": "rec1504714183.mp3"
+ },
+ {
+  "word": "sister",
+  "spanish": null,
+  "image": "image-81966.jpg",
+  "audio": "rec1504714236.mp3"
+ },
+ {
+  "word": "family",
+  "spanish": null,
+  "image": "paste-5557687681607.jpg",
+  "audio": "rec1504714299.mp3"
+ },
+ {
+  "word": "grandpa (grandfather)",
+  "spanish": null,
+  "image": "paste-5626407158496.jpg",
+  "audio": "rec1504714374.mp3"
+ },
+ {
+  "word": "grandma (grandmother)",
+  "spanish": null,
+  "image": "figura-abuela-materna.jpg",
+  "audio": "rec1504714438.mp3"
+ },
+ {
+  "word": "husband",
+  "spanish": null,
+  "image": "comoreconquistaramiesposo.jpg",
+  "audio": "rec1504714525.mp3"
+ },
+ {
+  "word": "wife",
+  "spanish": null,
+  "image": "paste-5849745457335.jpg",
+  "audio": "rec1504714587.mp3"
+ },
+ {
+  "word": "king",
+  "spanish": null,
+  "image": "787d668bf6f0e777c9dcbd1b354cf169_medieval-king-clip-art-clipart-medieval-king_364-471.jpeg",
+  "audio": "rec1504714726.mp3"
+ },
+ {
+  "word": "queen",
+  "spanish": null,
+  "image": "paste-6051608920321.jpg",
+  "audio": "rec1504714747.mp3"
+ },
+ {
+  "word": "president",
+  "spanish": null,
+  "image": "rich-john-f-kennedy-president-1040cs021412.jpg",
+  "audio": "rec1504714811.mp3"
+ },
+ {
+  "word": "neighbor",
+  "spanish": null,
+  "image": "Vecino.jpg",
+  "audio": "rec1504714867.mp3"
+ },
+ {
+  "word": "boy",
+  "spanish": null,
+  "image": "sudadera-capucha-nino-rayo-misterio-515-1.jpg",
+  "audio": "rec1504714950.mp3"
+ },
+ {
+  "word": "girl",
+  "spanish": null,
+  "image": "pimenova-la-niña-mas-guapa-1.jpg",
+  "audio": "rec1504715025.mp3"
+ },
+ {
+  "word": "child",
+  "spanish": null,
+  "image": "camiseta-nino-primera-equipacion-espana.jpg",
+  "audio": "rec1504715079.mp3"
+ },
+ {
+  "word": "adult",
+  "spanish": null,
+  "image": "a-fase-adulta1.gif",
+  "audio": "rec1504715219.mp3"
+ },
+ {
+  "word": "human",
+  "spanish": null,
+  "image": "e8bad3336f96727362d59ae0a02305eb.jpg",
+  "audio": "rec1504715338.mp3"
+ },
+ {
+  "word": "friend",
+  "spanish": null,
+  "image": "filter-friends1.jpg",
+  "audio": "rec1504715365.mp3"
+ },
+ {
+  "word": "victim",
+  "spanish": null,
+  "image": "istock_000013836596xsmall1.jpg",
+  "audio": "rec1504715598.mp3"
+ },
+ {
+  "word": "player",
+  "spanish": null,
+  "image": "1496419293936.jpg",
+  "audio": "rec1504715671.mp3"
+ },
+ {
+  "word": "fan",
+  "spanish": null,
+  "image": "5de78d14b5316ca40a51aec802f07ad4.jpg",
+  "audio": "rec1504715786.mp3"
+ },
+ {
+  "word": "crowd",
+  "spanish": null,
+  "image": "crowd.jpg",
+  "audio": "rec1504715827.mp3"
+ },
+ {
+  "word": "person",
+  "spanish": null,
+  "image": "MM_714_JM_0623_1545.jpg",
+  "audio": "rec1504715924.mp3"
+ },
+ {
+  "word": "teacher",
+  "spanish": null,
+  "image": "paste-10071698309468.jpg",
+  "audio": "rec1504717649.mp3"
+ },
+ {
+  "word": "student",
+  "spanish": null,
+  "image": "Aprendizaje-virtual-y-los-desafíos-del-estudiante-BLOG-UTEL.jpg",
+  "audio": "rec1504717703.mp3"
+ },
+ {
+  "word": "lawyer",
+  "spanish": null,
+  "image": "caracteristicas_abogado.jpg",
+  "audio": "rec1504717746.mp3"
+ },
+ {
+  "word": "doctor",
+  "spanish": null,
+  "image": "Dom-de-curar-medico.jpg",
+  "audio": "rec1504717817.mp3"
+ },
+ {
+  "word": "patient",
+  "spanish": null,
+  "image": "PS_Frame1.jpg",
+  "audio": "rec1504717860.mp3"
+ },
+ {
+  "word": "waiter",
+  "spanish": null,
+  "image": "mesero_memorable_baner_NL_0000x0000_0.jpg",
+  "audio": "rec1504717929.mp3"
+ },
+ {
+  "word": "secretary",
+  "spanish": null,
+  "image": "secretary-0.jpg",
+  "audio": "rec1504717976.mp3"
+ },
+ {
+  "word": "priest",
+  "spanish": null,
+  "image": "sacerdote.jpg",
+  "audio": "rec1504718235.mp3"
+ },
+ {
+  "word": "policeman",
+  "spanish": null,
+  "image": "poli-cachondo_n-672xXx80.jpg",
+  "audio": "rec1504718301.mp3"
+ },
+ {
+  "word": "army",
+  "spanish": null,
+  "image": "paste-11398843205120.jpg",
+  "audio": "rec1504718356.mp3"
+ },
+ {
+  "word": "soldier",
+  "spanish": null,
+  "image": "gamer-soldier-orig.jpg",
+  "audio": "rec1504718436.mp3"
+ },
+ {
+  "word": "artist",
+  "spanish": null,
+  "image": "paste-11660836209477.jpg",
+  "audio": "rec1504718500.mp3"
+ },
+ {
+  "word": "author",
+  "spanish": null,
+  "image": "paste-12257836663284.jpg",
+  "audio": "rec1504718567.mp3"
+ },
+ {
+  "word": "manager",
+  "spanish": null,
+  "image": "project-manager-meeting-organization1.jpg",
+  "audio": "rec1504718650.mp3"
+ },
+ {
+  "word": "reporter",
+  "spanish": null,
+  "image": "dreams.metroeve_reporter-dreams-meaning.jpeg",
+  "audio": "rec1504718791.mp3"
+ },
+ {
+  "word": "actor",
+  "spanish": null,
+  "image": "paste-12575664242987.jpg",
+  "audio": "rec1504718848.mp3"
+ },
+ {
+  "word": "job",
+  "spanish": null,
+  "image": "lon-main3-job-1920x800_c.jpg",
+  "audio": "rec1504718938.mp3"
+ },
+ {
+  "word": "religion",
+  "spanish": null,
+  "image": "centre.png",
+  "audio": "rec1504835147.mp3"
+ },
+ {
+  "word": "heaven",
+  "spanish": null,
+  "image": "31203-heaven-facebook.jpg",
+  "audio": "rec1504835248.mp3"
+ },
+ {
+  "word": "hell",
+  "spanish": null,
+  "image": "maxresdefault.jpg",
+  "audio": "rec1504835295.mp3"
+ },
+ {
+  "word": "death",
+  "spanish": null,
+  "image": "muerte.jpg",
+  "audio": "rec1504835365.mp3"
+ },
+ {
+  "word": "medicine",
+  "spanish": null,
+  "image": "paste-850403525035.jpg",
+  "audio": "rec1504835411.mp3"
+ },
+ {
+  "word": "money",
+  "spanish": null,
+  "image": "dinero-dolares.jpg",
+  "audio": "rec1504835458.mp3"
+ },
+ {
+  "word": "dollar",
+  "spanish": null,
+  "image": "300px-Dollar11963A.JPG",
+  "audio": "rec1504835508.mp3"
+ },
+ {
+  "word": "bill",
+  "spanish": null,
+  "image": "1788669-every-denomination-of-u-s-currency-in-one-image-including-the-very-rare-2-dollar-bill.jpg",
+  "audio": "rec1504835605.mp3"
+ },
+ {
+  "word": "marriage",
+  "spanish": null,
+  "image": "marriage.p.jpg",
+  "audio": "rec1504835648.mp3"
+ },
+ {
+  "word": "wedding",
+  "spanish": null,
+  "image": "boda-hija-kevin-costner1z-z.jpg",
+  "audio": "rec1504835756.mp3"
+ },
+ {
+  "word": "team",
+  "spanish": null,
+  "image": "equipo.jpg",
+  "audio": "rec1504835797.mp3"
+ },
+ {
+  "word": "relationship",
+  "spanish": null,
+  "image": "10-essential-secrets-making-relationship-work.jpg",
+  "audio": "rec1504835877.mp3"
+ },
+ {
+  "word": "race",
+  "spanish": null,
+  "image": "Human+Races+2.jpg",
+  "audio": "rec1504835956.mp3"
+ },
+ {
+  "word": "sex",
+  "spanish": null,
+  "image": "paste-1627792605824.jpg",
+  "audio": "rec1504836074.mp3"
+ },
+ {
+  "word": "sex (gender)",
+  "spanish": null,
+  "image": "SexGender.jpg",
+  "audio": "rec1504836210.mp3"
+ },
+ {
+  "word": "murder",
+  "spanish": null,
+  "image": "158.jpg",
+  "audio": "rec1504836271.mp3"
+ },
+ {
+  "word": "prison",
+  "spanish": null,
+  "image": "carcel.jpg",
+  "audio": "rec1504836336.mp3"
+ },
+ {
+  "word": "technology",
+  "spanish": null,
+  "image": "internet-de-las-cosas-arquitectura-1024x655.jpg",
+  "audio": "rec1504836437.mp3"
+ },
+ {
+  "word": "energy",
+  "spanish": null,
+  "image": "290a39c4fa5287e0d7f5443f0665d2a2.jpg",
+  "audio": "rec1504836510.mp3"
+ },
+ {
+  "word": "war",
+  "spanish": null,
+  "image": "the-pacific-soldados-guerra-167410.jpg",
+  "audio": "rec1504836568.mp3"
+ },
+ {
+  "word": "peace",
+  "spanish": null,
+  "image": "paz-mundial-reasonwhy.es_.png",
+  "audio": "rec1504836634.mp3"
+ },
+ {
+  "word": "attack",
+  "spanish": null,
+  "image": "ataque-de-animais-600x330.jpg",
+  "audio": "rec1504836666.mp3"
+ },
+ {
+  "word": "election",
+  "spanish": null,
+  "image": "2014070922470039819.png",
+  "audio": "rec1504836798.mp3"
+ },
+ {
+  "word": "magazine",
+  "spanish": null,
+  "image": "Tom-Tom-Magazine-Female-Drummers-Issue-30-Web-07.jpg",
+  "audio": "rec1504836866.mp3"
+ },
+ {
+  "word": "newspaper",
+  "spanish": null,
+  "image": "pile-of-newspapers.jpg",
+  "audio": "rec1504836955.mp3"
+ },
+ {
+  "word": "poison",
+  "spanish": null,
+  "image": "rat-poison-death.jpg",
+  "audio": "rec1504837019.mp3"
+ },
+ {
+  "word": "gun",
+  "spanish": null,
+  "image": "72470323-real-and-replica-handguns-are-displayed-as-part-of-the.jpg.CROP.promo-xlarge2.jpg",
+  "audio": "rec1504837076.mp3"
+ },
+ {
+  "word": "sport",
+  "spanish": null,
+  "image": "Deporte.jpg",
+  "audio": "rec1504837133.mp3"
+ },
+ {
+  "word": "race (sport)",
+  "spanish": null,
+  "image": "slider2.png",
+  "audio": "rec1504837187.mp3"
+ },
+ {
+  "word": "exercise",
+  "spanish": null,
+  "image": "hacer-ejercicio-2.jpg",
+  "audio": "rec1504837278.mp3"
+ },
+ {
+  "word": "ball",
+  "spanish": null,
+  "image": "coleccion-de-pelotas-de-deporte_23-2147506616.jpg",
+  "audio": "rec1504837342.mp3"
+ },
+ {
+  "word": "game",
+  "spanish": null,
+  "image": "Juego.jpg",
+  "audio": "rec1504837406.mp3"
+ },
+ {
+  "word": "price",
+  "spanish": null,
+  "image": "mark.jpg",
+  "audio": "rec1504837569.mp3"
+ },
+ {
+  "word": "contract",
+  "spanish": null,
+  "image": "contrato-de-arras.jpg",
+  "audio": "rec1504837624.mp3"
+ },
+ {
+  "word": "drug",
+  "spanish": null,
+  "image": "maxresdefault (1).jpg",
+  "audio": "rec1504837711.mp3"
+ },
+ {
+  "word": "sign",
+  "spanish": null,
+  "image": "paste-3736621548390.jpg",
+  "audio": "rec1504837868.mp3"
+ },
+ {
+  "word": "science",
+  "spanish": null,
+  "image": "ciencia.jpg",
+  "audio": "rec1504837933.mp3"
+ },
+ {
+  "word": "God",
+  "spanish": null,
+  "image": "Cima_da_Conegliano,_God_the_Father.jpg",
+  "audio": "rec1504837982.mp3"
+ },
+ {
+  "word": "band",
+  "spanish": null,
+  "image": "maxresdefault (2).jpg",
+  "audio": "rec1504838986.mp3"
+ },
+ {
+  "word": "song",
+  "spanish": null,
+  "image": "maxresdefault (3).jpg",
+  "audio": "rec1504839150.mp3"
+ },
+ {
+  "word": "instrument",
+  "spanish": null,
+  "image": "instrumentos-musicais-para-iniciantes.jpg",
+  "audio": "rec1504839253.mp3"
+ },
+ {
+  "word": "music",
+  "spanish": null,
+  "image": "DidAJeNbUFoJ8n2UXP2cHjPe.png",
+  "audio": "rec1504839311.mp3"
+ },
+ {
+  "word": "movie",
+  "spanish": null,
+  "image": "Suply-and-demand-movie-theater-seats.jpg..jpg",
+  "audio": "rec1504840135.mp3"
+ },
+ {
+  "word": "art",
+  "spanish": null,
+  "image": "la-familia-colombiana-fernando-botero-1973.jpg",
+  "audio": "rec1504840199.mp3"
+ },
+ {
+  "word": "coffee",
+  "spanish": null,
+  "image": "Coffee-Cup-Bowl-With-Grains-Images.jpg",
+  "audio": "rec1504840272.mp3"
+ },
+ {
+  "word": "tea",
+  "spanish": null,
+  "image": "cup-of-tea.png",
+  "audio": "rec1504840333.mp3"
+ },
+ {
+  "word": "wine",
+  "spanish": null,
+  "image": "vino.jpeg",
+  "audio": "rec1504840378.mp3"
+ },
+ {
+  "word": "beer",
+  "spanish": null,
+  "image": "paste-5832565588742.jpg",
+  "audio": "rec1504840423.mp3"
+ },
+ {
+  "word": "juice",
+  "spanish": null,
+  "image": "Jugos-2.jpg",
+  "audio": "rec1504840461.mp3"
+ },
+ {
+  "word": "water",
+  "spanish": null,
+  "image": "59d009685e61c672a082f493af354ae8.jpg",
+  "audio": "rec1504840511.mp3"
+ },
+ {
+  "word": "milk",
+  "spanish": null,
+  "image": "paste-6030134083904.jpg",
+  "audio": "rec1504840592.mp3"
+ },
+ {
+  "word": "beverage",
+  "spanish": null,
+  "image": "all_inclusive.jpg",
+  "audio": "rec1504840639.mp3"
+ },
+ {
+  "word": "egg",
+  "spanish": null,
+  "image": "huevos.jpg",
+  "audio": "rec1504840719.mp3"
+ },
+ {
+  "word": "cheese",
+  "spanish": null,
+  "image": "483673fdc1ea68f1683abac78d9528be.jpg",
+  "audio": "rec1504840757.mp3"
+ },
+ {
+  "word": "bread",
+  "spanish": null,
+  "image": "Italian_bread_500.jpg",
+  "audio": "rec1504840797.mp3"
+ },
+ {
+  "word": "soup",
+  "spanish": null,
+  "image": "sopa-de-mondongo.jpg",
+  "audio": "rec1504840850.mp3"
+ },
+ {
+  "word": "cake",
+  "spanish": null,
+  "image": "1371602858688.jpeg",
+  "audio": "rec1504840933.mp3"
+ },
+ {
+  "word": "chicken",
+  "spanish": null,
+  "image": "03-cuartodepollo-piernaymuslo.jpg",
+  "audio": "rec1504840973.mp3"
+ },
+ {
+  "word": "pork",
+  "spanish": null,
+  "image": "paste-7052336301032.jpg",
+  "audio": "rec1504841028.mp3"
+ },
+ {
+  "word": "beef",
+  "spanish": null,
+  "image": "fi004.jpg",
+  "audio": "rec1504841121.mp3"
+ },
+ {
+  "word": "apple",
+  "spanish": null,
+  "image": "manzanas.jpg",
+  "audio": "rec1504841146.mp3"
+ },
+ {
+  "word": "banana",
+  "spanish": null,
+  "image": "Banana3-1020x765.jpg",
+  "audio": "rec1504841193.mp3"
+ },
+ {
+  "word": "orange (fruit)",
+  "spanish": null,
+  "image": "paste-7391638716979.jpg",
+  "audio": "rec1504841241.mp3"
+ },
+ {
+  "word": "lemon",
+  "spanish": null,
+  "image": "Lemon-easter-biscuits-hero-1d74c01d-8906-45fe-8135-322f0520c434-0-472x310.jpg",
+  "audio": "rec1504841285.mp3"
+ },
+ {
+  "word": "corn",
+  "spanish": null,
+  "image": "Corn12-1020x765.jpg",
+  "audio": "rec1504841332.mp3"
+ },
+ {
+  "word": "rice",
+  "spanish": null,
+  "image": "Make-Sticky-Rice-Using-Regular-Rice-Intro.jpg",
+  "audio": "rec1504841364.mp3"
+ },
+ {
+  "word": "oil",
+  "spanish": null,
+  "image": "aceite-oliva.jpg",
+  "audio": "rec1504841411.mp3"
+ },
+ {
+  "word": "seed",
+  "spanish": null,
+  "image": "semillas-1.jpg",
+  "audio": "rec1504841468.mp3"
+ },
+ {
+  "word": "knife",
+  "spanish": null,
+  "image": "cuchillo-fallkniven-a1pro.jpg",
+  "audio": "rec1504841544.mp3"
+ },
+ {
+  "word": "spoon",
+  "spanish": null,
+  "image": "paste-7821135446480.jpg",
+  "audio": "rec1504841602.mp3"
+ },
+ {
+  "word": "fork",
+  "spanish": null,
+  "image": "TENEDOR-OK.jpg",
+  "audio": "rec1504841629.mp3"
+ },
+ {
+  "word": "plate",
+  "spanish": null,
+  "image": "vardagen-plate-off-white__0417125_pe586302_s5.jpg",
+  "audio": "rec1504841713.mp3"
+ },
+ {
+  "word": "cup",
+  "spanish": null,
+  "image": "0445780_PE596064_S5.JPG",
+  "audio": "rec1504841755.mp3"
+ },
+ {
+  "word": "breakfast",
+  "spanish": null,
+  "image": "140771.jpg",
+  "audio": "rec1504841811.mp3"
+ },
+ {
+  "word": "lunch (12pm-2pm)",
+  "spanish": null,
+  "image": "Colombian-almuerzo.jpg",
+  "audio": "rec1504841884.mp3"
+ },
+ {
+  "word": "dinner",
+  "spanish": null,
+  "image": "wpid-flannel_ss1212_presentation_dinner05_website_image_rhmc_standard.jpeg",
+  "audio": "rec1504841990.mp3"
+ },
+ {
+  "word": "sugar",
+  "spanish": null,
+  "image": "azucar.jpg",
+  "audio": "rec1504842015.mp3"
+ },
+ {
+  "word": "salt",
+  "spanish": null,
+  "image": "salt.jpg",
+  "audio": "rec1504842074.mp3"
+ },
+ {
+  "word": "bottle",
+  "spanish": null,
+  "image": "bottlegroup.jpg",
+  "audio": "rec1504842114.mp3"
+ },
+ {
+  "word": "food",
+  "spanish": null,
+  "image": "1200px-Good_Food_Display_-_NCI_Visuals_Online.jpg",
+  "audio": "rec1504842174.mp3"
+ },
+ {
+  "word": "table",
+  "spanish": null,
+  "image": "57613c27a3706-365861-imagen_2---1465990183-365861_S2.jpg",
+  "audio": "rec1504984467.mp3"
+ },
+ {
+  "word": "chair",
+  "spanish": null,
+  "image": "paste-1902670513461.jpg",
+  "audio": "rec1504984504.mp3"
+ },
+ {
+  "word": "bed",
+  "spanish": null,
+  "image": "4f09d0033cb0731826f2cb7d38556a49.jpg",
+  "audio": "rec1504984689.mp3"
+ },
+ {
+  "word": "dream",
+  "spanish": null,
+  "image": "sueño.jpg",
+  "audio": "rec1504984837.mp3"
+ },
+ {
+  "word": "window",
+  "spanish": null,
+  "image": "ventanas-7.jpg",
+  "audio": "rec1504984918.mp3"
+ },
+ {
+  "word": "door",
+  "spanish": null,
+  "image": "puerta-entrada-3.jpg",
+  "audio": "rec1504985161.mp3"
+ },
+ {
+  "word": "bedroom",
+  "spanish": null,
+  "image": "paste-2826088481253.jpg",
+  "audio": "rec1504985216.mp3"
+ },
+ {
+  "word": "kitchen",
+  "spanish": null,
+  "image": "cocina8.jpg",
+  "audio": "rec1504985275.mp3"
+ },
+ {
+  "word": "bathroom",
+  "spanish": null,
+  "image": "La-ventilación-e-intimidad-en-el-baño.jpg",
+  "audio": "rec1504985334.mp3"
+ },
+ {
+  "word": "pencil",
+  "spanish": null,
+  "image": "PR_Palomino_Pencil_Action_187_F.jpg",
+  "audio": "rec1504985429.mp3"
+ },
+ {
+  "word": "pen",
+  "spanish": null,
+  "image": "1200px-Fountain_pen_writing_(literacy).jpg",
+  "audio": "rec1504985667.mp3"
+ },
+ {
+  "word": "photograph",
+  "spanish": null,
+  "image": "b193086dcca341268530444dd60a0a1a.jpg",
+  "audio": "rec1504985731.mp3"
+ },
+ {
+  "word": "soap",
+  "spanish": null,
+  "image": "4f998efcb937957740000000_2_28-1335466595.jpg",
+  "audio": "rec1504985839.mp3"
+ },
+ {
+  "word": "book",
+  "spanish": null,
+  "image": "paste-3728031613849.jpg",
+  "audio": "rec1504987439.mp3"
+ },
+ {
+  "word": "page",
+  "spanish": null,
+  "image": "pagina-virada.jpg",
+  "audio": "rec1504987467.mp3"
+ },
+ {
+  "word": "key",
+  "spanish": null,
+  "image": "MAXI-LLAVE-DORADA-OK.jpg",
+  "audio": "rec1504987528.mp3"
+ },
+ {
+  "word": "paint",
+  "spanish": null,
+  "image": "paste-4045859194903.jpg",
+  "audio": "rec1504987627.mp3"
+ },
+ {
+  "word": "letter",
+  "spanish": null,
+  "image": "Einbrief.jpg",
+  "audio": "rec1504987711.mp3"
+ },
+ {
+  "word": "note",
+  "spanish": null,
+  "image": "remember-saidaonline.jpg",
+  "audio": "rec1504987769.mp3"
+ },
+ {
+  "word": "wall",
+  "spanish": null,
+  "image": "Hablar-con-la-pared_articleimage.jpg",
+  "audio": "rec1504987847.mp3"
+ },
+ {
+  "word": "paper",
+  "spanish": null,
+  "image": "hojas-papel.jpg",
+  "audio": "rec1504987934.mp3"
+ },
+ {
+  "word": "floor",
+  "spanish": null,
+  "image": "piso_vinilico_comercial_e_residencial_574c_300x300.jpg",
+  "audio": "rec1504988035.mp3"
+ },
+ {
+  "word": "ceiling",
+  "spanish": null,
+  "image": "32b3dc0213bd884bf8124be72fc5c4d9--kitchen-ceilings-beadboard-wainscot-ceiling.jpg",
+  "audio": "rec1504988098.mp3"
+ },
+ {
+  "word": "roof",
+  "spanish": null,
+  "image": "cottage-768889_960_720.jpg",
+  "audio": "rec1504988161.mp3"
+ },
+ {
+  "word": "pool",
+  "spanish": null,
+  "image": "trampolini-piscina-modello-rana-3.jpg",
+  "audio": "rec1504988207.mp3"
+ },
+ {
+  "word": "lock",
+  "spanish": null,
+  "image": "41FbPxl5x7L._SL500_AC_SS350_.jpg",
+  "audio": "rec1504988270.mp3"
+ },
+ {
+  "word": "telephone",
+  "spanish": null,
+  "image": "Significado-de-sonar-con-telefono.jpg",
+  "audio": "rec1504988352.mp3"
+ },
+ {
+  "word": "garden",
+  "spanish": null,
+  "image": "portland_rose_garden.jpg",
+  "audio": "rec1504988425.mp3"
+ },
+ {
+  "word": "yard",
+  "spanish": null,
+  "image": "yard-maintenance.jpg",
+  "audio": "rec1504988505.mp3"
+ },
+ {
+  "word": "needle",
+  "spanish": null,
+  "image": "dream-interpretation-needle_456x0.jpg",
+  "audio": "rec1504988573.mp3"
+ },
+ {
+  "word": "bag",
+  "spanish": null,
+  "image": "bolsa-yute1.jpg",
+  "audio": "rec1504988631.mp3"
+ },
+ {
+  "word": "box",
+  "spanish": null,
+  "image": "Have-Fun-Cardboard-Box.jpg",
+  "audio": "rec1504988670.mp3"
+ },
+ {
+  "word": "gift",
+  "spanish": null,
+  "image": "o-GIFT-IN-HAND-facebook.jpg",
+  "audio": "rec1504988716.mp3"
+ },
+ {
+  "word": "card",
+  "spanish": null,
+  "image": "1498761058678.jpg",
+  "audio": "rec1504988764.mp3"
+ },
+ {
+  "word": "ring",
+  "spanish": null,
+  "image": "paste-5587752452396.jpg",
+  "audio": "rec1504988904.mp3"
+ },
+ {
+  "word": "tool",
+  "spanish": null,
+  "image": "herramientas-800x360.jpg",
+  "audio": "rec1504988946.mp3"
+ },
+ {
+  "word": "clock",
+  "spanish": null,
+  "image": "5198263_l.jpg",
+  "audio": "rec1504999544.mp3"
+ },
+ {
+  "word": "lamp",
+  "spanish": null,
+  "image": "frank-lloyd-wright-lamps-9-1623.JPG",
+  "audio": "rec1504999633.mp3"
+ },
+ {
+  "word": "cell phone",
+  "spanish": null,
+  "image": "paste-6700148982375.jpg",
+  "audio": "rec1504999695.mp3"
+ },
+ {
+  "word": "network",
+  "spanish": null,
+  "image": "networking.jpg",
+  "audio": "rec1504999754.mp3"
+ },
+ {
+  "word": "computer",
+  "spanish": null,
+  "image": "desktop_mac_full_view_alt.jpg",
+  "audio": "rec1504999821.mp3"
+ },
+ {
+  "word": "program",
+  "spanish": null,
+  "image": "9986421_orig.jpg",
+  "audio": "rec1504999927.mp3"
+ },
+ {
+  "word": "laptop",
+  "spanish": null,
+  "image": "apple-macbook-12-inch-2017-01.jpg",
+  "audio": "rec1505000011.mp3"
+ },
+ {
+  "word": "screen",
+  "spanish": null,
+  "image": "paste-7189775253877.jpg",
+  "audio": "rec1505000181.mp3"
+ },
+ {
+  "word": "camera",
+  "spanish": null,
+  "image": "Z_Canon70D_SideAngle2.JPG",
+  "audio": "rec1505000247.mp3"
+ },
+ {
+  "word": "television",
+  "spanish": null,
+  "image": "tv-1.jpg",
+  "audio": "rec1505000313.mp3"
+ },
+ {
+  "word": "radio",
+  "spanish": null,
+  "image": "10197876036_c539c57df8_b.jpg",
+  "audio": "rec1505000397.mp3"
+ },
+ {
+  "word": "Head",
+  "spanish": null,
+  "image": "b253eed0b01348febbe207de48818e81--pretty-people-beautiful-people.jpg",
+  "audio": "rec1505016622.mp3"
+ },
+ {
+  "word": "neck",
+  "spanish": null,
+  "image": "dark-neck.jpg",
+  "audio": "rec1505016667.mp3"
+ },
+ {
+  "word": "face",
+  "spanish": null,
+  "image": "25-Basic-Beauty-Tips-For-Face-You-Should-Definitely-Follow.jpg",
+  "audio": "rec1505016881.mp3"
+ },
+ {
+  "word": "beard",
+  "spanish": null,
+  "image": "paste-15281493639568.jpg",
+  "audio": "rec1505016928.mp3"
+ },
+ {
+  "word": "hair",
+  "spanish": null,
+  "image": "paste-15337328214706.jpg",
+  "audio": "rec1505016980.mp3"
+ },
+ {
+  "word": "eye",
+  "spanish": null,
+  "image": "landscape-1445899290-g-eye-163942734.jpg",
+  "audio": "rec1505017016.mp3"
+ },
+ {
+  "word": "mouth",
+  "spanish": null,
+  "image": "mouth3.jpg",
+  "audio": "rec1505017074.mp3"
+ },
+ {
+  "word": "lips",
+  "spanish": null,
+  "image": "s-a72a38a587f3654d91e6dc92dcd0df7171f99ae8.jpg",
+  "audio": "rec1505017118.mp3"
+ },
+ {
+  "word": "nose",
+  "spanish": null,
+  "image": "Facts_Nose.jpg",
+  "audio": "rec1505017160.mp3"
+ },
+ {
+  "word": "tooth",
+  "spanish": null,
+  "image": "tooth.jpg",
+  "audio": "rec1505017217.mp3"
+ },
+ {
+  "word": "ear",
+  "spanish": null,
+  "image": "54eb698451151_-_9-things-you-didn-t-know-about-your-ears-mdn.jpg",
+  "audio": "rec1505017254.mp3"
+ },
+ {
+  "word": "tear",
+  "spanish": null,
+  "image": "tear.jpg",
+  "audio": "rec1505017290.mp3"
+ },
+ {
+  "word": "tongue",
+  "spanish": null,
+  "image": "wallpaper-before-wallpapers-havent-sexy-girls.jpg",
+  "audio": "rec1505017352.mp3"
+ },
+ {
+  "word": "back",
+  "spanish": null,
+  "image": "f7c97c6f0fc4247dfc8990b0eaf36d01.jpg",
+  "audio": "rec1505017454.mp3"
+ },
+ {
+  "word": "toe",
+  "spanish": null,
+  "image": "toes.jpg",
+  "audio": "rec1505017531.mp3"
+ },
+ {
+  "word": "finger",
+  "spanish": null,
+  "image": "paste-16149077033275.jpg",
+  "audio": "rec1505017562.mp3"
+ },
+ {
+  "word": "foot",
+  "spanish": null,
+  "image": "feet-measurementfeet-footdifference-between-feet-and-footfeet-symbolfeet-quotesfeet-factssquare-feetfeet-swollen-0.jpg",
+  "audio": "rec1505017633.mp3"
+ },
+ {
+  "word": "hand",
+  "spanish": null,
+  "image": "d697637e114e47cc710e5567b980dc02--dry-hands-soft-hands.jpg",
+  "audio": "rec1505017801.mp3"
+ },
+ {
+  "word": "leg",
+  "spanish": null,
+  "image": "HK2125-Hot-Sale-font-b-Sheer-b-font-Thigh-High-Pantyhose-Women-Sexy-font-b-Leg.jpg",
+  "audio": "rec1505017844.mp3"
+ },
+ {
+  "word": "arm",
+  "spanish": null,
+  "image": "bicep-size.jpg",
+  "audio": "rec1505017964.mp3"
+ },
+ {
+  "word": "shoulder",
+  "spanish": null,
+  "image": "269dfe49f9e3c8d0.jpg",
+  "audio": "rec1505018082.mp3"
+ },
+ {
+  "word": "heart",
+  "spanish": null,
+  "image": "heart-cancer-2zw4px8dr4brnd20vf3z7k.jpg",
+  "audio": "rec1505018149.mp3"
+ },
+ {
+  "word": "blood",
+  "spanish": null,
+  "image": "test-blood.jpg",
+  "audio": "rec1505018241.mp3"
+ },
+ {
+  "word": "brain",
+  "spanish": null,
+  "image": "neurologyNHSJS.jpg",
+  "audio": "rec1505018306.mp3"
+ },
+ {
+  "word": "knee",
+  "spanish": null,
+  "image": "paste-16952235917812.jpg",
+  "audio": "rec1505018350.mp3"
+ },
+ {
+  "word": "sweat",
+  "spanish": null,
+  "image": "paste-17759689769280.jpg",
+  "audio": "rec1505018417.mp3"
+ },
+ {
+  "word": "disease",
+  "spanish": null,
+  "image": "boy.jpg",
+  "audio": "rec1505018523.mp3"
+ },
+ {
+  "word": "bone",
+  "spanish": null,
+  "image": "paste-18167711662454.jpg",
+  "audio": "rec1505018691.mp3"
+ },
+ {
+  "word": "voice",
+  "spanish": null,
+  "image": "paste-18232136171970.jpg",
+  "audio": "rec1505018730.mp3"
+ },
+ {
+  "word": "skin",
+  "spanish": null,
+  "image": "skin-222664_960_720.jpg",
+  "audio": "rec1505018770.mp3"
+ },
+ {
+  "word": "body",
+  "spanish": null,
+  "image": "paste-18365280158561.jpg",
+  "audio": "rec1505018841.mp3"
+ },
+ {
+  "word": "sea",
+  "spanish": null,
+  "image": "mar-1628842_960_720.jpg",
+  "audio": "rec1505069637.mp3"
+ },
+ {
+  "word": "ocean",
+  "spanish": null,
+  "image": "Oceano_Doce.jpg",
+  "audio": "rec1505069723.mp3"
+ },
+ {
+  "word": "river",
+  "spanish": null,
+  "image": "A_Arnoia._Río_Miño_preto_da_desembocadura_do_río_Arnoia-2.jpg",
+  "audio": "rec1505069784.mp3"
+ },
+ {
+  "word": "mountain",
+  "spanish": null,
+  "image": "Matterhorn_from_Domhütte_-_2.jpg",
+  "audio": "rec1505069914.mp3"
+ },
+ {
+  "word": "rain",
+  "spanish": null,
+  "image": "lluvia.jpg",
+  "audio": "rec1505069943.mp3"
+ },
+ {
+  "word": "snow",
+  "spanish": null,
+  "image": "paste-19628000543249.jpg",
+  "audio": "rec1505069997.mp3"
+ },
+ {
+  "word": "tree",
+  "spanish": null,
+  "image": "DBFzkZ_VoAA_uth.jpg",
+  "audio": "rec1505070050.mp3"
+ },
+ {
+  "word": "sun",
+  "spanish": null,
+  "image": "paste-19761144529296.jpg",
+  "audio": "rec1505070104.mp3"
+ },
+ {
+  "word": "moon",
+  "spanish": null,
+  "image": "superluna-14n_0.jpg",
+  "audio": "rec1505070146.mp3"
+ },
+ {
+  "word": "world",
+  "spanish": null,
+  "image": "mapa_mundo.jpg",
+  "audio": "rec1505070232.mp3"
+ },
+ {
+  "word": "Earth",
+  "spanish": null,
+  "image": "tierra-1.jpg",
+  "audio": "rec1505070311.mp3"
+ },
+ {
+  "word": "forest",
+  "spanish": null,
+  "image": "camino-de-bosque.jpg",
+  "audio": "rec1505070379.mp3"
+ },
+ {
+  "word": "sky",
+  "spanish": null,
+  "image": "Cielo.jpg",
+  "audio": "rec1505070455.mp3"
+ },
+ {
+  "word": "plant",
+  "spanish": null,
+  "image": "151126130740_planta_624x351_thinstock_nocredit.jpg",
+  "audio": "rec1505070523.mp3"
+ },
+ {
+  "word": "wind",
+  "spanish": null,
+  "image": "nuvem-soprando-natureza-meteorologia-1065686.jpg",
+  "audio": "rec1505070587.mp3"
+ },
+ {
+  "word": "soil (earth)",
+  "spanish": null,
+  "image": "soil-in-hands.jpg",
+  "audio": "rec1505070709.mp3"
+ },
+ {
+  "word": "flower",
+  "spanish": null,
+  "image": "flor.jpg",
+  "audio": "rec1505070760.mp3"
+ },
+ {
+  "word": "valley",
+  "spanish": null,
+  "image": "Valle_broto.jpg",
+  "audio": "rec1505070811.mp3"
+ },
+ {
+  "word": "root",
+  "spanish": null,
+  "image": "presumption-clipart-root_1_lg.gif",
+  "audio": "rec1505070862.mp3"
+ },
+ {
+  "word": "lake",
+  "spanish": null,
+  "image": "10009565326_d653b28150.jpg",
+  "audio": "rec1505070915.mp3"
+ },
+ {
+  "word": "star",
+  "spanish": null,
+  "image": "paste-20869246091904.jpg",
+  "audio": "rec1505070966.mp3"
+ },
+ {
+  "word": "grass",
+  "spanish": null,
+  "image": "1200px-Grass_dsc08672-nevit.jpg",
+  "audio": "rec1505071032.mp3"
+ },
+ {
+  "word": "leaf",
+  "spanish": null,
+  "image": "leaf-1.jpg",
+  "audio": "rec1505071089.mp3"
+ },
+ {
+  "word": "air",
+  "spanish": null,
+  "image": "Air_composition.jpg",
+  "audio": "rec1505071138.mp3"
+ },
+ {
+  "word": "sand",
+  "spanish": null,
+  "image": "AAEAAQAAAAAAAAgHAAAAJDI2MTZkYTI0LWIwMzUtNGVjYi1hZTJjLTE3NDg3YzU2N2U4OQ.jpg",
+  "audio": "rec1505071763.mp3"
+ },
+ {
+  "word": "beach",
+  "spanish": null,
+  "image": "paste-21449066676609.jpg",
+  "audio": "rec1505072107.mp3"
+ },
+ {
+  "word": "wave",
+  "spanish": null,
+  "image": "ocean-wave-1.jpg",
+  "audio": "rec1505072152.mp3"
+ },
+ {
+  "word": "fire",
+  "spanish": null,
+  "image": "sonar-con-fuego.jpg",
+  "audio": "rec1505072218.mp3"
+ },
+ {
+  "word": "ice",
+  "spanish": null,
+  "image": "Ice_road_in_the_Northwest_Territories_-a.jpg",
+  "audio": "rec1505072273.mp3"
+ },
+ {
+  "word": "island",
+  "spanish": null,
+  "image": "islas-parecen-cosas-3.jpg",
+  "audio": "rec1505072334.mp3"
+ },
+ {
+  "word": "hill",
+  "spanish": null,
+  "image": "1200px-SilburyHill_gobeirne.jpg",
+  "audio": "rec1505072388.mp3"
+ },
+ {
+  "word": "heat",
+  "spanish": null,
+  "image": "paste-21891448308120.jpg",
+  "audio": "rec1505072464.mp3"
+ },
+ {
+  "word": "nature",
+  "spanish": null,
+  "image": "1808174c71ab.jpg",
+  "audio": "rec1505072529.mp3"
+ },
+ {
+  "word": "glass",
+  "spanish": null,
+  "image": "20170424042023_20130415045738floatglass.jpg",
+  "audio": "rec1505176222.mp3"
+ },
+ {
+  "word": "metal",
+  "spanish": null,
+  "image": "bolwell-metal-fabrication-raw-material.jpg",
+  "audio": "rec1505176289.mp3"
+ },
+ {
+  "word": "plastic",
+  "spanish": null,
+  "image": "1cb4c4842d7394305e9ca40f731fcc43.jpg",
+  "audio": "rec1505176345.mp3"
+ },
+ {
+  "word": "wood",
+  "spanish": null,
+  "image": "paste-25293062406844.jpg",
+  "audio": "rec1505176398.mp3"
+ },
+ {
+  "word": "stone",
+  "spanish": null,
+  "image": "Small-stones-texture-6947.jpg",
+  "audio": "rec1505176534.mp3"
+ },
+ {
+  "word": "diamond",
+  "spanish": null,
+  "image": "diamond.jpg",
+  "audio": "rec1505176560.mp3"
+ },
+ {
+  "word": "clay",
+  "spanish": null,
+  "image": "wheel-throwing-hands-on-clay1.jpeg",
+  "audio": "rec1505176609.mp3"
+ },
+ {
+  "word": "dust",
+  "spanish": null,
+  "image": "Dust-storm-Texas-1935.png",
+  "audio": "rec1505176658.mp3"
+ },
+ {
+  "word": "gold",
+  "spanish": null,
+  "image": "gold_biscuit.jpg",
+  "audio": "rec1505176718.mp3"
+ },
+ {
+  "word": "copper",
+  "spanish": null,
+  "image": "MW-EU635_copper_ZG_20160824144237.jpg",
+  "audio": "rec1505176773.mp3"
+ },
+ {
+  "word": "silver",
+  "spanish": null,
+  "image": "paste-25842818220412.jpg",
+  "audio": "rec1505176828.mp3"
+ },
+ {
+  "word": "material",
+  "spanish": null,
+  "image": "paste-25915832665054.jpg",
+  "audio": "rec1505176872.mp3"
+ },
+ {
+  "word": "meter",
+  "spanish": null,
+  "image": "dsc07351.jpg",
+  "audio": "rec1505182629.mp3"
+ },
+ {
+  "word": "centimeter",
+  "spanish": null,
+  "image": "paste-26706106646711.jpg",
+  "audio": "rec1505182659.mp3"
+ },
+ {
+  "word": "kilogram",
+  "spanish": null,
+  "image": "paste-26869315404288.jpg",
+  "audio": "rec1505182802.mp3"
+ },
+ {
+  "word": "inch",
+  "spanish": null,
+  "image": "tumblr_inline_mkot50kiLz1qz4rgp.jpg",
+  "audio": "rec1505182895.mp3"
+ },
+ {
+  "word": "foot (measurement)",
+  "spanish": null,
+  "image": "E_L2R_tape.jpg",
+  "audio": "rec1505183045.mp3"
+ },
+ {
+  "word": "pound",
+  "spanish": null,
+  "image": "depositphotos_11060621-stock-photo-1-lb-weight.jpg",
+  "audio": "rec1505183143.mp3"
+ },
+ {
+  "word": "half",
+  "spanish": null,
+  "image": "half-clipart-fractions_1half_gs.jpg",
+  "audio": "rec1505183250.mp3"
+ },
+ {
+  "word": "circle",
+  "spanish": null,
+  "image": "18d294dbd5421aca1bcca668393e4595--ouroboros-tattoo-finger-tattoos.jpg",
+  "audio": "rec1505183342.mp3"
+ },
+ {
+  "word": "square",
+  "spanish": null,
+  "image": "paste-27612344747484.jpg",
+  "audio": "rec1505183395.mp3"
+ },
+ {
+  "word": "temperature",
+  "spanish": null,
+  "image": "Temperature-Extremes.png",
+  "audio": "rec1505183497.mp3"
+ },
+ {
+  "word": "date",
+  "spanish": null,
+  "image": "Captura-de-pantalla-2010-03-03-a-las-23.39.48.png",
+  "audio": "rec1505183543.mp3"
+ },
+ {
+  "word": "weight",
+  "spanish": null,
+  "image": "woman-feet-fitness-scale-weight-weighing.jpg",
+  "audio": "rec1505183595.mp3"
+ },
+ {
+  "word": "edge",
+  "spanish": null,
+  "image": "sitting+at+the+edge+of+a+cliff.png",
+  "audio": "rec1505183656.mp3"
+ },
+ {
+  "word": "corner",
+  "spanish": null,
+  "image": "paste-27973121999073.jpg",
+  "audio": "rec1505183709.mp3"
+ },
+ {
+  "word": "map",
+  "spanish": null,
+  "image": "Insel_Kalifornien_1650.jpg",
+  "audio": "rec1505183865.mp3"
+ },
+ {
+  "word": "dot",
+  "spanish": null,
+  "image": "paste-28660316766741.jpg",
+  "audio": "rec1505183979.mp3"
+ },
+ {
+  "word": "consonant&nbsp;",
+  "spanish": null,
+  "image": "consonants.jpg",
+  "audio": "rec1505184024.mp3"
+ },
+ {
+  "word": "vowel",
+  "spanish": null,
+  "image": "AAEAAQAAAAAAAAWiAAAAJDdjZTM0Yzc0LWVmM2YtNGQ1Yy04ODZkLTI3ODgyNTBmYTcyMg.jpg",
+  "audio": "rec1505184061.mp3"
+ },
+ {
+  "word": "light",
+  "spanish": null,
+  "image": "240_F_107013702_RUDua7wgNAhfkmwF8xYazlHqVOJmDOuV.jpg",
+  "audio": "rec1505184105.mp3"
+ },
+ {
+  "word": "sound",
+  "spanish": null,
+  "image": "paste-28922309771741.jpg",
+  "audio": "rec1505184168.mp3"
+ },
+ {
+  "word": "yes",
+  "spanish": null,
+  "image": "12.jpg",
+  "audio": "rec1505184237.mp3"
+ },
+ {
+  "word": "no",
+  "spanish": null,
+  "image": "paste-29201482645941.jpg",
+  "audio": "rec1505184406.mp3"
+ },
+ {
+  "word": "piece",
+  "spanish": null,
+  "image": "puzzle-piece-5184x3888_21238.jpg",
+  "audio": "rec1505184477.mp3"
+ },
+ {
+  "word": "pain",
+  "spanish": null,
+  "image": "chico-lesionado.jpg",
+  "audio": "rec1505184526.mp3"
+ },
+ {
+  "word": "injury",
+  "spanish": null,
+  "image": "injury-903380_960_720.jpg",
+  "audio": "rec1505184613.mp3"
+ },
+ {
+  "word": "hole",
+  "spanish": null,
+  "image": "002b.jpg",
+  "audio": "rec1505184664.mp3"
+ },
+ {
+  "word": "image",
+  "spanish": null,
+  "image": "paste-29613799506400.jpg",
+  "audio": "rec1505184709.mp3"
+ },
+ {
+  "word": "pattern",
+  "spanish": null,
+  "image": "paste-29691108917442.jpg",
+  "audio": "rec1505184781.mp3"
+ },
+ {
+  "word": "noun",
+  "spanish": null,
+  "image": "maxresdefault (5).jpg",
+  "audio": "rec1505184839.mp3"
+ },
+ {
+  "word": "verb",
+  "spanish": null,
+  "image": "Verbs+Speech+Therapy+Picture+Cards+Page+1.png",
+  "audio": "rec1505184892.mp3"
+ },
+ {
+  "word": "adjective",
+  "spanish": null,
+  "image": "444793516.JPG",
+  "audio": "rec1505184946.mp3"
+ },
+ {
+  "word": "top",
+  "spanish": null,
+  "image": "paste-816043786773.jpg",
+  "audio": "rec1505497213.mp3"
+ },
+ {
+  "word": "bottom",
+  "spanish": null,
+  "image": "paste-1056561955311.jpg",
+  "audio": "rec1505497254.mp3"
+ },
+ {
+  "word": "side",
+  "spanish": null,
+  "image": "paste-1168231104992.jpg",
+  "audio": "rec1505497497.mp3"
+ },
+ {
+  "word": "front",
+  "spanish": null,
+  "image": "simple-garden-designs-for-front-of-house-go2mp4cs.jpg",
+  "audio": "rec1505497578.mp3"
+ },
+ {
+  "word": "back (location)",
+  "spanish": null,
+  "image": "paste-1430224113888.jpg",
+  "audio": "rec1505497676.mp3"
+ },
+ {
+  "word": "outside",
+  "spanish": null,
+  "image": "2184.jpg",
+  "audio": "rec1505497771.mp3"
+ },
+ {
+  "word": "inside",
+  "spanish": null,
+  "image": "63.jpg",
+  "audio": "rec1505497895.mp3"
+ },
+ {
+  "word": "up",
+  "spanish": null,
+  "image": "up.jpg",
+  "audio": "rec1505498136.mp3"
+ },
+ {
+  "word": "down",
+  "spanish": null,
+  "image": "437.jpg",
+  "audio": "rec1505498177.mp3"
+ },
+ {
+  "word": "left",
+  "spanish": null,
+  "image": "paste-2018634631534.jpg",
+  "audio": "rec1505498236.mp3"
+ },
+ {
+  "word": "right",
+  "spanish": null,
+  "image": "Right-Turn-Sign-X-M5-1R.gif",
+  "audio": "rec1505498288.mp3"
+ },
+ {
+  "word": "straight",
+  "spanish": null,
+  "image": "straight-2065314_960_720.jpg",
+  "audio": "rec1505498364.mp3"
+ },
+ {
+  "word": "north",
+  "spanish": null,
+  "image": "14b58d8521af823b58c809e4bd50f5b3--landscape-plans-landscape-designs.jpg",
+  "audio": "rec1505498507.mp3"
+ },
+ {
+  "word": "south",
+  "spanish": null,
+  "image": "3438414.jpg",
+  "audio": "rec1505498561.mp3"
+ },
+ {
+  "word": "east",
+  "spanish": null,
+  "image": "paste-2534030704864.jpg",
+  "audio": "rec1505498640.mp3"
+ },
+ {
+  "word": "west",
+  "spanish": null,
+  "image": "3438401.jpg",
+  "audio": "rec1505498687.mp3"
+ },
+ {
+  "word": "direction",
+  "spanish": null,
+  "image": "8-7839.png",
+  "audio": "rec1505498741.mp3"
+ },
+ {
+  "word": "Summer",
+  "spanish": null,
+  "image": "paste-3208340570568.jpg",
+  "audio": "rec1505498835.mp3"
+ },
+ {
+  "word": "Spring",
+  "spanish": null,
+  "image": "paste-3320009720408.jpg",
+  "audio": "rec1505498890.mp3"
+ },
+ {
+  "word": "Winter",
+  "spanish": null,
+  "image": "paste-3388729197084.jpg",
+  "audio": "rec1505499016.mp3"
+ },
+ {
+  "word": "Fall",
+  "spanish": null,
+  "image": "paste-3448858739768.jpg",
+  "audio": "rec1505499075.mp3"
+ },
+ {
+  "word": "season",
+  "spanish": null,
+  "image": "Four_seasons.jpg",
+  "audio": "rec1505499130.mp3"
+ },
+ {
+  "word": "1",
+  "spanish": null,
+  "image": "1-finger.jpg",
+  "audio": "rec1505503907.mp3"
+ },
+ {
+  "word": "2",
+  "spanish": null,
+  "image": "hand-indicating-number-two-with-fingers_1301-2864.jpg",
+  "audio": "rec1505504021.mp3"
+ },
+ {
+  "word": "3",
+  "spanish": null,
+  "image": "3-fingers-held-up1.jpg",
+  "audio": "rec1505504072.mp3"
+ },
+ {
+  "word": "4",
+  "spanish": null,
+  "image": "1b73232f_c207cb8b_c5afabdc.jpg",
+  "audio": "rec1505504128.mp3"
+ },
+ {
+  "word": "5",
+  "spanish": null,
+  "image": "paste-15418932593428.jpg",
+  "audio": "rec1505504192.mp3"
+ },
+ {
+  "word": "6",
+  "spanish": null,
+  "image": "paste-15522011808097.jpg",
+  "audio": "rec1505504293.mp3"
+ },
+ {
+  "word": "7",
+  "spanish": null,
+  "image": "paste-15577846383000.jpg",
+  "audio": "rec1505504338.mp3"
+ },
+ {
+  "word": "8",
+  "spanish": null,
+  "image": "eight-fingers-8.jpg",
+  "audio": "rec1505504384.mp3"
+ },
+ {
+  "word": "9",
+  "spanish": null,
+  "image": "paste-15809774617071.jpg",
+  "audio": "rec1505504543.mp3"
+ },
+ {
+  "word": "10",
+  "spanish": null,
+  "image": "hands.jpg",
+  "audio": "rec1505504618.mp3"
+ },
+ {
+  "word": "11",
+  "spanish": null,
+  "image": "4810242091_c40599a0f5.jpg",
+  "audio": "rec1505504693.mp3"
+ },
+ {
+  "word": "12",
+  "spanish": null,
+  "image": "5518504.jpg",
+  "audio": "rec1505504751.mp3"
+ },
+ {
+  "word": "13",
+  "spanish": null,
+  "image": "Thirteen_fingers.gif",
+  "audio": "rec1505504809.mp3"
+ },
+ {
+  "word": "14",
+  "spanish": null,
+  "image": "800px_COLOURBOX3039218.jpg",
+  "audio": "rec1505504906.mp3"
+ },
+ {
+  "word": "15",
+  "spanish": null,
+  "image": "15_fifteen_red_alarm_clock_digital_number_round_sticker-rbed47a7908e14c93b2a5704e7b19e295_v9waf_8byvr_324.jpg",
+  "audio": "rec1505505066.mp3"
+ },
+ {
+  "word": "16",
+  "spanish": null,
+  "image": "BANNR0GLITVAC-2.jpg",
+  "audio": "rec1505505156.mp3"
+ },
+ {
+  "word": "17",
+  "spanish": null,
+  "image": "paste-16552803959291.jpg",
+  "audio": "rec1505505221.mp3"
+ },
+ {
+  "word": "18",
+  "spanish": null,
+  "image": "iYxn3_GF.png",
+  "audio": "rec1505505303.mp3"
+ },
+ {
+  "word": "19",
+  "spanish": null,
+  "image": "paste-16874926506784.jpg",
+  "audio": "rec1505505453.mp3"
+ },
+ {
+  "word": "20",
+  "spanish": null,
+  "image": "r1079210_12810682.jpg",
+  "audio": "rec1505505502.mp3"
+ },
+ {
+  "word": "21",
+  "spanish": null,
+  "image": "9472_fit512.jpg",
+  "audio": "rec1505505565.mp3"
+ },
+ {
+  "word": "30",
+  "spanish": null,
+  "image": "5LSUjzRg.png",
+  "audio": "rec1505505655.mp3"
+ },
+ {
+  "word": "32",
+  "spanish": null,
+  "image": "AAEAAQAAAAAAAAYyAAAAJGVhMDJlZjlkLTY1NDAtNDdiYS04NjhkLWExYzkxMTgzYTcwZQ.png",
+  "audio": "rec1505505724.mp3"
+ },
+ {
+  "word": "40",
+  "spanish": null,
+  "image": "P40B-forty.jpg",
+  "audio": "rec1505505776.mp3"
+ },
+ {
+  "word": "43",
+  "spanish": null,
+  "image": "paste-17424682320097.jpg",
+  "audio": "rec1505505828.mp3"
+ },
+ {
+  "word": "50",
+  "spanish": null,
+  "image": "number50.jpg",
+  "audio": "rec1505505886.mp3"
+ },
+ {
+  "word": "54",
+  "spanish": null,
+  "image": "f086b4519251dc11bcd52076dbe91be4_400x400.jpeg",
+  "audio": "rec1505505942.mp3"
+ },
+ {
+  "word": "60",
+  "spanish": null,
+  "image": "sixty-2.20.09.jpg",
+  "audio": "rec1505506015.mp3"
+ },
+ {
+  "word": "65",
+  "spanish": null,
+  "image": "paste-17686675325328.jpg",
+  "audio": "rec1505506080.mp3"
+ },
+ {
+  "word": "70",
+  "spanish": null,
+  "image": "70th-BIRTHDAY-PARTY-DECORATION-2pcs-GIANT-GOLD-FOIL-BALLOONS-Nos-7-0-font-b-number-b.jpg",
+  "audio": "rec1505506129.mp3"
+ },
+ {
+  "word": "76",
+  "spanish": null,
+  "image": "union76.jpg",
+  "audio": "rec1505506193.mp3"
+ },
+ {
+  "word": "80",
+  "spanish": null,
+  "image": "80.jpg",
+  "audio": "rec1505506238.mp3"
+ },
+ {
+  "word": "87",
+  "spanish": null,
+  "image": "87-400(20160803).jpg",
+  "audio": "rec1505506280.mp3"
+ },
+ {
+  "word": "90",
+  "spanish": null,
+  "image": "Wke9tMeN.jpg",
+  "audio": "rec1505506326.mp3"
+ },
+ {
+  "word": "98",
+  "spanish": null,
+  "image": "6SHsXU_K.png",
+  "audio": "rec1505506374.mp3"
+ },
+ {
+  "word": "100",
+  "spanish": null,
+  "image": "Top-100-FI-960x383.jpg",
+  "audio": "rec1505506439.mp3"
+ },
+ {
+  "word": "109",
+  "spanish": null,
+  "image": "paste-18159121727712.jpg",
+  "audio": "rec1505506512.mp3"
+ },
+ {
+  "word": "1000",
+  "spanish": null,
+  "image": "paste-18386754994627.jpg",
+  "audio": "rec1505529193.mp3"
+ },
+ {
+  "word": "10,000",
+  "spanish": null,
+  "image": "paste-18558553686415.jpg",
+  "audio": "rec1505529476.mp3"
+ },
+ {
+  "word": "100,000",
+  "spanish": null,
+  "image": "one-hundred-thousand-100000-dollar-bill.jpg",
+  "audio": "rec1505529520.mp3"
+ },
+ {
+  "word": "1,000,000",
+  "spanish": null,
+  "image": "one-absolutely-gold.jpg",
+  "audio": "rec1505529573.mp3"
+ },
+ {
+  "word": "1,000,000,000",
+  "spanish": null,
+  "image": "121004100731874.png",
+  "audio": "rec1505529618.mp3"
+ },
+ {
+  "word": "1st",
+  "spanish": null,
+  "image": "First-place-2jh4v0e.gif",
+  "audio": "rec1505529657.mp3"
+ },
+ {
+  "word": "2nd",
+  "spanish": null,
+  "image": "second-place-loser.png",
+  "audio": "rec1505529753.mp3"
+ },
+ {
+  "word": "3rd",
+  "spanish": null,
+  "image": "3rd-place-ribbon.jpg",
+  "audio": "rec1505530750.mp3"
+ },
+ {
+  "word": "4th",
+  "spanish": null,
+  "image": "paste-19164144075020.jpg",
+  "audio": "rec1505530822.mp3"
+ },
+ {
+  "word": "5th",
+  "spanish": null,
+  "image": "paste-19219978650115.jpg",
+  "audio": "rec1505530864.mp3"
+ },
+ {
+  "word": "number",
+  "spanish": null,
+  "image": "number-dreams.jpg",
+  "audio": "rec1505530938.mp3"
+ },
+ {
+  "word": "Janurary",
+  "spanish": null,
+  "image": "Iarna-grea-si-in-Polonia--zece-persoane-au-murit-din-cauza-frigului.jpg",
+  "audio": "rec1505530998.mp3"
+ },
+ {
+  "word": "February",
+  "spanish": null,
+  "image": "image (1).jpg",
+  "audio": "rec1505531070.mp3"
+ },
+ {
+  "word": "March",
+  "spanish": null,
+  "image": "714_large_image.jpg",
+  "audio": "rec1505531167.mp3"
+ },
+ {
+  "word": "April",
+  "spanish": null,
+  "image": "April-Showers.jpg",
+  "audio": "rec1505531249.mp3"
+ },
+ {
+  "word": "May",
+  "spanish": null,
+  "image": "paste-19739669692698.jpg",
+  "audio": "rec1505531306.mp3"
+ },
+ {
+  "word": "June",
+  "spanish": null,
+  "image": "midnight-sun-sweden-lapland.jpg",
+  "audio": "rec1505531375.mp3"
+ },
+ {
+  "word": "July",
+  "spanish": null,
+  "image": "4th.jpg",
+  "audio": "rec1505531482.mp3"
+ },
+ {
+  "word": "August",
+  "spanish": null,
+  "image": "paste-19971597926683.jpg",
+  "audio": "rec1505531542.mp3"
+ },
+ {
+  "word": "September",
+  "spanish": null,
+  "image": "september-705962.jpg",
+  "audio": "rec1505531613.mp3"
+ },
+ {
+  "word": "October",
+  "spanish": null,
+  "image": "83c98d646eeee43fb7969487f39934a4.jpg",
+  "audio": "rec1505531720.mp3"
+ },
+ {
+  "word": "November",
+  "spanish": null,
+  "image": "november-014.jpg",
+  "audio": "rec1505531771.mp3"
+ },
+ {
+  "word": "December",
+  "spanish": null,
+  "image": "Santa.snow_.jpg",
+  "audio": "rec1505531811.mp3"
+ },
+ {
+  "word": "Monday",
+  "spanish": null,
+  "image": "x240-CjB.jpg",
+  "audio": "rec1505579076.mp3"
+ },
+ {
+  "word": "Tuesday",
+  "spanish": null,
+  "image": "paste-21002390077827.jpg",
+  "audio": "rec1505579193.mp3"
+ },
+ {
+  "word": "Wednesday",
+  "spanish": null,
+  "image": "c24911c76035a473260c95c18fd97f64--hump-day-quotes-happy-wednesday-quotes.jpg",
+  "audio": "rec1505579303.mp3"
+ },
+ {
+  "word": "Thursday",
+  "spanish": null,
+  "image": "fc8783c431403c61c2dbf2838b40ce2d.jpg",
+  "audio": "rec1505579388.mp3"
+ },
+ {
+  "word": "Friday",
+  "spanish": null,
+  "image": "240_F_118488039_eKthFuUVvT9xWrw8EiSHslQBv5CxvRyP.jpg",
+  "audio": "rec1505660026.mp3"
+ },
+ {
+  "word": "Saturday",
+  "spanish": null,
+  "image": "union-square-salsa.jpg",
+  "audio": "rec1505660116.mp3"
+ },
+ {
+  "word": "Sunday",
+  "spanish": null,
+  "image": "85bfebc7b177cbc89f11c83653c8c0c6.jpg",
+  "audio": "rec1505660269.mp3"
+ },
+ {
+  "word": "year",
+  "spanish": null,
+  "image": "2009-new-year.jpg",
+  "audio": "rec1505660336.mp3"
+ },
+ {
+  "word": "month",
+  "spanish": null,
+  "image": "birth-month.jpg",
+  "audio": "rec1505660382.mp3"
+ },
+ {
+  "word": "week",
+  "spanish": null,
+  "image": "Days_of_the_Week_by_Neolin91.jpg",
+  "audio": "rec1505660425.mp3"
+ },
+ {
+  "word": "day",
+  "spanish": null,
+  "image": "bright_day_light_8134.jpg",
+  "audio": "rec1505660475.mp3"
+ },
+ {
+  "word": "hour",
+  "spanish": null,
+  "image": "150419-news-60-minutes.jpg",
+  "audio": "rec1505660575.mp3"
+ },
+ {
+  "word": "minute",
+  "spanish": null,
+  "image": "free-press-60-seconds.jpg",
+  "audio": "rec1505660695.mp3"
+ },
+ {
+  "word": "second",
+  "spanish": null,
+  "image": "One-Second.jpg",
+  "audio": "rec1505660747.mp3"
+ },
+ {
+  "word": "morning",
+  "spanish": null,
+  "image": "paste-22320945037612.jpg",
+  "audio": "rec1505660932.mp3"
+ },
+ {
+  "word": "afternoon",
+  "spanish": null,
+  "image": "afternoon.png",
+  "audio": "rec1505661049.mp3"
+ },
+ {
+  "word": "evening",
+  "spanish": null,
+  "image": "evening-view-from-south.jpg",
+  "audio": "rec1505661197.mp3"
+ },
+ {
+  "word": "night",
+  "spanish": null,
+  "image": "night-008.jpg",
+  "audio": "rec1505661228.mp3"
+ },
+ {
+  "word": "time",
+  "spanish": null,
+  "image": "paste-22879290786200.jpg",
+  "audio": "rec1505661300.mp3"
+ },
+ {
+  "word": "work",
+  "spanish": null,
+  "image": "496800929.jpg",
+  "audio": "rec1505661380.mp3"
+ },
+ {
+  "word": "play",
+  "spanish": null,
+  "image": "childs-play.jpg",
+  "audio": "rec1505661470.mp3"
+ },
+ {
+  "word": "walk",
+  "spanish": null,
+  "image": "C30-POWER-WALKING.jpg",
+  "audio": "rec1505661515.mp3"
+ },
+ {
+  "word": "run",
+  "spanish": null,
+  "image": "maxresdefault (6).jpg",
+  "audio": "rec1505661576.mp3"
+ },
+ {
+  "word": "drive",
+  "spanish": null,
+  "image": "Kratom-and-Driving.jpg",
+  "audio": "rec1505661645.mp3"
+ },
+ {
+  "word": "fly",
+  "spanish": null,
+  "image": "icarus-and-daedalus-story-8.jpg",
+  "audio": "rec1505661714.mp3"
+ },
+ {
+  "word": "swim",
+  "spanish": null,
+  "image": "33_acps_atlanta_1996_swimming_jeff_hardy.jpg",
+  "audio": "rec1505661793.mp3"
+ },
+ {
+  "word": "go",
+  "spanish": null,
+  "image": "Ir.jpg",
+  "audio": "rec1505661863.mp3"
+ },
+ {
+  "word": "stop",
+  "spanish": null,
+  "image": "paste-23802708755274.jpg",
+  "audio": "rec1505661926.mp3"
+ },
+ {
+  "word": "follow",
+  "spanish": null,
+  "image": "Alice-in-Wonderland-classic-disney-cartoon-wallpaper-e1464024454925.jpg",
+  "audio": "rec1505662224.mp3"
+ },
+ {
+  "word": "think",
+  "spanish": null,
+  "image": "paste-24047521890674.jpg",
+  "audio": "rec1505662286.mp3"
+ },
+ {
+  "word": "say (speak)",
+  "spanish": null,
+  "image": "1.jpg",
+  "audio": "rec1505662372.mp3"
+ },
+ {
+  "word": "eat",
+  "spanish": null,
+  "image": "577280_taco-3.jpg",
+  "audio": "rec1505662526.mp3"
+ },
+ {
+  "word": "drink",
+  "spanish": null,
+  "image": "Jugos-para-Bajar-de-Peso-en-Ayunas.jpg3_.jpg",
+  "audio": "rec1505662584.mp3"
+ },
+ {
+  "word": "kill",
+  "spanish": null,
+  "image": "Nazi_killing_prisoners_4.jpg",
+  "audio": "rec1505662656.mp3"
+ },
+ {
+  "word": "die",
+  "spanish": null,
+  "image": "death_of_socrates_painting.jpg",
+  "audio": "rec1505662947.mp3"
+ },
+ {
+  "word": "smile",
+  "spanish": null,
+  "image": "mujer-sonriendo_1187-833.jpg",
+  "audio": "rec1505663106.mp3"
+ },
+ {
+  "word": "laugh",
+  "spanish": null,
+  "image": "laugh1.jpg.imgw.1280.1280.jpeg",
+  "audio": "rec1505663444.mp3"
+ },
+ {
+  "word": "cry",
+  "spanish": null,
+  "image": "CcEfpp0W4AEQVPf.jpg",
+  "audio": "rec1505672297.mp3"
+ },
+ {
+  "word": "buy",
+  "spanish": null,
+  "image": "paste-25378961752314.jpg",
+  "audio": "rec1505672419.mp3"
+ },
+ {
+  "word": "pay",
+  "spanish": null,
+  "image": "Businessman_Handing_a_Dollar_4372659Medium.jpg",
+  "audio": "rec1505672543.mp3"
+ },
+ {
+  "word": "sell",
+  "spanish": null,
+  "image": "cartography070625_10_560.jpg",
+  "audio": "rec1505672604.mp3"
+ },
+ {
+  "word": "shoot",
+  "spanish": null,
+  "image": "1627.jpg",
+  "audio": "rec1505672743.mp3"
+ },
+ {
+  "word": "learn",
+  "spanish": null,
+  "image": "18ix6s43ynqh0jpg.jpg",
+  "audio": "rec1505672820.mp3"
+ },
+ {
+  "word": "jump",
+  "spanish": null,
+  "image": "fitness-jump-health-woman-56615.jpeg",
+  "audio": "rec1505672929.mp3"
+ },
+ {
+  "word": "smell",
+  "spanish": null,
+  "image": "paste-26113401159863.jpg",
+  "audio": "rec1505673300.mp3"
+ },
+ {
+  "word": "hear",
+  "spanish": null,
+  "image": "people-hear-with-their-ears-skin-and-eyes.jpg",
+  "audio": "rec1505673388.mp3"
+ },
+ {
+  "word": "listen",
+  "spanish": null,
+  "image": "listening.jpg",
+  "audio": "rec1505674051.mp3"
+ },
+ {
+  "word": "taste",
+  "spanish": null,
+  "image": "ThinkstockPhotos-486669671-300x200.jpg",
+  "audio": "rec1505674099.mp3"
+ },
+ {
+  "word": "touch",
+  "spanish": null,
+  "image": "paste-26796300960237.jpg",
+  "audio": "rec1505674208.mp3"
+ },
+ {
+  "word": "see",
+  "spanish": null,
+  "image": "paste-26882200305979.jpg",
+  "audio": "rec1505674271.mp3"
+ },
+ {
+  "word": "watch",
+  "spanish": null,
+  "image": "couch-potato-diabetes-warning-567838.jpg",
+  "audio": "rec1505674375.mp3"
+ },
+ {
+  "word": "kiss",
+  "spanish": null,
+  "image": "robert-pattinson-shares-passionate-kisses-with-co-star-in-dior-homme-fragrance-ad.jpg",
+  "audio": "rec1505674420.mp3"
+ },
+ {
+  "word": "burn",
+  "spanish": null,
+  "image": "paste-27084063769056.jpg",
+  "audio": "rec1505674474.mp3"
+ },
+ {
+  "word": "melt",
+  "spanish": null,
+  "image": "paste-27139898343649.jpg",
+  "audio": "rec1505674533.mp3"
+ },
+ {
+  "word": "dig",
+  "spanish": null,
+  "image": "CaptainKiddsTreasure.jpg",
+  "audio": "rec1505674618.mp3"
+ },
+ {
+  "word": "explode",
+  "spanish": null,
+  "image": "massive-nuclear-explosion.jpg",
+  "audio": "rec1505674716.mp3"
+ },
+ {
+  "word": "sit",
+  "spanish": null,
+  "image": "girl-487070_960_720.jpg",
+  "audio": "rec1505674763.mp3"
+ },
+ {
+  "word": "stand",
+  "spanish": null,
+  "image": "3.-Clothed-FIG-Redux.jpg",
+  "audio": "rec1505674834.mp3"
+ },
+ {
+  "word": "love (verb)",
+  "spanish": null,
+  "image": "aa-dad-school-age-son-nose-to-nose.jpg",
+  "audio": "rec1505674912.mp3"
+ },
+ {
+  "word": "pass by",
+  "spanish": null,
+  "image": "the-highway-code-rule-164.jpg",
+  "audio": "rec1505675766.mp3"
+ },
+ {
+  "word": "cut",
+  "spanish": null,
+  "image": "dreams.metroeve_cut-dreams-meaning.jpg",
+  "audio": "rec1505675797.mp3"
+ },
+ {
+  "word": "fight",
+  "spanish": null,
+  "image": "848145584.0.jpg",
+  "audio": "rec1505675865.mp3"
+ },
+ {
+  "word": "lie down",
+  "spanish": null,
+  "image": "lay-down-or-lie-down-600x400.jpg",
+  "audio": "rec1505675920.mp3"
+ },
+ {
+  "word": "dance",
+  "spanish": null,
+  "image": "50b18e707e09b.image.jpg",
+  "audio": "rec1505675979.mp3"
+ },
+ {
+  "word": "sleep",
+  "spanish": null,
+  "image": "paste-29497835389199.jpg",
+  "audio": "rec1505676100.mp3"
+ },
+ {
+  "word": "wake up",
+  "spanish": null,
+  "image": "paste-29570849833510.jpg",
+  "audio": "rec1505676143.mp3"
+ },
+ {
+  "word": "sing",
+  "spanish": null,
+  "image": "paste-29738353558969.jpg",
+  "audio": "rec1505676213.mp3"
+ },
+ {
+  "word": "count",
+  "spanish": null,
+  "image": "count-numbers-on-hand-suitqais-diaries-6.jpg",
+  "audio": "rec1505676258.mp3"
+ },
+ {
+  "word": "marry",
+  "spanish": null,
+  "image": "paste-29953101922704.jpg",
+  "audio": "rec1505676316.mp3"
+ },
+ {
+  "word": "pray",
+  "spanish": null,
+  "image": "Bedtime-Prayers.jpg",
+  "audio": "rec1505676380.mp3"
+ },
+ {
+  "word": "win",
+  "spanish": null,
+  "image": "Marathon-Lemi-Hayle2.jpg",
+  "audio": "rec1505676429.mp3"
+ },
+ {
+  "word": "lose",
+  "spanish": null,
+  "image": "maxresdefault (7).jpg",
+  "audio": "rec1505676544.mp3"
+ },
+ {
+  "word": "mix (stir)",
+  "spanish": null,
+  "image": "mixing-dry-ingredients.jpg",
+  "audio": "rec1505676588.mp3"
+ },
+ {
+  "word": "bend",
+  "spanish": null,
+  "image": "uri_geller.jpg",
+  "audio": "rec1505676674.mp3"
+ },
+ {
+  "word": "wash",
+  "spanish": null,
+  "image": "paste-30945239368346.jpg",
+  "audio": "rec1505676909.mp3"
+ },
+ {
+  "word": "cook",
+  "spanish": null,
+  "image": "nonna.jpg",
+  "audio": "rec1505676957.mp3"
+ },
+ {
+  "word": "open",
+  "spanish": null,
+  "image": "paste-31297426686420.jpg",
+  "audio": "rec1505677070.mp3"
+ },
+ {
+  "word": "close",
+  "spanish": null,
+  "image": "paste-31456340476295.jpg",
+  "audio": "rec1505677182.mp3"
+ },
+ {
+  "word": "write",
+  "spanish": null,
+  "image": "paste-31537944854948.jpg",
+  "audio": "rec1505677253.mp3"
+ },
+ {
+  "word": "call",
+  "spanish": null,
+  "image": "hqdefault.jpg",
+  "audio": "rec1505677305.mp3"
+ },
+ {
+  "word": "turn",
+  "spanish": null,
+  "image": "paste-31761283154160.jpg",
+  "audio": "rec1505677363.mp3"
+ },
+ {
+  "word": "build",
+  "spanish": null,
+  "image": "AAEAAQAAAAAAAALjAAAAJDc3MzYzMTg1LTYxNGEtNGI4ZS05NDk3LWYwYmViZTVlNDk0Yg.jpg",
+  "audio": "rec1505677419.mp3"
+ },
+ {
+  "word": "teach",
+  "spanish": null,
+  "image": "150812151505-teach-for-america-illustration-780x439.jpg",
+  "audio": "rec1505677476.mp3"
+ },
+ {
+  "word": "grow",
+  "spanish": null,
+  "image": "GrowImage_plant.jpg",
+  "audio": "rec1505677520.mp3"
+ },
+ {
+  "word": "draw",
+  "spanish": null,
+  "image": "drawing_orig.jpg",
+  "audio": "rec1505677570.mp3"
+ },
+ {
+  "word": "feed",
+  "spanish": null,
+  "image": "oksana_kuzmina.jpg",
+  "audio": "rec1505677750.mp3"
+ },
+ {
+  "word": "catch",
+  "spanish": null,
+  "image": "Catching-The-Football.jpg",
+  "audio": "rec1505677786.mp3"
+ },
+ {
+  "word": "throw",
+  "spanish": null,
+  "image": "paste-32727650796005.jpg",
+  "audio": "rec1505677840.mp3"
+ },
+ {
+  "word": "clean",
+  "spanish": null,
+  "image": "fun-clean-the-house-02.jpg",
+  "audio": "rec1505677909.mp3"
+ },
+ {
+  "word": "find",
+  "spanish": null,
+  "image": "paste-33122787787052.jpg",
+  "audio": "rec1505678371.mp3"
+ },
+ {
+  "word": "fall (verb)",
+  "spanish": null,
+  "image": "db7d3dadf92252bfe5e11da15211ce9c--falling-backwards-falling-down.jpg",
+  "audio": "rec1505678464.mp3"
+ },
+ {
+  "word": "push",
+  "spanish": null,
+  "image": "the-boulder.jpg",
+  "audio": "rec1505678545.mp3"
+ },
+ {
+  "word": "pull",
+  "spanish": null,
+  "image": "Irish_600kg_euro_chap_2009.JPG",
+  "audio": "rec1505678589.mp3"
+ },
+ {
+  "word": "carry",
+  "spanish": null,
+  "image": "Fireman_carry_Army.jpg",
+  "audio": "rec1505679000.mp3"
+ },
+ {
+  "word": "break",
+  "spanish": null,
+  "image": "1278318-breaking_wine_glass.jpg",
+  "audio": "rec1505679044.mp3"
+ },
+ {
+  "word": "wear",
+  "spanish": null,
+  "image": "2013-met-gala-red-carpet.jpg",
+  "audio": "rec1505679099.mp3"
+ },
+ {
+  "word": "hang",
+  "spanish": null,
+  "image": "ThinkstockPhotos-537506554_72dpi.jpg",
+  "audio": "rec1505679236.mp3"
+ },
+ {
+  "word": "shake",
+  "spanish": null,
+  "image": "20130930-bartender-beau-du-bois1.jpg",
+  "audio": "rec1505679273.mp3"
+ },
+ {
+  "word": "sign (verb)",
+  "spanish": null,
+  "image": "Signing-Mortgage-Documents.jpg",
+  "audio": "rec1505679339.mp3"
+ },
+ {
+  "word": "beat",
+  "spanish": null,
+  "image": "hqdefault (1).jpg",
+  "audio": "rec1505679384.mp3"
+ },
+ {
+  "word": "lift",
+  "spanish": null,
+  "image": "paste-34956738822703.jpg",
+  "audio": "rec1505679546.mp3"
+ },
+ {
+  "word": "long",
+  "spanish": null,
+  "image": "paste-35403415421266.jpg",
+  "audio": "rec1505697774.mp3"
+ },
+ {
+  "word": "short (length)",
+  "spanish": null,
+  "image": "shn_pic0.jpg",
+  "audio": "rec1505703916.mp3"
+ },
+ {
+  "word": "tall",
+  "spanish": null,
+  "image": "normal_tall-tree-gum-swamp.jpg",
+  "audio": "rec1505704056.mp3"
+ },
+ {
+  "word": "short (height)",
+  "spanish": null,
+  "image": "4ed768edbfa380ea4c27d627eb53f436--hen-weekends-male-strippers.jpg",
+  "audio": "rec1505704095.mp3"
+ },
+ {
+  "word": "wide",
+  "spanish": null,
+  "image": "BL16_PUTERRINGROAD_1365514f.jpg",
+  "audio": "rec1505704216.mp3"
+ },
+ {
+  "word": "narrow",
+  "spanish": null,
+  "image": "4233321_28b731bb.jpg",
+  "audio": "rec1505704251.mp3"
+ },
+ {
+  "word": "big (large)",
+  "spanish": null,
+  "image": "big-elephant-654.jpg",
+  "audio": "rec1505704321.mp3"
+ },
+ {
+  "word": "small (little)",
+  "spanish": null,
+  "image": "paste-36369783063428.jpg",
+  "audio": "rec1505704404.mp3"
+ },
+ {
+  "word": "slow",
+  "spanish": null,
+  "image": "turtle.jpg",
+  "audio": "rec1505704432.mp3"
+ },
+ {
+  "word": "fast",
+  "spanish": null,
+  "image": "paste-36756330119477.jpg",
+  "audio": "rec1505704544.mp3"
+ },
+ {
+  "word": "hot",
+  "spanish": null,
+  "image": "Hot-Day-Credit-iStockphoto-153806712-630x420.jpg",
+  "audio": "rec1505704603.mp3"
+ },
+ {
+  "word": "cold",
+  "spanish": null,
+  "image": "Cold-Weather-Movies-082215.jpg",
+  "audio": "rec1505704656.mp3"
+ },
+ {
+  "word": "cool (temperature)",
+  "spanish": null,
+  "image": "fallblog600x300.jpg",
+  "audio": "rec1505704703.mp3"
+ },
+ {
+  "word": "new",
+  "spanish": null,
+  "image": "maxresdefault (8).jpg",
+  "audio": "rec1505704809.mp3"
+ },
+ {
+  "word": "old",
+  "spanish": null,
+  "image": "old-car-city-17.jpg",
+  "audio": "rec1505704859.mp3"
+ },
+ {
+  "word": "young",
+  "spanish": null,
+  "image": "week-of-the-young-child_sub_06.jpg",
+  "audio": "rec1505704910.mp3"
+ },
+ {
+  "word": "old (age)",
+  "spanish": null,
+  "image": "Old-People-Featured.jpg",
+  "audio": "rec1505704988.mp3"
+ },
+ {
+  "word": "good",
+  "spanish": null,
+  "image": "angel06_jeanette_macdonald_1930-theredlist.jpg",
+  "audio": "rec1505705086.mp3"
+ },
+ {
+  "word": "bad",
+  "spanish": null,
+  "image": "ea72f34b179d1b45a6be6c01d26cc234--bad-kids-funny-kids.jpg",
+  "audio": "rec1505705117.mp3"
+ },
+ {
+  "word": "wet",
+  "spanish": null,
+  "image": "paste-38036230373976.jpg",
+  "audio": "rec1505705280.mp3"
+ },
+ {
+  "word": "dry",
+  "spanish": null,
+  "image": "1387-How-To-Blow-Dry-Hair.jpg",
+  "audio": "rec1505705315.mp3"
+ },
+ {
+  "word": "sick",
+  "spanish": null,
+  "image": "sick-child.jpg",
+  "audio": "rec1505705352.mp3"
+ },
+ {
+  "word": "healthy",
+  "spanish": null,
+  "image": "shutterstock_100258691.jpg",
+  "audio": "rec1505705391.mp3"
+ },
+ {
+  "word": "loud",
+  "spanish": null,
+  "image": "Loud-Speakers-Person.jpg",
+  "audio": "rec1505705469.mp3"
+ },
+ {
+  "word": "quiet",
+  "spanish": null,
+  "image": "The-Grumpy-Introvert-on-When-to-Stay-Quiet-and-When-to-Get-Mouthy_SOURCE_istockphoto.jpg",
+  "audio": "rec1505705511.mp3"
+ },
+ {
+  "word": "happy",
+  "spanish": null,
+  "image": "paste-38817914421648.jpg",
+  "audio": "rec1505707514.mp3"
+ },
+ {
+  "word": "sad",
+  "spanish": null,
+  "image": "article_final_hires_rm_74032311.jpg",
+  "audio": "rec1505707567.mp3"
+ },
+ {
+  "word": "beautiful",
+  "spanish": null,
+  "image": "ca7be0a926e51a9cc81f2ff7f8f6a323--cintia-dicker-beauty-photos.jpg",
+  "audio": "rec1505707624.mp3"
+ },
+ {
+  "word": "ugly",
+  "spanish": null,
+  "image": "dicen-que-mr-feo-es-demasiado-guapo_reference.jpg",
+  "audio": "rec1505707689.mp3"
+ },
+ {
+  "word": "deaf",
+  "spanish": null,
+  "image": "DaytranslationsNews-Friends-Chatting-By-Sign-Language.jpg",
+  "audio": "rec1505707767.mp3"
+ },
+ {
+  "word": "blind",
+  "spanish": null,
+  "image": "20150428092750_ac60f9034eb99ab9dc2ef8286b60746b.jpg",
+  "audio": "rec1505707956.mp3"
+ },
+ {
+  "word": "nice",
+  "spanish": null,
+  "image": "nypd-cop-helps-old-woman-across-street__oPt.jpg",
+  "audio": "rec1505708048.mp3"
+ },
+ {
+  "word": "mean",
+  "spanish": null,
+  "image": "maxresdefault (9).jpg",
+  "audio": "rec1505708129.mp3"
+ },
+ {
+  "word": "rich",
+  "spanish": null,
+  "image": "17kdjxvdqvygyjpg.jpg",
+  "audio": "rec1505708162.mp3"
+ },
+ {
+  "word": "poor",
+  "spanish": null,
+  "image": "paste-40351217746233.jpg",
+  "audio": "rec1505708273.mp3"
+ },
+ {
+  "word": "thick",
+  "spanish": null,
+  "image": "paste-40497246634390.jpg",
+  "audio": "rec1505708352.mp3"
+ },
+ {
+  "word": "thin",
+  "spanish": null,
+  "image": "2015-Summer-explosion-models-stretch-thin-women-s-jeans-female-flanging-cotton-shorts-elastic-waist-denim.jpg",
+  "audio": "rec1505708554.mp3"
+ },
+ {
+  "word": "expensive",
+  "spanish": null,
+  "image": "shutterstock_101952889.jpg",
+  "audio": "rec1505708590.mp3"
+ },
+ {
+  "word": "cheap",
+  "spanish": null,
+  "image": "7674_fit512.jpg",
+  "audio": "rec1505708729.mp3"
+ },
+ {
+  "word": "flat",
+  "spanish": null,
+  "image": "prairie.jpg",
+  "audio": "rec1505708768.mp3"
+ },
+ {
+  "word": "curved",
+  "spanish": null,
+  "image": "1 (1).jpg",
+  "audio": "rec1505708834.mp3"
+ },
+ {
+  "word": "male",
+  "spanish": null,
+  "image": "paste-41429254537441.jpg",
+  "audio": "rec1505708888.mp3"
+ },
+ {
+  "word": "female",
+  "spanish": null,
+  "image": "paste-41493679046949.jpg",
+  "audio": "rec1505708926.mp3"
+ },
+ {
+  "word": "tight",
+  "spanish": null,
+  "image": "hqdefault (2).jpg",
+  "audio": "rec1505708974.mp3"
+ },
+ {
+  "word": "loose",
+  "spanish": null,
+  "image": "gangsta.jpg",
+  "audio": "rec1505709039.mp3"
+ },
+ {
+  "word": "high",
+  "spanish": null,
+  "image": "inside_standing_on_crane.jpg",
+  "audio": "rec1505709094.mp3"
+ },
+ {
+  "word": "low",
+  "spanish": null,
+  "image": "paste-42073499631816.jpg",
+  "audio": "rec1505709165.mp3"
+ },
+ {
+  "word": "soft",
+  "spanish": null,
+  "image": "373087570_695.jpg",
+  "audio": "rec1505709213.mp3"
+ },
+ {
+  "word": "hard",
+  "spanish": null,
+  "image": "monty-sleeping-on-rock.jpg",
+  "audio": "rec1505709267.mp3"
+ },
+ {
+  "word": "deep",
+  "spanish": null,
+  "image": "AAEAAQAAAAAAAAL_AAAAJDE0ZmI4ZGYyLTRlNTctNDRhNy05OGQ3LTAxZDU2NzNjNzBiOQ.jpg",
+  "audio": "rec1505709531.mp3"
+ },
+ {
+  "word": "shallow",
+  "spanish": null,
+  "image": "relaxing-in-the-shallow.jpg",
+  "audio": "rec1505709594.mp3"
+ },
+ {
+  "word": "clean (adjective)",
+  "spanish": null,
+  "image": "518b062b90ace8e66802bdf6aae3b476.jpg",
+  "audio": "rec1505709636.mp3"
+ },
+ {
+  "word": "dirty",
+  "spanish": null,
+  "image": "2B9B84CD00000578-3208572-image-a-12_1440402708526.jpg",
+  "audio": "rec1505709749.mp3"
+ },
+ {
+  "word": "strong",
+  "spanish": null,
+  "image": "web1_DSC06007.jpg",
+  "audio": "rec1505709814.mp3"
+ },
+ {
+  "word": "weak",
+  "spanish": null,
+  "image": "weak-634x0-c-default.png",
+  "audio": "rec1505709946.mp3"
+ },
+ {
+  "word": "dead",
+  "spanish": null,
+  "image": "ecopod_being_lowered.jpg",
+  "audio": "rec1505709975.mp3"
+ },
+ {
+  "word": "alive",
+  "spanish": null,
+  "image": "heart-monitor-2.jpg",
+  "audio": "rec1505710057.mp3"
+ },
+ {
+  "word": "heavy",
+  "spanish": null,
+  "image": "light-weight-or-heavy-weight-main.jpg",
+  "audio": "rec1505710166.mp3"
+ },
+ {
+  "word": "light (weight)",
+  "spanish": null,
+  "image": "shutterstock_18192985.jpg",
+  "audio": "rec1505710266.mp3"
+ },
+ {
+  "word": "dark",
+  "spanish": null,
+  "image": "image.img.jpg",
+  "audio": "rec1505710332.mp3"
+ },
+ {
+  "word": "light (opposite of dark)",
+  "spanish": null,
+  "image": "2e37fa741fd2f04198de6f5475457a71--lava-monuments.jpg",
+  "audio": "rec1505710514.mp3"
+ },
+ {
+  "word": "nuclear",
+  "spanish": null,
+  "image": "600px-radiation_warning_symbolsvg.jpg",
+  "audio": "rec1505710659.mp3"
+ },
+ {
+  "word": "famous",
+  "spanish": null,
+  "image": "paste-44792213930305.jpg",
+  "audio": "rec1505710698.mp3"
+ },
+ {
+  "word": "I",
+  "spanish": null,
+  "image": "bigstock_Confident_businessman_points_t_14516372.jpg",
+  "audio": "rec1505750437.mp3"
+ },
+ {
+  "word": "You",
+  "spanish": null,
+  "image": "Stone_Cold_Steve_Austin.jpg",
+  "audio": "rec1505750469.mp3"
+ },
+ {
+  "word": "he",
+  "spanish": null,
+  "image": "1 (2).jpg",
+  "audio": "rec1505750511.mp3"
+ },
+ {
+  "word": "her",
+  "spanish": null,
+  "image": "blog-rape-culture1.jpg",
+  "audio": "rec1505750663.mp3"
+ },
+ {
+  "word": "it",
+  "spanish": null,
+  "image": "dog-point-300x183.jpg",
+  "audio": "rec1505750686.mp3"
+ },
+ {
+  "word": "we",
+  "spanish": null,
+  "image": "paste-46308337385655.jpg",
+  "audio": "rec1505750844.mp3"
+ },
+ {
+  "word": "they",
+  "spanish": null,
+  "image": "bild3647.jpg",
+  "audio": "rec1505750903.mp3"
+ }
+]
