@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { normalizeErrorTags } from "@/lib/knowledge-tags";
+import { getProfile } from "@/lib/auth-server";
+import { addErrorTagFlashcards } from "@/lib/flashcards";
 import { buildCorrectionSegments } from "@/lib/personal-correction";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -410,6 +412,19 @@ export async function POST(request: NextRequest) {
         }
       } catch (eventErr) {
         console.error("check_answer_error event insert failed:", eventErr);
+      }
+      try {
+        const profile = await getProfile(userId);
+        await addErrorTagFlashcards(admin, {
+          userId,
+          tagNames: errorTags,
+          level: profile?.classroomLevel ?? null,
+        });
+      } catch (cardErr) {
+        console.error(
+          "error-tag flashcards failed:",
+          cardErr instanceof Error ? cardErr.message : cardErr
+        );
       }
     }
 

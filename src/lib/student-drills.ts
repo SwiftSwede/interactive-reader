@@ -23,6 +23,14 @@ import {
   type StudentMission,
 } from "@/lib/missions";
 import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  buildFlashcardDeck,
+  countCards,
+  flashcardCountsOf,
+  loadOwnedFlashcards,
+  toFlashcardSessionItem,
+  type OwnedFlashcard,
+} from "@/lib/flashcards";
 import { tagTableFor } from "@/lib/content-tags";
 
 export type PracticeSessionKind = "intro" | "review";
@@ -35,7 +43,10 @@ export type StudentPractice = {
     dismissedUntil: string | null;
   } | null;
   deck: SessionItem[];
+  /** Tarjetas dominadas: graduated drills + graduated flashcards. */
   collectionCount: number;
+  /** Aprendiendo: flashcards still learning. */
+  learningCount: number;
   reviewCount: number;
   sessionKind: PracticeSessionKind;
 };
@@ -166,18 +177,23 @@ export async function loadStudentPractice(
   client: SupabaseClient,
   input: {
     userId: string;
-    level: DrillLevel;
+    /** Null: no classroom level. Only captured flashcards come due. */
+    level: DrillLevel | null;
     now?: Date;
     preferReview?: boolean;
   },
 ): Promise<StudentPractice> {
   const now = input.now ?? new Date();
+  const level = input.level;
+  if (level === null) return loadFlashcardOnlyPractice(client, input.userId, now);
+
   let mission = await getOrCreateActiveMission(client, input.userId);
-  const [evidence, introCompleted, catalog, catalogItems] = await Promise.all([
+  const [evidence, introCompleted, catalog, catalogItems, owned] = await Promise.all([
     loadEvidence(client, input.userId),
     listIntroCompletedTags(client, input.userId),
     loadMissionCatalog(client),
     loadCatalogItems(client, input.userId),
+    loadOwnedFlashcards(client, input.userId),
   ]);
   const { items, state } = catalogItems;
   const introCompletedAtByTagId = new Map(
@@ -192,7 +208,7 @@ export async function loadStudentPractice(
       items,
       state,
       now,
-      input.level,
+      level,
       introCompletedAtByTagId,
     );
   }
@@ -202,7 +218,7 @@ export async function loadStudentPractice(
     items,
     state,
     now,
-    level: input.level,
+    level,
     introTagId: null,
     reviewTagIds: rankedReview,
     introCompletedAtByTagId,
@@ -213,7 +229,7 @@ export async function loadStudentPractice(
         items,
         state,
         now,
-        level: input.level,
+        level,
         introTagId: mission.tagId,
         reviewTagIds: [],
         introCompletedAtByTagId,
@@ -222,9 +238,12 @@ export async function loadStudentPractice(
 
   const useIntro = Boolean(mission && introDeck.length > 0 && !input.preferReview);
   const rawDeck = useIntro ? introDeck : reviewDeck;
-  const deck = rawDeck
+  const drillItems = rawDeck
     .map((item) => toSessionItem(item, state.get(item.id)))
     .filter((item): item is SessionItem => item !== null);
+  const flashcardItems = flashcardSessionItems(owned, now, level);
+  const deck = mergePracticeDeck({ useIntro, drillItems, flashcardItems });
+  const flashcardCounts = flashcardCountsOf(owned);
 
   let intro: StudentPractice["intro"] = null;
   if (mission && introDeck.length > 0) {
@@ -242,8 +261,49 @@ export async function loadStudentPractice(
   return {
     intro,
     deck,
-    collectionCount: collectionCountOf(state.values()),
-    reviewCount: reviewDeck.length,
+    collectionCount: collectionCountOf(state.values()) + flashcardCounts.graduated,
+    learningCount: flashcardCounts.learning,
+    reviewCount: reviewDeck.length + flashcardItems.length,
     sessionKind: useIntro ? "intro" : "review",
+  };
+}
+
+/** The intro sitting stays drill-only. Review leads with the due flashcards (already capped). */
+export function mergePracticeDeck(input: {
+  useIntro: boolean;
+  drillItems: SessionItem[];
+  flashcardItems: SessionItem[];
+}): SessionItem[] {
+  return input.useIntro ? input.drillItems : [...input.flashcardItems, ...input.drillItems];
+}
+
+export function flashcardSessionItems(
+  owned: OwnedFlashcard[],
+  now: Date,
+  level: DrillLevel | null,
+): SessionItem[] {
+  return buildFlashcardDeck({ owned, now, level })
+    .map(toFlashcardSessionItem)
+    .filter((item): item is SessionItem => item !== null);
+}
+
+/** No classroom level: no mission, no drills, only due captured cards. */
+async function loadFlashcardOnlyPractice(
+  client: SupabaseClient,
+  userId: string,
+  now: Date,
+): Promise<StudentPractice> {
+  const [owned, counts] = await Promise.all([
+    loadOwnedFlashcards(client, userId),
+    countCards(client, userId),
+  ]);
+  const deck = flashcardSessionItems(owned, now, null);
+  return {
+    intro: null,
+    deck,
+    collectionCount: counts.collectionCount,
+    learningCount: counts.learningCount,
+    reviewCount: deck.length,
+    sessionKind: "review",
   };
 }

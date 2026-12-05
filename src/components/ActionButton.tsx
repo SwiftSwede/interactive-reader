@@ -49,7 +49,7 @@ export default function ActionButton({
       type={type}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
-      className={`inline-flex min-h-11 items-center justify-center rounded-card px-5 text-label-md font-medium transition-colors ${VARIANT[variant]} ${className}`.trim()}
+      className={`inline-flex min-h-11 items-center justify-center rounded-card px-5 text-label-md font-medium action-press ${VARIANT[variant]} ${className}`.trim()}
     >
       {label}
     </button>

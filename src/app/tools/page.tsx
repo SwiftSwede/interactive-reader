@@ -3,6 +3,12 @@ import { ChevronRight } from "lucide-react";
 import BrowsingShell from "@/components/shell/BrowsingShell";
 import { browsingClassroomLevel, requireBrowsingStudent } from "@/lib/browsing-auth";
 import { toDrillLevel } from "@/lib/drills";
+import {
+  FLASHCARD_INVITATION,
+  FLASHCARD_SIGNED_OUT,
+  cardCountLine,
+  hasNoCards,
+} from "@/lib/flashcard-copy";
 import { loadStudentPractice } from "@/lib/student-drills";
 import { createClient } from "@/lib/supabase/server";
 
@@ -10,31 +16,44 @@ export const metadata = {
   title: "Herramientas - Profe Kyle",
 };
 
+const NOTHING_YET = "Todavía no hay nada que practicar.";
+
+type LabEntry = { lines: string[] };
+
+/** Status line, then the card count, or only the invitation on day one. */
+function labEntryLines(status: string, collectionCount: number, learningCount: number): string[] {
+  if (hasNoCards(collectionCount, learningCount)) {
+    return status === NOTHING_YET
+      ? [FLASHCARD_INVITATION]
+      : [status, FLASHCARD_INVITATION];
+  }
+  return [status, cardCountLine(collectionCount, learningCount)];
+}
+
 async function loadLabEntry(
   supabase: Awaited<ReturnType<typeof requireBrowsingStudent>>["supabase"],
   userId: string,
   level: ReturnType<typeof browsingClassroomLevel>
-) {
-  if (!level) {
-    return { line: "Todavía no hay nada que practicar.", collectionCount: 0 };
-  }
+): Promise<LabEntry> {
   try {
     const practice = await loadStudentPractice(supabase, {
       userId,
-      level: toDrillLevel(level),
+      level: level ? toDrillLevel(level) : null,
     });
-    const line = practice.intro
+    const status = practice.intro
       ? practice.intro.displayName
       : practice.reviewCount > 0
         ? "Hay ejercicios de repaso."
-        : "Todavía no hay nada que practicar.";
-    return { line, collectionCount: practice.collectionCount };
+        : NOTHING_YET;
+    return {
+      lines: labEntryLines(status, practice.collectionCount, practice.learningCount),
+    };
   } catch (error) {
     console.error(
       "Herramientas practice failed:",
       error instanceof Error ? error.message : error
     );
-    return { line: "Todavía no hay nada que practicar.", collectionCount: 0 };
+    return { lines: [NOTHING_YET] };
   }
 }
 
@@ -84,7 +103,7 @@ export default async function ToolsPage() {
                 Laboratorio de práctica
               </span>
               <span className="mt-1 block text-label-md text-text-secondary">
-                Entra para ver tu colección.
+                {FLASHCARD_SIGNED_OUT}
               </span>
             </span>
             <ChevronRight
@@ -100,8 +119,8 @@ export default async function ToolsPage() {
 
   const { supabase: authed, user: student, profile, preview } =
     await requireBrowsingStudent("/tools");
-  const lab = preview
-    ? { line: "Todavía no hay nada que practicar.", collectionCount: 0 }
+  const lab: LabEntry = preview
+    ? { lines: [NOTHING_YET] }
     : await loadLabEntry(
         authed,
         student.id,
@@ -125,12 +144,11 @@ export default async function ToolsPage() {
             <span className="block text-headline-md text-text-primary">
               Laboratorio de práctica
             </span>
-            <span className="mt-1 block text-label-md text-text-secondary">
-              {lab.line}
-            </span>
-            <span className="mt-1 block text-label-md text-text-secondary">
-              Tu colección: {lab.collectionCount}
-            </span>
+            {lab.lines.map((line) => (
+              <span key={line} className="mt-1 block text-label-md text-text-secondary">
+                {line}
+              </span>
+            ))}
           </span>
           <ChevronRight
             className="h-5 w-5 shrink-0 text-text-muted"

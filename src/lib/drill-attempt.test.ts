@@ -88,8 +88,16 @@ function savedState(overrides: Record<string, unknown> = {}) {
 
 const ITEM_ID = "11111111-1111-4111-8111-111111111111";
 
-test("a correct answer goes through the engine and returns three fields", async () => {
-  const user = scripted([{ data: itemRow(), error: null }, mission, { count: 2, error: null }]);
+function counts(drillGraduated: number, flashGraduated: number, flashLearning: number) {
+  return [
+    { count: drillGraduated, error: null },
+    { count: flashGraduated, error: null },
+    { count: flashLearning, error: null },
+  ];
+}
+
+test("a correct answer goes through the engine and returns the card counts", async () => {
+  const user = scripted([{ data: itemRow(), error: null }, mission, ...counts(2, 1, 3)]);
   const admin = scripted([
     { data: null, error: null },
     { data: savedState(), error: null },
@@ -105,7 +113,12 @@ test("a correct answer goes through the engine and returns three fields", async 
     now: NOW,
   });
 
-  assert.deepEqual(result, { correct: true, graduated: false, collectionCount: 2 });
+  assert.deepEqual(result, {
+    correct: true,
+    graduated: false,
+    collectionCount: 3,
+    learningCount: 3,
+  });
   const event = admin.writes.find((write) => write.table === "learning_events");
   assert.deepEqual((event?.payload as { detail: unknown }).detail, {
     item_id: ITEM_ID,
@@ -114,7 +127,7 @@ test("a correct answer goes through the engine and returns three fields", async 
 });
 
 test("a miss adds only the stored answer", async () => {
-  const user = scripted([{ data: itemRow(), error: null }, mission, { count: 0, error: null }]);
+  const user = scripted([{ data: itemRow(), error: null }, mission, ...counts(0, 0, 0)]);
   const admin = scripted([
     { data: null, error: null },
     { data: savedState({ clean_recalls: 0 }), error: null },
@@ -134,6 +147,7 @@ test("a miss adds only the stored answer", async () => {
     correct: false,
     graduated: false,
     collectionCount: 0,
+    learningCount: 0,
     expected: "do",
   });
   assert.deepEqual(Object.keys(result).sort(), [
@@ -141,11 +155,12 @@ test("a miss adds only the stored answer", async () => {
     "correct",
     "expected",
     "graduated",
+    "learningCount",
   ]);
 });
 
 test("the third clean recall reports graduated", async () => {
-  const user = scripted([{ data: itemRow(), error: null }, mission, { count: 1, error: null }]);
+  const user = scripted([{ data: itemRow(), error: null }, mission, ...counts(1, 0, 0)]);
   const admin = scripted([
     { data: savedState({ rounds: 2, clean_recalls: 2 }), error: null },
     {
@@ -170,7 +185,12 @@ test("the third clean recall reports graduated", async () => {
     now: NOW,
   });
 
-  assert.deepEqual(result, { correct: true, graduated: true, collectionCount: 1 });
+  assert.deepEqual(result, {
+    correct: true,
+    graduated: true,
+    collectionCount: 1,
+    learningCount: 0,
+  });
 });
 
 test("a teach card is refused before any write", async () => {
@@ -223,6 +243,32 @@ test("another tag's item needs prior practice", async () => {
     },
   );
   assert.equal(admin.writes.length, 0);
+});
+
+test("a review card still answers after the mission is gone", async () => {
+  const user = scripted([
+    { data: itemRow(), error: null },
+    { data: null, error: null },
+    { data: [], error: null },
+    { data: { id: "state-1" }, error: null },
+    ...counts(0, 0, 2),
+  ]);
+  const admin = scripted([
+    { data: null, error: null },
+    { data: savedState(), error: null },
+    { error: null },
+  ]);
+
+  const result = await submitDrillAttempt({
+    client: user.client,
+    adminClient: admin.client,
+    userId: "student-1",
+    itemId: ITEM_ID,
+    answer: "do",
+    now: NOW,
+  });
+
+  assert.equal(result.correct, true);
 });
 
 test("graduatedThisAttempt is false for a later repaso", () => {

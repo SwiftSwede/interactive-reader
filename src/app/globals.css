@@ -430,6 +430,142 @@ select:not([multiple]) {
   margin-right: 4px;
 }
 
+/* Drill Lab cloze: the blank is the input. Idle tint says "write here";
+   focus lifts to accent-softer with an accent rule and caret. */
+.cloze-sentence {
+  cursor: text;
+}
+
+.cloze-blank {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  max-width: 100%;
+  margin: 0 2px;
+  vertical-align: baseline;
+  touch-action: manipulation;
+}
+
+.cloze-blank > * {
+  grid-area: 1 / 1;
+}
+
+/* 44px touch target without growing the line box. */
+.cloze-blank::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+/* The minimum lives on the sizer, not the container: a container min-width
+   wider than the track left empty space after the tinted field. */
+.cloze-blank-sizer {
+  min-width: 4.5em;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+  padding: 0 8px;
+  font: inherit;
+  line-height: 32px;
+  pointer-events: none;
+}
+
+/* Positioned so the hit-area ::before sits under the input, not over it:
+   clicks must reach the text to place the caret and select. */
+.cloze-blank-input,
+.cloze-blank-choice {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  border-bottom: 2px solid var(--text-muted);
+  border-radius: 8px 8px 0 0;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  caret-color: var(--accent);
+  font: inherit;
+  line-height: 30px;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background-color 150ms var(--ease-smooth-out),
+    border-color 150ms var(--ease-smooth-out);
+}
+
+.cloze-blank-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 16px;
+  opacity: 1;
+}
+
+.cloze-blank-input::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cloze-blank-input:not(:read-only):hover {
+    border-bottom-color: var(--text-secondary);
+  }
+}
+
+.cloze-blank-input:focus {
+  outline: none;
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+}
+
+/* text-muted drops under 4.5:1 on accent-soft. */
+.cloze-blank-input:focus::placeholder {
+  color: var(--text-secondary);
+}
+
+.cloze-blank-choice:empty {
+  min-height: 32px;
+}
+
+.cloze-blank-ok {
+  background: var(--success-bg);
+  border-bottom-color: var(--success);
+}
+
+.cloze-blank-bad {
+  background: var(--error-bg);
+  border-bottom-color: var(--error);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--error) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloze-blank-input,
+  .cloze-blank-choice {
+    transition: none;
+  }
+}
+
+/* Drill Lab: 150ms so Enter, Enter never waits on motion; the blank is
+   typeable from the first frame. */
+.drill-card-enter {
+  animation: step-fade-in 150ms var(--ease-smooth-out) backwards;
+}
+
+.drill-feedback-enter {
+  animation: trigger-fade 150ms var(--ease-smooth-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drill-card-enter {
+    animation-name: trigger-fade;
+  }
+}
+
 /* Exam Task 1 vocabulary (compact list, not 44px music-blank rows) */
 .exam-vocab-list {
   margin: 0;
@@ -976,6 +1112,74 @@ button.exam-vocab-item:disabled {
 
 .word-tooltip-play-btn:active {
   background: var(--paper-line);
+}
+
+/* Slice 101: flashcard capture. Plus sits at the end of the gloss row; the
+   confirm shows the sentence in the same sheet. */
+.word-tooltip-capture-btn {
+  margin-left: auto;
+}
+
+.word-capture {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-line);
+}
+
+.word-capture-sentence {
+  margin: 0;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--text-secondary);
+}
+
+.word-capture-target {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.word-capture-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.word-capture-cancel {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.word-capture-cancel:hover {
+  background: var(--accent-softer);
+}
+
+.word-capture-cancel:active {
+  background: var(--paper-line);
+}
+
+.word-capture-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px 0 0;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.word-capture-status svg {
+  color: var(--success);
 }
 
 .word-tooltip-explanation {
@@ -2613,6 +2817,26 @@ body.sticky-character-band-active {
 
 .sound-card:active {
   transform: scale(var(--scale-medium));
+}
+
+/* ActionButton press: same feel as the sound cards. */
+.action-press {
+  transition:
+    color 150ms var(--ease-smooth-out),
+    background-color 150ms var(--ease-smooth-out),
+    border-color 150ms var(--ease-smooth-out),
+    transform var(--duration-quick) var(--ease-smooth-out);
+  touch-action: manipulation;
+}
+
+.action-press:active:not(:disabled) {
+  transform: scale(var(--scale-medium));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-press:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 .sound-diagram svg {

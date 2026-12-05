@@ -366,6 +366,18 @@ npx tsx scripts/seed-drill-content.ts
 
 **Cost / time / status:** Safe to re-run after Slice 75. Teach content is `{ lead, examples, closing?, sourceUrl }` (closing kept as its own field). No AI cost. Requires the knowledge-tag catalogs (`make_vs_do`, `age_expression`, `present_perfect`).
 
+### Seed flashcard content (Slice 101)
+
+Loads shared `flashcard_items`. (1) Every error-family `docs/drill-content/*.md` cloze line that has a blank becomes an `error_tag` card per tag + level + sentence (today 17: 12 make_vs_do, 5 age_expression). A student gets them automatically when `/api/check-answer` tags that error. (2) `scripts/mcw-beginner-words.json` becomes 612 `deck` rows under `mcw-beginner`, Spanish empty, not served yet. Owns surface, keys, sentence, level, tag, deck slug, and content. Never writes `spanish`, never flips `active` after insert, never touches captured cards or `flashcard_state`, never deletes. Idempotent: a re-run reports everything unchanged.
+
+```bash
+npx tsx scripts/seed-flashcards.ts --dry-run
+npx tsx scripts/seed-flashcards.ts
+```
+
+**Flags:** `--dry-run` (counts only).
+**Cost / time / status:** Ran against production 2026-12-04 (17 + 612 inserted). No AI cost. Requires `supabase/migrations/20261204_slice101_flashcards.sql` and the error-tag catalog.
+
 ### Seed the evaluación bank (/evaluacion)
 
 Loads `scripts/evaluacion-bank-v1.ts` (60 structures, one placement and one draft confirmation item each) into `eval_structures` and `eval_items`. Validates every item rule first and writes nothing if one fails. New items land as `draft`. A re-run never touches `status`, so Kyle's approvals and retirements stay put. An existing item whose content changed is logged and left alone unless you pass `--force`, which is refused once any `eval_attempts` row exists (retire the old item and add a new one instead). Never touches attempts, answers, or error tags.

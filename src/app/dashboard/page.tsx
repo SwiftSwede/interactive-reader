@@ -24,11 +24,10 @@ async function loadInicioPractice(
   userId: string,
   level: ReturnType<typeof browsingClassroomLevel>
 ) {
-  if (!level) return null;
   try {
     return await loadStudentPractice(supabase, {
       userId,
-      level: toDrillLevel(level),
+      level: level ? toDrillLevel(level) : null,
     });
   } catch (error) {
     console.error(

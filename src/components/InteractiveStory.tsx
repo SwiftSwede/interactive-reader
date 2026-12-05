@@ -4,9 +4,11 @@ import { useState, useCallback, useEffect, useRef, useMemo, type Dispatch, type 
 import WordTooltip, {
   type WordData,
   type ExpressionData,
+  type FlashcardCaptureControl,
 } from "./WordTooltip";
 import StoryAudioPlayer from "./StoryAudioPlayer";
-import { recordWordLookup } from "@/app/lesson/[slug]/actions";
+import { captureWordFlashcard, recordWordLookup } from "@/app/lesson/[slug]/actions";
+import { buildCaptureCard } from "@/lib/flashcard-capture";
 import {
   audioHighlightMode,
   lookedUpPositions,
@@ -206,6 +208,9 @@ export default function InteractiveStory({
   );
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [capturedWordIds, setCapturedWordIds] = useState<ReadonlySet<string>>(
+    () => new Set()
+  );
   const [internalFlags, setInternalFlags] = useState<WordFlag[]>(
     flagging?.flags ?? []
   );
@@ -906,6 +911,37 @@ export default function InteractiveStory({
     [trackLookups, storyId, sessionId]
   );
 
+  const flashcardCapture = useMemo<FlashcardCaptureControl | undefined>(() => {
+    if (!trackLookups || !storyId) return undefined;
+    return {
+      preview: (word) =>
+        buildCaptureCard({
+          bodyText,
+          kind,
+          tappedPosition: word.position,
+          positions: word.expression_id
+            ? [...(expressionPositions.get(word.expression_id) ?? [])]
+            : [word.position],
+        }),
+      save: async (word) => {
+        try {
+          const result = await captureWordFlashcard({ wordId: word.id, storyId });
+          if (result.ok) {
+            setCapturedWordIds((current) => {
+              const next = new Set(current);
+              next.add(word.id);
+              return next;
+            });
+          }
+          return result;
+        } catch (error) {
+          console.error("captureWordFlashcard failed:", error);
+          return { ok: false, error: "Algo salió mal. Intenta de nuevo." };
+        }
+      },
+    };
+  }, [trackLookups, storyId, bodyText, kind, expressionPositions]);
+
   const handleDismiss = useCallback(() => {
     setActivePosition(null);
     setActiveExpressionId(null);
@@ -1258,6 +1294,8 @@ export default function InteractiveStory({
                       onSaveNote={(note) =>
                         handleSaveNote(text, occurrenceIndex, note)
                       }
+                      capture={flashcardCapture}
+                      captured={capturedWordIds.has(word.id)}
                     />
                     {bridgeSpace ? gap : null}
                     </span>

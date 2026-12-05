@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AppError } from "@/lib/errors";
-import { countCollection } from "@/lib/drill-session";
+import { countCards } from "@/lib/flashcards";
 import {
   isCorrectAnswer,
   ITEM_COLUMNS,
@@ -15,8 +15,14 @@ import { getOrCreateActiveMission } from "@/lib/missions";
 // Student-facing result. Only these fields ever leave the server: no tag,
 // no state row, no score (ADR 015 Decision 11).
 export type DrillAttemptResult =
-  | { correct: true; graduated: boolean; collectionCount: number }
-  | { correct: false; graduated: false; collectionCount: number; expected: string };
+  | { correct: true; graduated: boolean; collectionCount: number; learningCount: number }
+  | {
+      correct: false;
+      graduated: false;
+      collectionCount: number;
+      learningCount: number;
+      expected: string;
+    };
 
 /** True only on the attempt that moved the item into graduated. */
 export function graduatedThisAttempt(stored: DrillItemState): boolean {
@@ -56,11 +62,9 @@ export async function submitDrillAttempt(input: {
   }
 
   const mission = await getOrCreateActiveMission(client, userId);
-  if (!mission) {
-    throw new AppError("Ahora no tienes nada que practicar.", "NO_ACTIVE_MISSION", 409);
-  }
-
-  if (item.tagId !== mission.tagId) {
+  // Review drills stay answerable after the mission graduates. A card with no
+  // state still needs an active mission, same as before.
+  if (!mission || item.tagId !== mission.tagId) {
     const { data: existing, error: stateError } = await client
       .from("drill_item_state")
       .select("id")
@@ -72,7 +76,11 @@ export async function submitDrillAttempt(input: {
       throw new AppError("No pude leer la práctica.", "DRILL_STATE_READ_FAILED", 500);
     }
     if (!existing) {
-      throw new AppError("Esa práctica no es para hoy.", "DRILL_ITEM_NOT_IN_DECK", 403);
+      throw new AppError(
+        mission ? "Esa práctica no es para hoy." : "Ahora no tienes nada que practicar.",
+        mission ? "DRILL_ITEM_NOT_IN_DECK" : "NO_ACTIVE_MISSION",
+        mission ? 403 : 409,
+      );
     }
   }
 
@@ -82,10 +90,10 @@ export async function submitDrillAttempt(input: {
     { userId, itemId, correct },
     now,
   );
-  const collectionCount = await countCollection(client, userId);
+  const counts = await countCards(client, userId);
 
   if (!correct) {
-    return { correct: false, graduated: false, collectionCount, expected };
+    return { correct: false, graduated: false, ...counts, expected };
   }
-  return { correct: true, graduated: graduatedThisAttempt(stored), collectionCount };
+  return { correct: true, graduated: graduatedThisAttempt(stored), ...counts };
 }

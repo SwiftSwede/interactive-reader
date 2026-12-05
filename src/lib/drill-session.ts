@@ -20,6 +20,12 @@ export type SessionItem =
       repaso: boolean;
       text: string;
       options: string[] | null;
+      /** Flashcards grade on their own route. Drill items leave this unset. */
+      source?: "flashcard";
+      /** Spanish shown inside the blank (captured cards). */
+      hint?: string | null;
+      /** English words the answer must include (split phrasal verb object). */
+      object?: string;
     }
   | {
       id: string;

@@ -4,6 +4,7 @@ import BrowsingShell from "@/components/shell/BrowsingShell";
 import DrillSession from "@/components/drills/DrillSession";
 import { browsingClassroomLevel, requireBrowsingStudent } from "@/lib/browsing-auth";
 import { toDrillLevel } from "@/lib/drills";
+import { FLASHCARD_INVITATION, cardCountLine, hasNoCards } from "@/lib/flashcard-copy";
 import { loadStudentPractice, type StudentPractice } from "@/lib/student-drills";
 
 export const metadata = {
@@ -11,7 +12,8 @@ export const metadata = {
 };
 
 type LabState =
-  | { kind: "empty" }
+  | { kind: "empty"; collectionCount: number; learningCount: number }
+  | { kind: "preview" }
   | { kind: "error" }
   | { kind: "ready"; practice: StudentPractice };
 
@@ -21,14 +23,19 @@ async function loadLab(
   level: ReturnType<typeof browsingClassroomLevel>,
   preferReview: boolean
 ): Promise<LabState> {
-  if (!level) return { kind: "empty" };
   try {
     const practice = await loadStudentPractice(supabase, {
       userId,
-      level: toDrillLevel(level),
+      level: level ? toDrillLevel(level) : null,
       preferReview,
     });
-    if (practice.deck.length === 0) return { kind: "empty" };
+    if (practice.deck.length === 0) {
+      return {
+        kind: "empty",
+        collectionCount: practice.collectionCount,
+        learningCount: practice.learningCount,
+      };
+    }
     return { kind: "ready", practice };
   } catch (error) {
     console.error(
@@ -49,7 +56,7 @@ export default async function PracticaPage({
   const { repaso } = await searchParams;
   const preferReview = repaso === "1";
   const state: LabState = preview
-    ? { kind: "empty" }
+    ? { kind: "preview" }
     : await loadLab(
         supabase,
         user.id,
@@ -81,6 +88,7 @@ export default async function PracticaPage({
             sessionKind={state.practice.sessionKind}
             deck={state.practice.deck}
             initialCollectionCount={state.practice.collectionCount}
+            initialLearningCount={state.practice.learningCount}
           />
         ) : state.kind === "error" ? (
           <div className="mt-8">
@@ -94,10 +102,22 @@ export default async function PracticaPage({
               Reintentar
             </Link>
           </div>
-        ) : (
+        ) : state.kind === "empty" &&
+          hasNoCards(state.collectionCount, state.learningCount) ? (
           <p className="mt-8 text-body-main text-text-secondary">
-            Todavía no hay nada que practicar.
+            {FLASHCARD_INVITATION}
           </p>
+        ) : (
+          <div className="mt-8">
+            <p className="text-body-main text-text-secondary">
+              Todavía no hay nada que practicar.
+            </p>
+            {state.kind === "empty" ? (
+              <p className="mt-2 text-label-md text-text-secondary">
+                {cardCountLine(state.collectionCount, state.learningCount)}
+              </p>
+            ) : null}
+          </div>
         )}
       </section>
     </BrowsingShell>

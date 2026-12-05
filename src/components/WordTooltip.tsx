@@ -1,12 +1,26 @@
 "use client";
 
-import { useRef, useState, useEffect, memo } from "react";
-import { Pause, Play } from "lucide-react";
+import { useRef, useState, useEffect, useMemo, memo } from "react";
+import { Check, Pause, Play, Plus } from "lucide-react";
 import IpaText from "./IpaText";
 import WordHelpSheet from "./WordHelpSheet";
 import ActionButton from "./ActionButton";
+import MicroExplanation from "./MicroExplanation";
 import { wordFlagClassName } from "@/lib/word-flags";
+import type { CaptureCard } from "@/lib/flashcard-capture";
+import { FLASHCARD_PLUS_CALLOUT } from "@/lib/flashcard-copy";
 import type { WordFlagType } from "@/types";
+
+export type FlashcardCaptureResult =
+  | { ok: true; status: "added" | "exists" }
+  | { ok: false; error: string };
+
+export type FlashcardCaptureControl = {
+  preview: (word: WordData) => CaptureCard | null;
+  save: (word: WordData) => Promise<FlashcardCaptureResult>;
+};
+
+type CaptureStep = "idle" | "confirm" | "saving" | "added" | "exists" | "error";
 
 export type WordData = {
   id: string;
@@ -60,6 +74,10 @@ type WordTooltipProps = {
   onOpenNote?: () => void;
   onSaveNote?: (note: string) => void;
   markClass?: string;
+  capture?: FlashcardCaptureControl;
+  /** Saved earlier in this lesson. The plus stays gone and the status line stays. */
+  captured?: boolean;
+  onCaptured?: (wordId: string) => void;
 };
 
 function WordTooltip({
@@ -90,6 +108,9 @@ function WordTooltip({
   onOpenNote,
   onSaveNote,
   markClass,
+  capture,
+  captured = false,
+  onCaptured,
 }: WordTooltipProps) {
   const spanRef = useRef<HTMLSpanElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -100,6 +121,8 @@ function WordTooltip({
     "idle" | "pending" | "success"
   >("idle");
   const [audioError, setAudioError] = useState(false);
+  const [captureStep, setCaptureStep] = useState<CaptureStep>("idle");
+  const [captureError, setCaptureError] = useState("");
 
   useEffect(() => {
     if (noteRef.current && document.activeElement === noteRef.current) return;
@@ -110,12 +133,37 @@ function WordTooltip({
     if (!isActive) {
       setRequestState("idle");
       setAudioError(false);
+      setCaptureStep("idle");
+      setCaptureError("");
     }
   }, [isActive]);
 
   const displayTranslation = expression
     ? expression.spanish_translation
     : word.spanish_translation;
+  const capturePreview = useMemo(
+    () =>
+      isActive && capture && displayTranslation.trim()
+        ? capture.preview(word)
+        : null,
+    [isActive, capture, displayTranslation, word]
+  );
+
+  const handleCaptureSave = async () => {
+    if (!capture || captureStep === "saving") return;
+    setCaptureStep("saving");
+    setCaptureError("");
+    const result = await capture.save(word);
+    if (result.ok) {
+      setCaptureStep(result.status);
+      onCaptured?.(word.id);
+    } else {
+      setCaptureError(result.error);
+      setCaptureStep("error");
+    }
+  };
+  const saved =
+    captured || captureStep === "added" || captureStep === "exists";
   const displayPhonetic = word.phonetic_transcription;
   const sheetTitle = expression?.text || word.text;
   const showWordPronunciation = Boolean(
@@ -269,7 +317,80 @@ function WordTooltip({
                 )}
               </button>
             ) : null}
+            {capturePreview && !saved ? (
+              <button
+                className="word-tooltip-play-btn word-tooltip-capture-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCaptureStep((step) => (step === "idle" ? "confirm" : step));
+                }}
+                aria-label="Guardar como tarjeta"
+                aria-expanded={captureStep !== "idle"}
+                type="button"
+              >
+                <Plus size={20} strokeWidth={1.75} aria-hidden />
+              </button>
+            ) : null}
           </div>
+          {capturePreview && captureStep === "idle" && !saved ? (
+            <MicroExplanation
+              text={FLASHCARD_PLUS_CALLOUT}
+              dismissKey="flashcard-plus"
+            />
+          ) : null}
+          {capturePreview && (saved || captureStep !== "idle") ? (
+            <div className="word-capture">
+              <p className="word-capture-sentence" lang="en">
+                {capturePreview.before}
+                <strong className="word-capture-target">
+                  {capturePreview.target}
+                </strong>
+                {capturePreview.after}
+              </p>
+              {saved && captureStep !== "confirm" && captureStep !== "saving" && captureStep !== "error" ? (
+                <p className="word-capture-status" role="status">
+                  <Check size={16} strokeWidth={1.75} aria-hidden />
+                  {captureStep === "added"
+                    ? "Guardada en tus tarjetas."
+                    : "Ya está en tus tarjetas."}
+                </p>
+              ) : (
+                <>
+                  {captureStep === "error" ? (
+                    <p
+                      className="mt-2 text-label-sm text-text-secondary"
+                      role="alert"
+                    >
+                      {captureError}
+                    </p>
+                  ) : null}
+                  <div className="word-capture-actions">
+                    <button
+                      type="button"
+                      className="word-capture-cancel"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCaptureStep("idle");
+                        setCaptureError("");
+                      }}
+                    >
+                      Cancelar
+                    </button>
+                    <ActionButton
+                      state={captureStep === "saving" ? "pending" : "idle"}
+                      pendingLabel="Guardando..."
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void handleCaptureSave();
+                      }}
+                    >
+                      Guardar tarjeta
+                    </ActionButton>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : null}
           {audioError ? (
             <p className="mt-2 text-label-sm text-text-secondary" role="alert">
               No pude reproducir esa palabra. Toca play otra vez.

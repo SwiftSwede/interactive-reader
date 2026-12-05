@@ -12,7 +12,7 @@ let submitted: unknown[] = [];
 let outcome: () => Promise<unknown> = async () => ({
   correct: true,
   graduated: false,
-  collectionCount: 1,
+  collectionCount: 1, learningCount: 0,
 });
 
 function stub(relative: string, exports: Record<string, unknown>) {
@@ -42,7 +42,7 @@ afterEach(() => {
   user = null;
   role = "student";
   submitted = [];
-  outcome = async () => ({ correct: true, graduated: false, collectionCount: 1 });
+  outcome = async () => ({ correct: true, graduated: false, collectionCount: 1, learningCount: 0 });
 });
 
 const ITEM_ID = "11111111-1111-4111-8111-111111111111";
@@ -89,7 +89,7 @@ test("the session user id is used, never one from the body", async () => {
   assert.deepEqual(await response.json(), {
     correct: true,
     graduated: false,
-    collectionCount: 1,
+    collectionCount: 1, learningCount: 0,
   });
   assert.equal((submitted[0] as { userId: string }).userId, "student-1");
 });

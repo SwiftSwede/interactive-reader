@@ -5,6 +5,9 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/lib/auth-server";
 import { recordStoryActivityEvidence } from "@/lib/topic-evidence";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { AppError } from "@/lib/errors";
+import { captureFlashcard, type CaptureStatus } from "@/lib/flashcards";
 import {
   dictationNeedsMorePractice,
   scoreDictation,
@@ -288,6 +291,52 @@ export async function clearWordLookup(input: { wordId: string }): Promise<void> 
     }
   } catch (error) {
     console.error("clearWordLookup failed:", error);
+  }
+}
+
+// ── Flashcard capture (Slice 101) ──────────────────────────
+
+const CaptureFlashcardSchema = z.object({
+  wordId: z.string().uuid(),
+  storyId: z.string().uuid(),
+});
+
+export type CaptureFlashcardResult =
+  | { ok: true; status: CaptureStatus }
+  | { ok: false; error: string };
+
+export async function captureWordFlashcard(
+  input: z.input<typeof CaptureFlashcardSchema>
+): Promise<CaptureFlashcardResult> {
+  const parsed = CaptureFlashcardSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Pedido inválido." };
+
+  const learner = await currentLearner();
+  if (!learner) {
+    return { ok: false, error: "Entra con tu email para guardar tarjetas." };
+  }
+
+  try {
+    const status = await captureFlashcard({
+      client: learner.supabase,
+      adminClient: createAdminClient(),
+      userId: learner.userId,
+      wordId: parsed.data.wordId,
+      storyId: parsed.data.storyId,
+    });
+    revalidatePath("/tools");
+    revalidatePath("/tools/practica");
+    revalidatePath("/dashboard");
+    return { ok: true, status };
+  } catch (error) {
+    if (error instanceof AppError && error.statusCode < 500) {
+      return { ok: false, error: error.message };
+    }
+    console.error(
+      "captureWordFlashcard failed:",
+      error instanceof Error ? error.message : error
+    );
+    return { ok: false, error: "Algo salió mal. Intenta de nuevo." };
   }
 }
 
