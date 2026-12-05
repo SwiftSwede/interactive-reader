@@ -56,7 +56,7 @@ Review = the existing Drill Lab engine (SPACING 2d/7d/14d, 3 clean recalls to gr
 
 ## Out of scope (parked)
 
-- Anki media/images/audio faces, R2 upload, .apkg conversion.
+- Anki media/images/audio faces, R2 upload, .apkg conversion. (Ratified for that future slice: KEEP picture prompts, picture -> type the English word, no Spanish needed for that face; one-time compress-to-WebP pass then R2; Spanish only for the text fallback on abstract words. Do not build here.)
 - Student-customizable schedules (SM-2 or interval editing).
 - Deck-by-skill splitting, manual deck pickers.
 - Phrasal-verb list deck seeding (list exists; separate content slice after Kyle QA).
