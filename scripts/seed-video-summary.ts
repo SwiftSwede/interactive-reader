@@ -185,6 +185,36 @@ Osito dijo que no. Empezaron a apilar leña junto a la casa. Con la llegada de F
 
 Después de tomar su chocolate caliente, su madre acostó Osito. Apagó la vela. Afuera, soplaba el viento y llegó escarcha, anunciando el comienzo del invierno.`,
 },
+{
+slug: "mr-bean-christmas-turkey",
+title: "Mr. Bean: The Christmas Turkey",
+youtubeUrl: "https://www.youtube.com/watch?v=A0m_o2gxbsU",
+englishSummary: `Mr. Bean wakes up ecstatic that it's Christmas morning. He jumps up and down like a little boy. He immediately goes to his fireplace and grabs his teddy bear's stocking. Santa has brought him a new eye. He can see 180 degrees again.
+
+Mr Bean then takes his stocking down. He touches in order to guess what is inside. He pulls out a sock. He now has a matching pair of red socks he can wear on Christmas. He puts them on and then goes to the mouse hole to see what the mouse got in its stocking. A piece of cheese for the mousetrap.
+
+Fast forward a few hours, Teddy is watching Christmas shows on TV while Mr Bean is setting the table. Mr Bean sees the time and realizes he needs to get the turkey cooking. He goes to the kitchen and turns on the oven. His stuffing is already prepared and he begins stuffing the turkey.
+
+After shoving a few handfuls of stuffing in, he realizes his watch has come off inside of the turkey. He unstuffs it to see if he can find it with no luck. He grabs a flashlight and peers inside but still can't see it. He decides to stick his head inside for a better look and gets it stuck. Bad timing because at that moment his girlfriend arrives at the door.
+
+Mr Bean blindly and clumsily makes his way to the door while his girlfriend grows impatient waiting. She rings the buzzer many times and asks him if he's alright when she hears a commotion inside. He reassures her that everything is fine.
+
+He finally opens the door with a towel over his head to hide the turkey on it. He claims he was in the shower. His girlfriend enters, hangs up the mistletoe and looks impressed with the decorations. Mr Bean offers her a cup of tea which she joyfully accepts. She then asks him if he's got the turkey on or not.`,
+// Kyle's edited, English-structured Spanish translation.
+// Some phrasing is deliberately non-idiomatic to mirror English syntax
+// (the "English-structured Spanish" technique) — do NOT "fix" it.
+spanishSummary: `El Sr. Bean se despierta eufórico porque es Navidad. Salta de alegría como un niño pequeño. Inmediatamente va a la chimenea y agarra el calcetín de su osito de peluche. Papá Noel le ha traído un ojo nuevo. Ahora puede ver 180 grados otra vez.
+
+El Sr. Bean baja el calcetín. Lo toca para adivinar qué hay dentro. Saca un calcetín. Ahora tiene un par de calcetines rojos a juego que podrá usar en Navidad. Se los pone y luego va al agujero del ratón para ver qué encuentra en su calcetín. Un trozo de queso para la ratonera.
+
+Unas horas después, Teddy está viendo programas navideños en la televisión mientras el Sr. Bean pone la mesa. El Sr. Bean mira la hora y se da cuenta de que tiene que poner a cocinar el pavo. Va a la cocina y enciende el horno. El relleno ya está preparado y comienza a rellenar el pavo.
+
+Después de meterle unos puñados de relleno, se da cuenta de que su reloj se ha salido dentro del pavo. Lo vacía para ver si lo encuentra, pero no tiene suerte. Coge una linterna y mira dentro, pero sigue sin verlo. Decide meter su cabeza para ver mejor y se le queda atascada. ¡Qué mala suerte! Justo en ese momento llega su novia a la puerta.
+
+El Sr. Bean, torpe y a ciegas, se dirige a la puerta mientras su novia se impacienta. Toca el timbre varias veces y le pregunta si está bien cuando oye un alboroto dentro. Él la tranquiliza diciéndole que todo está bien.
+
+Finalmente abre la puerta con una toalla sobre la cabeza para ocultar el pavo. Dice que estaba en la ducha. Su novia entra, cuelga el muérdago y se muestra impresionada con la decoración. El Sr. Bean le ofrece una taza de té, que ella acepta encantada. Luego le pregunta si cocina el pavo o no.`,
+},
 ];
 
 
