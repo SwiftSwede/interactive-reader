@@ -9,10 +9,15 @@ import {
   mapPresentationPromptRow,
   parsePresentationSegments,
   parsePresentationStep,
+  presentationChoiceCorrect,
+  presentationOptionLetter,
   presentationStepList,
+  presentationTfLabel,
   remotePresentationStep,
   removePresentationVocabItem,
+  resolvePresentationStep,
   segmentCycleIndex,
+  serializePresentationSegments,
   stripPresentationText,
   upsertClassAnswer,
 } from "./presentation";
@@ -189,6 +194,130 @@ describe("presentation steps", () => {
     assert.equal(classAnswerForQuestion(updated, 1, 1)?.ready, true);
     assert.equal(classAnswerForQuestion(updated, 1, 2)?.ready, true);
     assert.equal(classAnswerForQuestion(updated, 2, 1), null);
+  });
+
+  it("keeps an old open question identical aside from the open type", () => {
+    const question = prompt.segments[0].comprehensionQuestions[0];
+    assert.equal(question.type, "open");
+    assert.equal(question.question, "How tall?");
+    assert.equal(question.answer, "37 meters");
+    assert.equal(question.options, undefined);
+    const saved = serializePresentationSegments(prompt.segments) as Array<{
+      comprehension_questions: Record<string, unknown>[];
+    }>;
+    assert.deepEqual(saved[0].comprehension_questions[0], {
+      id: 1,
+      question: "How tall?",
+      answer: "37 meters",
+    });
+  });
+});
+
+describe("presentation closed questions", () => {
+  const prompt = mapPresentationPromptRow({
+    id: "p2",
+    title: "History of Christmas",
+    level: "intermediate",
+    theme: "History of Christmas",
+    warmup_question: null,
+    created_at: "2026-12-08T00:00:00Z",
+    segments: [
+      {
+        id: 1,
+        youtube_url: "https://www.youtube.com/watch?v=4wmp0HPCOxk",
+        title: "Part 1",
+        vocabulary: [{ english: "Log", spanish: "leña" }],
+        comprehension_questions: [
+          {
+            id: 1,
+            type: "mc",
+            question: "Where was Jul?",
+            options: ["Norse regions", "Hispanic regions"],
+            correct_option: 0,
+          },
+          {
+            id: 2,
+            type: "mc",
+            question: "Broken",
+            options: ["Only one"],
+            correct_option: 0,
+            answer: "Only one",
+          },
+          {
+            id: 3,
+            type: "tf",
+            question: "Mistletoe is a parasitic plant.",
+            answer: "true",
+          },
+          {
+            id: 4,
+            type: "tf",
+            question: "Missing verdict",
+            answer: "maybe",
+          },
+        ],
+      },
+    ],
+  });
+
+  it("derives the mc answer and letters the options", () => {
+    const question = prompt.segments[0].comprehensionQuestions[0];
+    assert.equal(question.type, "mc");
+    assert.equal(question.answer, "Norse regions");
+    assert.equal(question.correctOption, 0);
+    assert.equal(presentationOptionLetter(0), "A)");
+    assert.equal(presentationOptionLetter(2), "C)");
+    assert.equal(presentationChoiceCorrect(question, "norse regions"), true);
+    assert.equal(presentationChoiceCorrect(question, "Hispanic regions"), false);
+  });
+
+  it("drops a malformed mc row and normalizes a tf verdict", () => {
+    const questions = prompt.segments[0].comprehensionQuestions;
+    assert.deepEqual(
+      questions.map((item) => item.id),
+      [1, 3]
+    );
+    assert.equal(questions[1].answer, "True");
+    assert.equal(presentationTfLabel("True"), "True");
+    assert.equal(presentationTfLabel("False"), "False");
+    assert.equal(presentationChoiceCorrect(questions[1], "True"), true);
+    assert.equal(presentationChoiceCorrect(questions[1], "False"), false);
+  });
+
+  it("writes mc and tf fields back without a score", () => {
+    const saved = serializePresentationSegments(prompt.segments) as Array<{
+      comprehension_questions: Record<string, unknown>[];
+    }>;
+    assert.deepEqual(saved[0].comprehension_questions, [
+      {
+        id: 1,
+        question: "Where was Jul?",
+        answer: "Norse regions",
+        type: "mc",
+        options: ["Norse regions", "Hispanic regions"],
+        correct_option: 0,
+      },
+      {
+        id: 3,
+        question: "Mistletoe is a parasitic plant.",
+        answer: "True",
+        type: "tf",
+      },
+    ]);
+    const blob = JSON.stringify(saved);
+    assert.equal(blob.includes("score"), false);
+    assert.equal(blob.includes("%"), false);
+  });
+
+  it("skips the question preview when every question is multiple choice or true/false", () => {
+    const steps = presentationStepList(prompt).map(encodePresentationStep);
+    assert.deepEqual(steps, ["1:vocab", "1:video", "1:answers", "done"]);
+    assert.equal(
+      encodePresentationStep(
+        resolvePresentationStep({ kind: "questions", segmentId: 1 }, prompt)
+      ),
+      "1:video"
+    );
   });
 });
 

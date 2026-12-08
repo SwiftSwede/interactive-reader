@@ -38,6 +38,9 @@ type QuestionSeed = {
   id: number;
   question: string;
   answer: string;
+  type?: "open" | "mc" | "tf";
+  options?: string[];
+  correct_option?: number;
 };
 
 type SegmentSeed = {
@@ -62,6 +65,31 @@ function vocab(english: string, spanish: string, example?: string): VocabSeed {
     english,
     spanish,
     example_sentence: example ?? null,
+  };
+}
+
+function mc(
+  id: number,
+  question: string,
+  options: string[],
+  correctOption: number
+): QuestionSeed {
+  return {
+    id,
+    question,
+    answer: options[correctOption],
+    type: "mc",
+    options,
+    correct_option: correctOption,
+  };
+}
+
+function tf(id: number, question: string, verdict: boolean): QuestionSeed {
+  return {
+    id,
+    question,
+    answer: verdict ? "True" : "False",
+    type: "tf",
   };
 }
 
@@ -417,6 +445,201 @@ const PRESENTATIONS: PresentationSeed[] = [
             question:
               "What's the best mode of transport for a tourist in Paris?",
             answer: "Your feet",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "history-of-christmas",
+    title: "History of Christmas",
+    level: "intermediate",
+    theme: "History of Christmas",
+    warmup_question: null,
+    segments: [
+      {
+        id: 1,
+        youtube_url: "https://www.youtube.com/watch?v=4wmp0HPCOxk",
+        title: "Part 1 (History of Christmas)",
+        vocabulary: [
+          vocab("Log", "leña"),
+          vocab("Norse", "Nordic"),
+          vocab("Feast", "banquete"),
+          vocab("To outlaw", "prohibir"),
+          vocab("Good-natured", "bondadoso"),
+          vocab("To settle the matter", "arreglar el asunto"),
+          vocab("Reindeer", "reno"),
+        ],
+        comprehension_questions: [
+          mc(
+            1,
+            "In which part of the world was the winter celebration known as Jul?",
+            [
+              "Norse regions",
+              "Hispanic regions",
+              "Muslim regions",
+              "Slavic regions",
+            ],
+            0
+          ),
+          // Distractors below are AI-drafted. The correct slot matches the deck.
+          // Fix the other options in /teacher/content.
+          mc(
+            2,
+            "What day is the winter solstice in the north?",
+            ["December 1st", "December 15th", "December 21st", "December 25th"],
+            2
+          ),
+          mc(
+            3,
+            "Who celebrated Saturnalia?",
+            ["The Norse", "The Egyptians", "The Greeks", "The Romans"],
+            3
+          ),
+          mc(
+            4,
+            "For Ancient Romans, December 25th was the birthday of…",
+            ["Jupiter", "Saturn", "Mithra", "Sol"],
+            2
+          ),
+          mc(
+            5,
+            "Saint Nicholas was originally from…",
+            ["Turkey", "Greece", "Italy", "Germany"],
+            0
+          ),
+          mc(
+            6,
+            "Modern-day Santa Claus was created in…",
+            ["The Netherlands", "England", "The USA", "Germany"],
+            2
+          ),
+        ],
+      },
+      {
+        id: 2,
+        youtube_url: "https://www.youtube.com/watch?v=wS1Uck8P-_A",
+        title: "Part 2 (Origins of Santa Claus)",
+        vocabulary: [
+          vocab("Bishop", "obispo"),
+          vocab("Altogether", "por completo"),
+          vocab("Jolly", "alegre"),
+          vocab("Impervious", "impermeable"),
+          vocab("Sack", "saco"),
+        ],
+        comprehension_questions: [
+          {
+            id: 1,
+            question: "Who was the original Saint Nicholas?",
+            answer: "A 4th-century bishop of Myra, in modern-day Turkey.",
+          },
+          {
+            id: 2,
+            question: "Which religious sect didn't like Christmas?",
+            answer: "The Puritans.",
+          },
+          {
+            id: 3,
+            question: "Which immigrants brought their Christmas gift-giver to the USA?",
+            answer: "The Dutch (Sinterklaas).",
+          },
+          {
+            id: 4,
+            question: "In what century did Santa Claus become adopted by all Americans?",
+            answer: "The 19th century.",
+          },
+        ],
+      },
+      {
+        id: 3,
+        youtube_url: "https://www.youtube.com/watch?v=rCIK8bG8kv0",
+        title: "Part 3 (Mistletoe)",
+        vocabulary: [
+          vocab("Sticky", "pegajoso"),
+          vocab("Berries", "frutos/bayas"),
+          vocab("Branch", "rama"),
+          vocab("Affection", "afecto"),
+          vocab("To refuse", "negar/rechazar"),
+          vocab("To come across", "encontrarse"),
+        ],
+        comprehension_questions: [
+          tf(1, "Mistletoe is a parasitic plant.", true),
+          tf(2, "Mistletoe grows on the ground.", false),
+          // Check against the video: the myth uses Loki, not Thor.
+          tf(3, "The Norse god Thor used mistletoe to kill another god.", false),
+          // Check against the video: Frigg's decree.
+          tf(4, "Kissing under the mistletoe was a way to show appreciation to a Norse god.", true),
+          // Check against the video: folklore says bad luck, not a proposal.
+          tf(
+            5,
+            "If a woman refused to kiss a man while under the mistletoe, she would receive a marriage proposal in the next year.",
+            false
+          ),
+          tf(6, "People kissed under the mistletoe until all the berries were gone.", true),
+          tf(7, "Mistletoe berries are safe to eat.", false),
+        ],
+      },
+      {
+        id: 4,
+        youtube_url: "https://www.youtube.com/watch?v=2AbPq08JwHQ",
+        title: "Part 4 (Candy Cane)",
+        vocabulary: [
+          vocab("Ingenious", "ingenioso"),
+          vocab("Crook", "cayado"),
+          vocab("Cooling", "enfriamiento"),
+          vocab(
+            "To whittle (down)",
+            "reducir algo físico gradualmente (desgastar/tallar)"
+          ),
+          vocab("To feed", "introducir/alimentar"),
+        ],
+        comprehension_questions: [
+          {
+            id: 1,
+            question: "Why did the choir master in Germany invent the candy cane?",
+            answer:
+              "To keep children quiet during the long Christmas nativity service.",
+          },
+          {
+            id: 2,
+            question:
+              "What two things did American confectioners add to the traditional European candy cane?",
+            answer: "The red stripes and the peppermint flavor.",
+          },
+          {
+            id: 3,
+            question: "What are the two base ingredients of modern candy canes?",
+            answer: "Sugar and corn syrup.",
+          },
+          {
+            id: 4,
+            question: "How long does the factory make candy canes for?",
+            // Check against the video.
+            answer: "Only a few months before Christmas / the Christmas season.",
+          },
+        ],
+      },
+      {
+        id: 5,
+        youtube_url: "https://www.youtube.com/watch?v=ukB6v94vyKc",
+        title: "Part 5 (Eggnog)",
+        vocabulary: [
+          vocab("Custard", "lactoso"),
+          vocab("To thicken", "espesar"),
+          vocab("Yolks", "yemas"),
+          vocab("To whip", "batir fuerte"),
+          vocab("To whisk", "batir suave"),
+          vocab("To stir", "batir muy suavemente con cuchara o tenedor (agitar)"),
+          vocab("Temp", "temperature"),
+          vocab("To coat", "cubrir algo con un líquido o un polvo"),
+          vocab("Heaping", "colmada"),
+          vocab("To keep", "mantenerse fresco"),
+        ],
+        comprehension_questions: [
+          {
+            id: 1,
+            question: "What are the ingredients in traditional eggnog?",
+            answer: "Eggs, milk or cream, sugar, nutmeg, and often rum or whiskey.",
           },
         ],
       },

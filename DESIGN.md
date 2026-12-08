@@ -1090,7 +1090,7 @@ Classroom only. `session_type = "presentation"`. Catalog lives in `presentation_
 
 **Header zone:**
 - Main header: lesson type "Presentación", presentation title, CEFR, Progreso / Inicio (teacher: Inicio only)
-- Subheader: warmup has no part row and no dots. Inside a segment, a part switcher (`Part 1 | Part 2 | Part 3`, or `Video 1` if untitled) in `label-md` above the 4 progress dots (Vocabulario, Preguntas, Video, Respuestas). Same dot widget as stories. No "Paso N de N" text.
+- Subheader: warmup has no part row and no dots. Inside a segment, a part switcher in `label-md` above the progress dots. The label is the segment title, like `Part 1 (History of Christmas)`. Wrapped rows sit 4px apart (`gap-y-1`) on the 20px label line. Same dot widget as stories. Open-question parts have 4 dots (Vocabulario, Preguntas, Video, Respuestas). A part whose questions are all multiple choice or true/false skips Preguntas, so it has 3 dots. No "Paso N de N" text.
 - Current part uses `text-text-primary`. Other parts are muted during live class for students (visible, not tappable). Teacher, post-class review, and later consumer self-study can tap a part. A tap keeps the same inner step (Video stays Video).
 
 **Before class (students):** title plus warmup text if present. Message that class has not started. Vocab, questions, and video stay closed. Teacher is not locked and can walk the full lesson to prep.
@@ -1099,11 +1099,11 @@ Classroom only. `session_type = "presentation"`. Catalog lives in `presentation_
 - Warmup: English discussion prompt in a white card (`story-body` Lora). No input. Teacher-only "Empezar".
 - Vocabulario / Preguntas / Video / Respuestas: `StepInstructions` from `PRESENTATION_COPY` at the top of the panel, then a `MicroExplanation` why card for first-time students (not teachers; Video has no why). Live Respuestas uses `instructionsLive`; review uses `instructions`.
 - Vocabulario: vertical list of cards (white, `--paper-line` border, 16px radius, 16px padding). English in Lora (`story-body`). Spanish in Roboto Flex (`label-md`, `--text-secondary`). Catalog example sentence in italic muted text. Session example note underneath when present. Teacher can edit Spanish (catalog) and add/edit a session-only example note from a small lightbox (`teaching-note-modal`). Teacher can add a word (Agregar palabra) or remove one (Quitar de la lista). New words land in A-Z order. Adds and removes write the catalog and show up on student phones.
-- Preguntas: numbered list of information questions. No inputs. Students see what to listen for.
+- Preguntas: numbered list. Open questions are text only. Multiple choice shows lettered options (`A)`). True or false shows "True or false". No inputs on this step. This step is omitted when every question in the part is multiple choice or true/false.
 - Video: 16:9 `ClassroomYoutubePlayer` (rounded 16px, paper-line border). Same live lock / review solo rules as Traducción. Overlay "Toca el video para oír" until the first tap.
-- Respuestas, live teacher: textarea plus Listo (`rounded-card`, 16px). After Listo, the button becomes a moss Check (44px). The typed text is the class answer.
-- Respuestas, live student: no input. Waiting copy until the teacher taps Listo, then the answer appears in a `--surface-hover` box.
-- Respuestas, after class: student textarea + "Ver respuesta" (catalog answer). Same cards as story comprehension.
+- Respuestas, live teacher: open questions stay a textarea plus Listo. Multiple choice and true/false are one-tap options (44px, `A)` letters, `True` / `False`). Listo publishes the choice. After Listo, the correct option gets a moss border and "Respuesta correcta". A wrong tap gets a clay border. No score.
+- Respuestas, live student: open questions stay closed until Listo. Multiple choice and true/false can be tapped. After Listo, the same correct and wrong marks appear. No score.
+- Respuestas, after class: open questions stay a textarea plus "Ver respuesta". Closed questions use the same option buttons, then Ver respuesta shows the marks.
 - Done: centered message "Eso es todo. Vuelve a este link después de clase para repasar."
 
 **Bottom navigation:**

@@ -406,10 +406,15 @@ export type PresentationVocabItem = {
   exampleSentence: string | null;
 };
 
+export type PresentationQuestionType = "open" | "mc" | "tf";
+
 export type PresentationQuestion = {
   id: number;
   question: string;
   answer: string;
+  type: PresentationQuestionType;
+  options?: string[];
+  correctOption?: number;
 };
 
 export type PresentationSegment = {

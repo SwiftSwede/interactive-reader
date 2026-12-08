@@ -38,6 +38,7 @@ import {
 } from "@/lib/conversation";
 import {
   mapPresentationPromptRow,
+  presentationQuestionForSave,
   serializePresentationSegments,
   type PresentationPromptRow,
 } from "@/lib/presentation";
@@ -1291,13 +1292,12 @@ export async function savePresentationPrompt(
     if (!parsed.ok || !parsed.value) {
       return fail(`Segmento ${index + 1}: pega un link de YouTube.`);
     }
-    if (
-      segment.comprehensionQuestions.some(
-        (q) => !q.question.trim() || !q.answer.trim()
-      )
-    ) {
+    const questions = segment.comprehensionQuestions.map((question) =>
+      presentationQuestionForSave(question)
+    );
+    if (questions.some((question) => !question)) {
       return fail(
-        `Segmento ${index + 1}: cada pregunta necesita pregunta y respuesta.`
+        `Segmento ${index + 1}: cada pregunta necesita pregunta y respuesta. Opción múltiple necesita de 2 a 6 opciones y una correcta.`
       );
     }
     normalized.push({
@@ -1306,8 +1306,8 @@ export async function savePresentationPrompt(
       vocabulary: segment.vocabulary.filter(
         (item) => item.english.trim() && item.spanish.trim()
       ),
-      comprehensionQuestions: segment.comprehensionQuestions.filter(
-        (item) => item.question.trim() && item.answer.trim()
+      comprehensionQuestions: questions.filter(
+        (item): item is NonNullable<typeof item> => item !== null
       ),
     });
   }

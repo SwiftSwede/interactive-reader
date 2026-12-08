@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import type { PresentationQuestion, PresentationSegment, PresentationVocabItem } from "@/types";
+import { useId, useState } from "react";
+import type { PresentationQuestion, PresentationQuestionType, PresentationSegment, PresentationVocabItem } from "@/types";
 import { nextStableId, type PresentationForEdit } from "@/lib/content-editor";
 import {
   AddButton,
@@ -209,6 +209,7 @@ export default function PresentationEditor({
                     ),
                     question: "",
                     answer: "",
+                    type: "open",
                   },
                 ],
               })
@@ -328,6 +329,7 @@ function QuestionRow({
   onMove: (direction: -1 | 1) => void;
   onDelete: () => void;
 }) {
+  const radioName = useId();
   return (
     <div className="rounded-card border border-paper-line p-4">
       <div className="mb-3 flex items-center justify-between">
@@ -347,12 +349,153 @@ function QuestionRow({
         value={item.question}
         onChange={(event) => onChange({ ...item, question: event.target.value })}
       />
-      <input
-        className={`${fieldClass} mt-3`}
-        placeholder="Respuesta"
-        value={item.answer}
-        onChange={(event) => onChange({ ...item, answer: event.target.value })}
-      />
+      <label className="mt-3 block">
+        <span className="mb-1 block text-label-sm text-text-secondary">Tipo</span>
+        <select
+          className={fieldClass}
+          value={item.type}
+          onChange={(event) => onChange(questionWithType(item, event.target.value))}
+        >
+          <option value="open">Abierta</option>
+          <option value="mc">Opción múltiple</option>
+          <option value="tf">Verdadero o falso</option>
+        </select>
+      </label>
+      {item.type === "mc" ? (
+        <div className="mt-3 space-y-2">
+          {(item.options ?? []).map((option, optionIndex) => (
+            <div key={optionIndex} className="flex items-center gap-2">
+              <input
+                type="radio"
+                name={radioName}
+                className="h-5 w-5"
+                checked={item.correctOption === optionIndex}
+                onChange={() =>
+                  onChange({
+                    ...item,
+                    correctOption: optionIndex,
+                    answer: option,
+                  })
+                }
+                aria-label={`Correcta ${String.fromCharCode(65 + optionIndex)}`}
+              />
+              <input
+                className={fieldClass}
+                value={option}
+                placeholder={`${String.fromCharCode(65 + optionIndex)})`}
+                onChange={(event) => {
+                  const options = [...(item.options ?? [])];
+                  options[optionIndex] = event.target.value;
+                  onChange({
+                    ...item,
+                    options,
+                    answer:
+                      item.correctOption === optionIndex
+                        ? event.target.value
+                        : item.answer,
+                  });
+                }}
+              />
+            </div>
+          ))}
+          <div className="flex gap-2">
+            {(item.options ?? []).length < 6 ? (
+              <button
+                type="button"
+                className="h-11 rounded-card border border-paper-line px-3 text-label-md text-text-secondary"
+                onClick={() =>
+                  onChange({
+                    ...item,
+                    options: [...(item.options ?? []), ""],
+                  })
+                }
+              >
+                + Opción
+              </button>
+            ) : null}
+            {(item.options ?? []).length > 2 ? (
+              <button
+                type="button"
+                className="h-11 rounded-card border border-paper-line px-3 text-label-md text-text-secondary"
+                onClick={() => {
+                  const options = (item.options ?? []).slice(0, -1);
+                  const correctOption = Math.min(
+                    item.correctOption ?? 0,
+                    options.length - 1
+                  );
+                  onChange({
+                    ...item,
+                    options,
+                    correctOption,
+                    answer: options[correctOption] ?? "",
+                  });
+                }}
+              >
+                Quitar opción
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {item.type === "tf" ? (
+        <div className="mt-3 flex gap-2">
+          {(
+            [
+              ["True", "True"],
+              ["False", "False"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={`h-11 flex-1 rounded-card border text-label-md ${
+                item.answer === value
+                  ? "border-accent bg-accent-soft text-text-primary"
+                  : "border-paper-line text-text-secondary"
+              }`}
+              onClick={() => onChange({ ...item, answer: value })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {item.type === "open" ? (
+        <input
+          className={`${fieldClass} mt-3`}
+          placeholder="Respuesta"
+          value={item.answer}
+          onChange={(event) => onChange({ ...item, answer: event.target.value })}
+        />
+      ) : null}
     </div>
   );
+}
+
+function questionWithType(
+  item: PresentationQuestion,
+  raw: string
+): PresentationQuestion {
+  const type: PresentationQuestionType =
+    raw === "mc" || raw === "tf" ? raw : "open";
+  if (type === "mc") {
+    const options =
+      item.options && item.options.length >= 2 ? item.options : ["", ""];
+    const correctOption =
+      item.correctOption != null && item.correctOption < options.length
+        ? item.correctOption
+        : 0;
+    return {
+      ...item,
+      type,
+      options,
+      correctOption,
+      answer: options[correctOption] ?? "",
+    };
+  }
+  if (type === "tf") {
+    const answer = item.answer === "False" ? "False" : "True";
+    return { id: item.id, question: item.question, answer, type: "tf" };
+  }
+  return { id: item.id, question: item.question, answer: item.answer, type: "open" };
 }

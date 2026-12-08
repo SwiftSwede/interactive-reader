@@ -20,12 +20,16 @@ import {
   parsePresentationSegments,
   parsePresentationStep,
   presentationAnswerChannelName,
+  presentationChoiceCorrect,
+  presentationOptionLetter,
   presentationStepChannelName,
   presentationStepLabel,
+  presentationTfVerdict,
   PRESENTATION_ANSWER_EVENT,
   PRESENTATION_STEP_EVENT,
   remotePresentationStep,
-  segmentCycleIndex,
+  resolvePresentationStep,
+  segmentCycleKinds,
   upsertClassAnswer,
   vocabNoteKey,
   type PresentationClassAnswer,
@@ -45,6 +49,7 @@ import {
 import type {
   CourseLevel,
   PresentationPrompt,
+  PresentationQuestion,
   PresentationResponse,
   PresentationSegment,
   PresentationVocabItem,
@@ -53,17 +58,12 @@ import type {
 import type { LessonViewToggle } from "@/lib/student-preview";
 import {
   PRESENTATION_COPY,
-  PRESENTATION_CYCLE_STEPS,
   stepCopyForMode,
   type PresentationCycleStepId,
 } from "@/lib/lesson-copy";
 import StepInstructions from "@/components/lesson/StepInstructions";
 import MicroExplanation from "@/components/MicroExplanation";
 
-const CYCLE_LABELS = PRESENTATION_CYCLE_STEPS.map(
-  (id) => PRESENTATION_COPY[id].title,
-);
-const CYCLE_KINDS = ["vocab", "questions", "video", "answers"] as const;
 const SAVE_DEBOUNCE_MS = 600;
 
 export default function PresentationPlayer({
@@ -391,9 +391,10 @@ export default function PresentationPlayer({
 
   const goTo = useCallback(
     (next: PresentationStep) => {
-      setStep(next);
+      const resolved = resolvePresentationStep(next, prompt);
+      setStep(resolved);
       if (!writeStepRef.current) return;
-      const encoded = encodePresentationStep(next);
+      const encoded = encodePresentationStep(resolved);
       void stepChannelRef.current?.send({
         type: "broadcast",
         event: PRESENTATION_STEP_EVENT,
@@ -404,7 +405,7 @@ export default function PresentationPlayer({
         step: encoded,
       });
     },
-    [sessionId]
+    [prompt, sessionId]
   );
 
   const prev = adjacentPresentationStep(step, prompt, -1);
@@ -413,7 +414,10 @@ export default function PresentationPlayer({
     step.kind === "warmup" || step.kind === "done"
       ? null
       : prompt.segments.find((row) => row.id === step.segmentId) ?? null;
-  const cycleIndex = segmentCycleIndex(step);
+  const cycleKinds = segment ? segmentCycleKinds(segment) : [];
+  const cycleIndex = cycleKinds.indexOf(
+    step.kind === "warmup" || step.kind === "done" ? "vocab" : step.kind
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -472,7 +476,7 @@ export default function PresentationPlayer({
         {step.kind !== "warmup" && step.kind !== "done" && segment ? (
           <div className="mx-auto max-w-2xl px-2 pb-2">
             <nav
-              className="flex flex-wrap items-center justify-center px-1"
+              className="flex flex-wrap items-center justify-center gap-y-1 px-1"
               aria-label="Videos"
             >
               {prompt.segments.map((row, index) => {
@@ -483,7 +487,7 @@ export default function PresentationPlayer({
                   : showNav
                     ? "text-text-secondary"
                     : "text-text-muted";
-                const itemClass = `inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-label-md ${tone}`;
+                const itemClass = `inline-flex items-center justify-center px-2 text-label-md leading-5 ${tone}`;
                 return (
                   <span key={row.id} className="contents">
                     {index > 0 ? (
@@ -519,8 +523,10 @@ export default function PresentationPlayer({
               })}
             </nav>
             <nav className="step-progress" aria-label="Pasos del video">
-              {CYCLE_LABELS.map((label, index) => (
-                <div key={label} className="contents">
+              {cycleKinds.map((kind, index) => {
+                const label = presentationStepLabel({ kind, segmentId: segment.id });
+                return (
+                <div key={kind} className="contents">
                   {index > 0 && (
                     <div
                       className={`step-progress-line${
@@ -537,8 +543,7 @@ export default function PresentationPlayer({
                     disabled={!showNav}
                     onClick={() => {
                       if (!showNav || !segment) return;
-                      const kinds = CYCLE_KINDS;
-                      goTo({ kind: kinds[index], segmentId: segment.id });
+                      goTo({ kind, segmentId: segment.id });
                     }}
                   >
                     <span
@@ -556,7 +561,8 @@ export default function PresentationPlayer({
                     </span>
                   </button>
                 </div>
-              ))}
+                );
+              })}
             </nav>
           </div>
         ) : null}
@@ -1075,9 +1081,28 @@ function QuestionsPreview({ segment }: { segment: PresentationSegment }) {
         {segment.comprehensionQuestions.map((question) => (
           <li
             key={question.id}
-            className="rounded-card border border-paper-line bg-surface p-4 font-heading text-story-body text-text-primary"
+            className="rounded-card border border-paper-line bg-surface p-4"
           >
-            {question.question}
+            <p className="font-heading text-story-body text-text-primary">
+              {question.question}
+            </p>
+            {question.type === "mc" && question.options ? (
+              <ul className="mt-3 space-y-2">
+                {question.options.map((option, optionIndex) => (
+                  <li
+                    key={option}
+                    className="text-body-main text-text-secondary"
+                  >
+                    {presentationOptionLetter(optionIndex)} {option}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {question.type === "tf" ? (
+              <p className="mt-3 text-body-main text-text-secondary">
+                True or false
+              </p>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -1193,6 +1218,10 @@ function AnswersStep({
       const next = { ...prev };
       for (const row of classAnswers) {
         if (row.segmentId !== segment.id || !row.text) continue;
+        const question = segment.comprehensionQuestions.find(
+          (item) => item.id === row.questionId
+        );
+        if (question && question.type !== "open") continue;
         next[row.questionId] = row.text;
       }
       return next;
@@ -1259,13 +1288,45 @@ function AnswersStep({
     }, SAVE_DEBOUNCE_MS);
   }
 
+  function selectChoice(questionId: number, text: string) {
+    setAnswers((prev) => ({ ...prev, [questionId]: text }));
+    if (saveTimers.current[questionId]) {
+      window.clearTimeout(saveTimers.current[questionId]);
+    }
+    if (isTeacher) {
+      const ready = readyIds.has(questionId);
+      const next = {
+        segmentId: segment.id,
+        questionId,
+        text,
+        ready,
+      };
+      if (ready) publishClassAnswer(next);
+      void savePresentationClassAnswer({
+        sessionId,
+        segmentId: segment.id,
+        questionId,
+        responseText: text,
+        ready,
+      });
+      return;
+    }
+    if (!saveResponses) return;
+    void savePresentationResponse({
+      sessionId,
+      segmentId: segment.id,
+      questionId,
+      responseText: text,
+    });
+  }
+
   const liveFollow = !isTeacher && !reviewMode;
 
   return (
     <section>
       {isTeacher ? (
         <p className="mb-4 text-label-md text-text-secondary">
-          Escribe la respuesta y toca Listo. Sale en el teléfono de ellos.
+          Marca o escribe la respuesta y toca Listo. Sale en el teléfono de ellos.
         </p>
       ) : null}
       {error ? <p className="mb-3 text-sm text-error">{error}</p> : null}
@@ -1276,6 +1337,13 @@ function AnswersStep({
           const liveText =
             classAnswerForQuestion(classAnswers, segment.id, question.id)?.text ??
             "";
+          const chosen = answers[question.id] ?? "";
+          const showVerdict = isTeacher
+            ? isReady
+            : liveFollow
+              ? isReady
+              : isRevealed;
+          const closedChoice = question.type === "mc" || question.type === "tf";
           return (
             <div
               key={question.id}
@@ -1284,7 +1352,15 @@ function AnswersStep({
               <p className="mb-3 font-heading text-story-body text-text-primary">
                 {index + 1}. {question.question}
               </p>
-              {liveFollow ? (
+              {closedChoice ? (
+                <ChoiceList
+                  question={question}
+                  selected={chosen}
+                  showVerdict={showVerdict}
+                  disabled={showVerdict || (liveFollow && question.type === "open")}
+                  onSelect={(text) => selectChoice(question.id, text)}
+                />
+              ) : liveFollow ? (
                 isReady && liveText ? (
                   <p className="rounded-card bg-surface-hover px-3 py-2 text-body-main text-text-primary">
                     {liveText}
@@ -1357,8 +1433,7 @@ function AnswersStep({
                     type="button"
                     className="mt-3 h-11 rounded-card bg-accent px-4 text-label-md text-white"
                     onClick={() => {
-                      const text =
-                        (answers[question.id] ?? "").trim() || question.answer;
+                      const text = (answers[question.id] ?? "").trim() || question.answer;
                       setError("");
                       setAnswers((prev) => ({ ...prev, [question.id]: text }));
                       setReadyIds((prev) => new Set(prev).add(question.id));
@@ -1409,7 +1484,7 @@ function AnswersStep({
                   Ver respuesta
                 </button>
               ) : null}
-              {!isTeacher && reviewMode && isRevealed ? (
+              {!isTeacher && reviewMode && isRevealed && !closedChoice ? (
                 <p className="mt-3 rounded-card bg-surface-hover px-3 py-2 text-body-main text-text-primary">
                   {question.answer}
                 </p>
@@ -1419,5 +1494,71 @@ function AnswersStep({
         })}
       </div>
     </section>
+  );
+}
+
+function ChoiceList({
+  question,
+  selected,
+  showVerdict,
+  disabled,
+  onSelect,
+}: {
+  question: PresentationQuestion;
+  selected: string;
+  showVerdict: boolean;
+  disabled: boolean;
+  onSelect: (text: string) => void;
+}) {
+  const choices =
+    question.type === "tf"
+      ? [
+          { letter: "", text: "True" },
+          { letter: "", text: "False" },
+        ]
+      : (question.options ?? []).map((text, index) => ({
+          letter: presentationOptionLetter(index),
+          text,
+        }));
+
+  return (
+    <div className="space-y-2" role="radiogroup" aria-label={question.question}>
+      {choices.map((choice) => {
+        const isSelected =
+          question.type === "tf"
+            ? presentationTfVerdict(selected) === presentationTfVerdict(choice.text)
+            : selected.localeCompare(choice.text, "en", { sensitivity: "base" }) === 0;
+        const isCorrect =
+          showVerdict && presentationChoiceCorrect(question, choice.text);
+        const isWrong = showVerdict && isSelected && !isCorrect;
+        const label = choice.letter ? `${choice.letter} ${choice.text}` : choice.text;
+        return (
+          <button
+            key={label}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            disabled={disabled}
+            className={`flex min-h-11 w-full cursor-pointer items-center rounded-card border px-3 py-2 text-left text-body-main disabled:cursor-default disabled:opacity-100 ${
+              isCorrect
+                ? "border-success bg-success-bg text-text-primary"
+                : isWrong
+                  ? "border-error bg-error-bg text-text-primary"
+                  : isSelected
+                    ? "border-2 border-accent text-text-primary"
+                    : "border-paper-line text-text-primary"
+            }`}
+            onClick={() => onSelect(choice.text)}
+          >
+            <span className="min-w-0 flex-1">{label}</span>
+            {isCorrect ? (
+              <span className="ml-3 shrink-0 text-label-sm text-success">
+                Respuesta correcta
+              </span>
+            ) : null}
+          </button>
+        );
+      })}
+    </div>
   );
 }

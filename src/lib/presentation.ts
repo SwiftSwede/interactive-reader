@@ -76,6 +76,11 @@ function parseVocab(raw: unknown): PresentationVocabItem[] {
   );
 }
 
+function parseQuestionType(raw: unknown): PresentationQuestion["type"] {
+  if (raw === "mc" || raw === "tf") return raw;
+  return "open";
+}
+
 function parseQuestions(raw: unknown): PresentationQuestion[] {
   if (!Array.isArray(raw)) return [];
   const items: PresentationQuestion[] = [];
@@ -85,10 +90,52 @@ function parseQuestions(raw: unknown): PresentationQuestion[] {
     const id = Number(row.id);
     const question = typeof row.question === "string" ? row.question.trim() : "";
     const answer = typeof row.answer === "string" ? row.answer.trim() : "";
-    if (!Number.isInteger(id) || id < 1 || !question || !answer) continue;
-    items.push({ id, question, answer });
+    if (!Number.isInteger(id) || id < 1 || !question) continue;
+    const type = parseQuestionType(row.type);
+    if (type === "mc") {
+      const parsed = parseMcQuestion(id, question, row);
+      if (parsed) items.push(parsed);
+      continue;
+    }
+    if (type === "tf") {
+      const verdict = presentationTfVerdict(answer);
+      if (!verdict) continue;
+      items.push({ id, question, answer: verdict, type: "tf" });
+      continue;
+    }
+    if (!answer) continue;
+    items.push({ id, question, answer, type: "open" });
   }
   return items;
+}
+
+function parseMcQuestion(
+  id: number,
+  question: string,
+  row: Record<string, unknown>
+): PresentationQuestion | null {
+  if (!Array.isArray(row.options)) return null;
+  const options = row.options
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (options.length < 2 || options.length > 6) return null;
+  const correctOption = Number(row.correct_option);
+  if (
+    !Number.isInteger(correctOption) ||
+    correctOption < 0 ||
+    correctOption >= options.length
+  ) {
+    return null;
+  }
+  return {
+    id,
+    question,
+    answer: options[correctOption],
+    type: "mc",
+    options,
+    correctOption,
+  };
 }
 
 export function mapPresentationPromptRow(
@@ -133,8 +180,8 @@ export function parsePresentationStep(
   const steps = presentationStepList(prompt);
   if (!value) return steps[0] ?? { kind: "done" };
   const parsed = decodePresentationStep(value);
-  if (parsed && stepExists(parsed, prompt)) return parsed;
-  return steps[0] ?? { kind: "done" };
+  if (!parsed) return steps[0] ?? { kind: "done" };
+  return resolvePresentationStep(parsed, prompt);
 }
 
 export function decodePresentationStep(
@@ -165,7 +212,7 @@ export function presentationStepList(
     steps.push({ kind: "warmup" });
   }
   for (const segment of prompt.segments) {
-    for (const kind of SEGMENT_KINDS) {
+    for (const kind of segmentCycleKinds(segment)) {
       steps.push({ kind, segmentId: segment.id });
     }
   }
@@ -176,6 +223,34 @@ export function presentationStepList(
 export function defaultPresentationStep(
   prompt: Pick<PresentationPrompt, "warmupQuestion" | "segments">
 ): PresentationStep {
+  return presentationStepList(prompt)[0] ?? { kind: "done" };
+}
+
+export function segmentSkipsQuestionPreview(segment: PresentationSegment): boolean {
+  return (
+    segment.comprehensionQuestions.length > 0 &&
+    segment.comprehensionQuestions.every(
+      (question) => question.type === "mc" || question.type === "tf"
+    )
+  );
+}
+
+export function segmentCycleKinds(
+  segment: PresentationSegment
+): Array<(typeof SEGMENT_KINDS)[number]> {
+  if (!segmentSkipsQuestionPreview(segment)) return [...SEGMENT_KINDS];
+  return SEGMENT_KINDS.filter((kind) => kind !== "questions");
+}
+
+export function resolvePresentationStep(
+  step: PresentationStep,
+  prompt: Pick<PresentationPrompt, "warmupQuestion" | "segments">
+): PresentationStep {
+  if (stepExists(step, prompt)) return step;
+  if (step.kind === "questions") {
+    const segment = prompt.segments.find((row) => row.id === step.segmentId);
+    if (segment) return { kind: "video", segmentId: segment.id };
+  }
   return presentationStepList(prompt)[0] ?? { kind: "done" };
 }
 
@@ -259,6 +334,108 @@ export function removePresentationVocabItem(
   return items.filter((item) => !vocabEnglishMatches(item.english, english));
 }
 
+export function presentationOptionLetter(index: number): string {
+  return `${String.fromCharCode(65 + index)})`;
+}
+
+export function presentationTfVerdict(answer: string): "True" | "False" | null {
+  const normalized = answer.trim().toLowerCase();
+  if (normalized === "true" || normalized === "verdadero") return "True";
+  if (normalized === "false" || normalized === "falso") return "False";
+  return null;
+}
+
+export function presentationTfLabel(answer: string): "True" | "False" | null {
+  return presentationTfVerdict(answer);
+}
+
+export function presentationChoiceCorrect(
+  question: PresentationQuestion,
+  responseText: string
+): boolean {
+  const picked = responseText.trim();
+  if (!picked) return false;
+  if (question.type === "tf") {
+    const theirs = presentationTfLabel(picked);
+    const correct = presentationTfLabel(question.answer);
+    return theirs !== null && theirs === correct;
+  }
+  if (question.type === "mc") {
+    const correct =
+      question.options?.[question.correctOption ?? -1] ?? question.answer;
+    return picked.localeCompare(correct, "en", { sensitivity: "base" }) === 0;
+  }
+  return false;
+}
+
+export function presentationQuestionForSave(
+  item: PresentationQuestion
+): PresentationQuestion | null {
+  const question = item.question.trim();
+  if (!question || !Number.isInteger(item.id) || item.id < 1) return null;
+  if (item.type === "mc") {
+    const options = (item.options ?? []).map((option) => option.trim()).filter(Boolean);
+    const correctOption = item.correctOption ?? -1;
+    if (
+      options.length < 2 ||
+      options.length > 6 ||
+      !Number.isInteger(correctOption) ||
+      correctOption < 0 ||
+      correctOption >= options.length
+    ) {
+      return null;
+    }
+    return {
+      id: item.id,
+      question,
+      answer: options[correctOption],
+      type: "mc",
+      options,
+      correctOption,
+    };
+  }
+  if (item.type === "tf") {
+    const verdict = presentationTfVerdict(item.answer);
+    if (!verdict) return null;
+    return { id: item.id, question, answer: verdict, type: "tf" };
+  }
+  const answer = item.answer.trim();
+  if (!answer) return null;
+  return { id: item.id, question, answer, type: "open" };
+}
+
+function serializeQuestion(item: PresentationQuestion): Record<string, unknown> {
+  const saved = presentationQuestionForSave(item) ?? {
+    id: item.id,
+    question: item.question,
+    answer: item.answer,
+    type: "open" as const,
+  };
+  if (saved.type === "mc") {
+    return {
+      id: saved.id,
+      question: saved.question,
+      answer: saved.answer,
+      type: "mc",
+      options: saved.options,
+      correct_option: saved.correctOption,
+    };
+  }
+  if (saved.type === "tf") {
+    return {
+      id: saved.id,
+      question: saved.question,
+      answer: saved.answer,
+      type: "tf",
+    };
+  }
+  return {
+    id: saved.id,
+    question: saved.question,
+    answer: saved.answer,
+  };
+}
+
 export function serializePresentationSegments(
   segments: PresentationSegment[]
 ): unknown[] {
@@ -271,11 +448,7 @@ export function serializePresentationSegments(
       spanish: item.spanish,
       example_sentence: item.exampleSentence,
     })),
-    comprehension_questions: segment.comprehensionQuestions.map((item) => ({
-      id: item.id,
-      question: item.question,
-      answer: item.answer,
-    })),
+    comprehension_questions: segment.comprehensionQuestions.map(serializeQuestion),
   }));
 }
 

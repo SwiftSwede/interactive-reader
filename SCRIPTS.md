@@ -168,7 +168,7 @@ To add a lesson: append an entry to `PRESENTATIONS` in `scripts/seed-presentatio
 
 ⚠️ Re-seeding a lesson that already has student responses (i.e. after the class happened) requires `--force` — content would be overwritten while students' answers reference the old segment/question ids. Without `--force` the guard refuses and the class data is safe.
 
-**Cost / time / status:** Free. A few seconds. Idempotent by title+level (upserts in place — never deletes the row). Seeded: Paris (May 2026), Gabo / Gabriel García Márquez (September 2026).
+**Cost / time / status:** Free. A few seconds. Idempotent by title+level (upserts in place — never deletes the row). Seeded: Paris (May 2026), Gabo / Gabriel García Márquez (September 2026), History of Christmas (December 2026). Multiple choice and true/false questions are optional fields on each question (`type`, `options`, `correct_option`). A title time like "Part 1 (5:00)" is the end of that part, not its YouTube start.
 
 ### Seed a conversation class (Class 4, both levels)
 
