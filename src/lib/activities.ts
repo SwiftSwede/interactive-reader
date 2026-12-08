@@ -50,6 +50,70 @@ export function isLessonPathSessionType(type: SessionType): boolean {
   return isStoryBackedSessionType(type) || type === "video_summary";
 }
 
+const LESSON_FILTER_ORDER: SessionType[] = [
+  "story",
+  "pronunciation",
+  "presentation",
+  "video_summary",
+  "movie_talk",
+  "flex",
+  "conversation",
+  "dialogue",
+  "song",
+  "writing",
+  "exam",
+];
+
+/** Chip label. Historias and Exámenes stay plural; the rest match the row label. */
+export function lessonFilterLabel(type: SessionType): string {
+  if (type === "story") return "Historias";
+  if (type === "exam") return "Exámenes";
+  return sessionTypeLabel(type);
+}
+
+export function withPracticeStep(href: string): string {
+  const join = href.includes("?") ? "&" : "?";
+  return `${href}${join}step=practice`;
+}
+
+/**
+ * Pronunciación has no lesson page. That chip shows the story cards, and
+ * each link opens the first practice step. If a month has no story, the
+ * live-only row stays.
+ */
+export function lessonsForFilter<
+  T extends { sessionType: SessionType; href: string | null },
+>(lessons: T[], filter: "todos" | SessionType): T[] {
+  if (filter === "todos") return lessons;
+  if (filter !== "pronunciation") {
+    return lessons.filter((lesson) => lesson.sessionType === filter);
+  }
+  const stories = lessons.filter(
+    (lesson) => lesson.sessionType === "story" && lesson.href
+  );
+  if (stories.length === 0) {
+    return lessons.filter((lesson) => lesson.sessionType === "pronunciation");
+  }
+  return stories.map((lesson) => ({
+    ...lesson,
+    href: withPracticeStep(lesson.href as string),
+  }));
+}
+
+/** Todos, plus one chip for each type actually in this student's list. */
+export function lessonFilterChips(
+  types: Iterable<SessionType>
+): { id: "todos" | SessionType; label: string }[] {
+  const present = new Set(types);
+  return [
+    { id: "todos", label: "Todos" },
+    ...LESSON_FILTER_ORDER.filter((type) => present.has(type)).map((id) => ({
+      id,
+      label: lessonFilterLabel(id),
+    })),
+  ];
+}
+
 export function sessionTypeLabel(type: SessionType): string {
   if (type === "writing") return "Escritura";
   if (type === "exam") return "Examen";

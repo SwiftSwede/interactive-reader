@@ -95,6 +95,14 @@ export function pickPronunciationStart(
   return pickPronunciationSession(rows, input)?.sessionStartTime ?? null;
 }
 
+/** First practice step in lesson order: Dictado, then Coral, then Pronunciación. */
+export function firstPracticeStepIndex(stepIds: readonly string[]): number {
+  const index = stepIds.findIndex(
+    (id) => id === "dictation" || id === "choral" || id === "pronunciation"
+  );
+  return index >= 0 ? index : 0;
+}
+
 export function storyStepRecordingUrl(input: {
   stepId: string;
   storyRecordingUrl: string | null;

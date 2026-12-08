@@ -253,6 +253,7 @@ export interface Profile {
   purchasedAt: string | null;
   classroomLevel: CourseLevel | null;
   classroomCohort: "main" | "extra";
+  welcomeSeenAt: string | null;
   createdAt: string;
 }
 

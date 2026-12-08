@@ -4,6 +4,8 @@ import {
   isLiveOnlySessionType,
   isSessionType,
   isStoryBackedSessionType,
+  lessonFilterChips,
+  lessonsForFilter,
   sessionTypeLabel,
   studentSessionPath,
   teacherJoinAppHref,
@@ -143,6 +145,76 @@ describe("session types", () => {
         sessionId: "s1",
       }),
       null
+    );
+  });
+
+  test("lesson chips are the types in the list, in class order", () => {
+    const chips = lessonFilterChips([
+      "song",
+      "writing",
+      "story",
+      "dialogue",
+      "movie_talk",
+      "conversation",
+      "pronunciation",
+      "exam",
+      "video_summary",
+    ]);
+    assert.deepEqual(
+      chips.map((chip) => chip.label),
+      [
+        "Todos",
+        "Historias",
+        "Pronunciación",
+        "Traducción",
+        "Movie Talk",
+        "Conversación",
+        "Diálogo",
+        "Música",
+        "Escritura",
+        "Exámenes",
+      ]
+    );
+  });
+
+  test("the pronunciation chip uses story cards that open practice", () => {
+    const rows = [
+      {
+        sessionType: "story" as const,
+        href: "/lesson/santa?session=tok",
+        title: "Santa",
+      },
+      {
+        sessionType: "pronunciation" as const,
+        href: null,
+        title: null,
+      },
+      {
+        sessionType: "writing" as const,
+        href: "/writing?session=w",
+        title: "Escritura",
+      },
+    ];
+    const shown = lessonsForFilter(rows, "pronunciation");
+    assert.deepEqual(
+      shown.map((row) => row.href),
+      ["/lesson/santa?session=tok&step=practice"]
+    );
+    assert.equal(lessonsForFilter(rows, "todos").length, 3);
+  });
+
+  test("a pronunciation class with no story stays on the live-only row", () => {
+    const rows = [
+      { sessionType: "pronunciation" as const, href: null },
+    ];
+    assert.equal(lessonsForFilter(rows, "pronunciation").length, 1);
+  });
+
+  test("a pre-intermediate list with no presentation has no Presentación chip", () => {
+    const chips = lessonFilterChips(["story", "writing", "video_summary"]);
+    assert.equal(
+      chips.some((chip) => chip.id === "presentation"),
+      false
     );
   });
 

@@ -66,7 +66,6 @@ export default async function PracticaPage({
 
   return (
     <BrowsingShell
-      activeTab="herramientas"
       previewLevel={preview?.level ?? null}
       askSurface="practica"
     >

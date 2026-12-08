@@ -190,6 +190,24 @@ describe("toFlashcardSessionItem", () => {
     assert.equal(sessionItem?.format === "cloze" ? sessionItem.object : null, "the meeting");
   });
 
+  test("a translation card shows the Spanish and grades alternatives", () => {
+    const sessionItem = toFlashcardSessionItem(
+      owned("g", {
+        content: {
+          format: "translation",
+          prompt: "Mejoró su inglés viendo películas.",
+          answer: "He improved his English by watching movies. / He got better at English by watching movies.",
+        },
+        spanish: "Mejoró su inglés viendo películas.",
+      }),
+    );
+    assert.equal(sessionItem?.format, "translation");
+    assert.equal(
+      sessionItem?.format === "translation" ? sessionItem.prompt : "",
+      "Mejoró su inglés viendo películas.",
+    );
+  });
+
   test("an error card has no hint", () => {
     const sessionItem = toFlashcardSessionItem(
       owned("e", { origin: "error_tag", spanish: null, level: "int", tagId: "t" }),

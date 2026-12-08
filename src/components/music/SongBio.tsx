@@ -6,9 +6,15 @@ import type { WordData, ExpressionData } from "@/components/WordTooltip";
 export default function SongBio({
   bio,
   words,
+  storyId,
+  sessionId,
+  classCapture = false,
 }: {
   bio: string;
   words: WordData[];
+  storyId?: string;
+  sessionId?: string;
+  classCapture?: boolean;
 }) {
   return (
     <div>
@@ -20,6 +26,10 @@ export default function SongBio({
         timestamps={[]}
         hideAudio
         showSentenceNumbers={false}
+        storyId={storyId}
+        sessionId={sessionId}
+        classCapture={classCapture}
+        kind="song"
       />
     </div>
   );

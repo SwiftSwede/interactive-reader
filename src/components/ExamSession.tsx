@@ -14,6 +14,8 @@ import { examNoFill } from "@/components/exam/no-fill";
 import ExamCorrectToggle from "@/components/exam/ExamCorrectToggle";
 import WritingCorrectionView from "@/components/WritingCorrectionView";
 import { createClient } from "@/lib/supabase/client";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
 import {
   acceptedForItem,
   allExamItemsChecked,
@@ -94,6 +96,7 @@ export default function ExamSession({
   examScorePublishedAt: initialScorePublishedAt = null,
   lessonStepCurrent: initialStep = null,
   lessonStepLocked: initialLocked = false,
+  classVocabCards = [],
 }: {
   sessionId: string;
   prompt: GroupExamPrompt;
@@ -120,6 +123,7 @@ export default function ExamSession({
   examScorePublishedAt?: string | null;
   lessonStepCurrent?: string | null;
   lessonStepLocked?: boolean;
+  classVocabCards?: ClassVocabCard[];
 }) {
   const copy = resolveExamTaskCopy(prompt);
   const [activeIndex, setActiveIndex] = useState(() =>
@@ -232,7 +236,18 @@ export default function ExamSession({
     Boolean(taskSubmitted[1] && taskSubmitted[2] && taskSubmitted[3]);
   const canOpenPuntaje = isTeacher || scoreOpen || absenteeScoreOpen;
 
-  const steps = EXAM_STEPS;
+  const steps = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase: afterClass ? "after" : live ? "live" : "before",
+    cardCount: classVocabCards.length,
+  })
+    ? [
+        ...EXAM_STEPS,
+        { id: "class_vocab" as const, label: "Vocabulario de la clase" },
+      ]
+    : EXAM_STEPS;
   const safeIndex = Math.min(activeIndex, steps.length - 1);
   const active = steps[safeIndex];
   const classIndex = examStepIndex(decodeExamStep(classStep));
@@ -499,6 +514,7 @@ export default function ExamSession({
     if (!stepId) return;
     if (stepId === "puntaje" && !canOpenPuntaje && !isTeacher) return;
     setActiveIndex(index);
+    if (stepId === "class_vocab") return;
     if (!isTeacher || !live) return;
     setClassStep(stepId);
     void setExamLessonStep(sessionId, stepId).then((result) => {
@@ -1363,6 +1379,15 @@ export default function ExamSession({
             ) : null}
           </div>
         )}
+
+        {active?.id === "class_vocab" ? (
+          <ClassVocabStep
+            sessionId={sessionId}
+            cards={classVocabCards}
+            mode={isTeacher ? "teacher" : "student"}
+            convert="exam"
+          />
+        ) : null}
 
         {active?.id === "puntaje" && canOpenPuntaje && (
           <div className="space-y-3">

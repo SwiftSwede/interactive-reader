@@ -7,6 +7,7 @@ import TriggerSurface from "@/components/TriggerSurface";
 import AskTeacherButton from "@/components/ask/AskTeacherButton";
 import EndClassButton from "@/components/EndClassButton";
 import LessonHeader from "@/components/lesson/LessonHeader";
+import { StepCrossfade } from "@/components/lesson/StepCrossfade";
 import ClassroomYoutubePlayer from "@/components/ClassroomYoutubePlayer";
 import { youtubeEmbedId, youtubeStartSeconds } from "@/lib/youtube-sync";
 import { createClient } from "@/lib/supabase/client";
@@ -63,6 +64,8 @@ import {
 } from "@/lib/lesson-copy";
 import StepInstructions from "@/components/lesson/StepInstructions";
 import MicroExplanation from "@/components/MicroExplanation";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
 
 const SAVE_DEBOUNCE_MS = 600;
 
@@ -82,6 +85,7 @@ export default function PresentationPlayer({
   classAnswers: initialClassAnswers = [],
   teacherUserId = null,
   vocabNotes: initialNotes,
+  classVocabCards = [],
 }: {
   prompt: PresentationPrompt;
   sessionId: string;
@@ -98,6 +102,7 @@ export default function PresentationPlayer({
   classAnswers?: PresentationClassAnswer[];
   teacherUserId?: string | null;
   vocabNotes: PresentationVocabNote[];
+  classVocabCards?: ClassVocabCard[];
 }) {
   const [now, setNow] = useState(() => Date.now());
   const [prompt, setPrompt] = useState(initialPrompt);
@@ -107,6 +112,7 @@ export default function PresentationPlayer({
     parsePresentationStep(initialStep, initialPrompt)
   );
   const [classEndedAt, setClassEndedAt] = useState(initialEndedAt);
+  const [classVocabOn, setClassVocabOn] = useState(false);
 
   const phase = getSessionPhase(
     { sessionStartTime, sessionEndTime, classEndedAt },
@@ -115,6 +121,13 @@ export default function PresentationPlayer({
   const studentLocked = !isTeacher && phase === "before";
   const followTeacher = !isTeacher && phase === "live";
   const showNav = isTeacher || phase === "after";
+  const showClassVocab = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
   const showAsk = !isTeacher && previewLevel == null;
   const writeStep = isTeacher && phase !== "after";
   const liveVideo = phase === "live";
@@ -566,10 +579,30 @@ export default function PresentationPlayer({
             </nav>
           </div>
         ) : null}
+        {showClassVocab ? (
+          <div className="mx-auto flex max-w-2xl justify-end px-4 pb-2">
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center text-label-md text-text-accent"
+              aria-current={classVocabOn ? "step" : undefined}
+              onClick={() => setClassVocabOn((open) => !open)}
+            >
+              Vocabulario de la clase
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <article className="mx-auto max-w-2xl px-4 py-6">
-        <div key={encodePresentationStep(step)} className="step-panel">
+        {classVocabOn && showClassVocab ? (
+          <ClassVocabStep
+            sessionId={sessionId}
+            cards={classVocabCards}
+            mode={isTeacher ? "teacher" : "student"}
+            convert="presentation"
+          />
+        ) : (
+        <StepCrossfade stepKey={encodePresentationStep(step)}>
           {step.kind === "warmup" && prompt.warmupQuestion ? (
             <div className="rounded-card border border-paper-line bg-surface p-4">
               <p className="text-label-sm text-text-muted">Para empezar</p>
@@ -649,9 +682,10 @@ export default function PresentationPlayer({
               Eso es todo. Vuelve a este link después de clase para repasar.
             </p>
           ) : null}
-        </div>
+        </StepCrossfade>
+        )}
 
-        {showNav ? (
+        {showNav && !classVocabOn ? (
           <nav
             className={`step-nav${
               showAsk ? (next ? " step-nav-ask" : " step-nav-ask step-nav-ask-done") : ""

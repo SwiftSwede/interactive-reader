@@ -1014,14 +1014,123 @@ button.exam-vocab-item:disabled {
   border-radius: 0;
 }
 
-@keyframes teacher-panel-in {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
+/* Teacher rail: one wash travels between rows. */
+.teacher-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--surface-hover);
+}
+
+.teacher-nav[data-ready="true"] .teacher-nav-indicator {
+  transition:
+    transform 200ms var(--ease-smooth-out),
+    width 200ms var(--ease-smooth-out),
+    height 200ms var(--ease-smooth-out);
+}
+
+.student-tab-mark {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.student-tabs[data-ready="true"] .student-tab-mark {
+  transition: transform 200ms var(--ease-smooth-out);
+}
+
+/* Teacher right panel: phone slides from the right; wide screens open the column. */
+.teacher-panel-slot {
+  position: relative;
+  width: 0;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.teacher-panel-slot[data-open="false"] {
+  pointer-events: none;
+}
+
+.teacher-panel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  padding: 0;
+  background: rgb(45 42 38 / 0.2);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-smooth-out);
+}
+
+.teacher-panel-slot[data-open="true"] .teacher-panel-scrim {
+  opacity: 1;
+}
+
+.teacher-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 50;
+  display: flex;
+  width: min(360px, 100%);
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--paper-line);
+  background: var(--surface);
+  padding: 16px 24px 24px;
+  transform: translateX(100%);
+  transition: transform 200ms var(--ease-smooth-out);
+}
+
+.teacher-panel:focus {
+  outline: none;
+}
+
+.teacher-panel-slot[data-open="true"] .teacher-panel {
+  transform: translateX(0);
+}
+
+@media (min-width: 1280px) {
+  .teacher-panel-slot {
+    align-self: stretch;
+    overflow: hidden;
+    transition: width 200ms var(--ease-smooth-out);
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+  .teacher-panel-slot[data-open="true"] {
+    width: 360px;
+  }
+
+  .teacher-panel-scrim {
+    display: none;
+  }
+
+  .teacher-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-nav[data-ready="true"] .teacher-nav-indicator,
+  .teacher-panel,
+  .teacher-panel-scrim,
+  .teacher-panel-slot {
+    transition: none;
   }
 }
 
@@ -1352,6 +1461,20 @@ button.exam-vocab-item:disabled {
   animation: step-fade-in 180ms var(--ease-smooth-out);
 }
 
+.step-stage {
+  position: relative;
+}
+
+.step-panel-exit {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  animation: step-fade-out 180ms var(--ease-smooth-out) forwards;
+}
+
 .step-nav {
   position: fixed;
   left: 0;
@@ -1474,6 +1597,11 @@ body:has(.step-nav):has(
   letter-spacing: 0.02em;
   cursor: pointer;
   text-align: left;
+  touch-action: manipulation;
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    background-color 150ms var(--ease-smooth-out),
+    border-color 150ms var(--ease-smooth-out);
 }
 
 .step-nav-btn:hover {
@@ -1482,6 +1610,7 @@ body:has(.step-nav):has(
 
 .step-nav-btn:active {
   background: var(--paper-line);
+  transform: scale(var(--scale-medium));
 }
 
 .step-nav-btn:focus-visible {
@@ -1911,6 +2040,17 @@ body:has(.step-nav):has(
   }
 }
 
+@keyframes step-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 /* ── Story text bottom sheet ─────────────────────────── */
 
 .story-text-sheet {
@@ -2110,11 +2250,11 @@ body.sticky-character-band-active .word-help-sheet {
   inset: 0;
   background: rgba(28, 22, 16, 0.35);
   pointer-events: auto;
-  animation: sheet-overlay-in var(--duration-quick) var(--ease-smooth-out);
+  animation: sheet-overlay-in 200ms var(--ease-smooth-out);
 }
 
 .word-help-sheet-exit .word-help-sheet-overlay {
-  animation: sheet-overlay-out var(--duration-quick) var(--ease-smooth-out) forwards;
+  animation: sheet-overlay-out 200ms var(--ease-smooth-out) forwards;
 }
 
 .word-help-sheet-panel {
@@ -2132,11 +2272,11 @@ body.sticky-character-band-active .word-help-sheet {
   background: var(--surface);
   border-top: 1px solid var(--paper-line);
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-  animation: word-help-fade-in var(--duration-quick) var(--ease-smooth-out);
+  animation: story-sheet-in 200ms var(--ease-smooth-out);
 }
 
 .word-help-sheet-exit .word-help-sheet-panel {
-  animation: word-help-fade-out var(--duration-quick) var(--ease-smooth-out) forwards;
+  animation: story-sheet-out 200ms var(--ease-smooth-out) forwards;
 }
 
 .word-help-sheet-handle {
@@ -2921,6 +3061,20 @@ body.sticky-character-band-active {
   }
 
   .step-nav {
+    transition: none;
+  }
+
+  .step-nav-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  .step-panel-exit {
+    animation-name: word-help-fade-out;
+    animation-duration: var(--duration-quick);
+    animation-timing-function: var(--ease-smooth-out);
+  }
+
+  .student-tabs[data-ready="true"] .student-tab-mark {
     transition: none;
   }
 }

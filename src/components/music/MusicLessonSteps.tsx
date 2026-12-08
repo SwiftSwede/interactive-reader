@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import LessonHeader from "@/components/lesson/LessonHeader";
+import { StepCrossfade } from "@/components/lesson/StepCrossfade";
 import StepInstructions from "@/components/lesson/StepInstructions";
 import MicroExplanation from "@/components/MicroExplanation";
 import FreePreviewNotice from "@/components/FreePreviewNotice";
@@ -18,6 +19,8 @@ import SongTruquitosKaraoke from "@/components/music/SongTruquitosKaraoke";
 import { PlaybackRateProvider } from "@/components/PlaybackRateContext";
 import { createClient } from "@/lib/supabase/client";
 import { getSessionPhase } from "@/lib/session-phase";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
 import { recordStoryOpened } from "@/app/lesson/[slug]/actions";
 import {
   initMusicLessonPacing,
@@ -80,6 +83,7 @@ export default function MusicLessonSteps({
   lessonStepLocked: initialLocked = false,
   answersRevealed: initialRevealed = false,
   songClassAnswers: initialClassAnswers = {},
+  classVocabCards = [],
 }: {
   data: LoadedStory;
   allowReveal?: boolean;
@@ -102,9 +106,10 @@ export default function MusicLessonSteps({
   lessonStepLocked?: boolean;
   answersRevealed?: boolean;
   songClassAnswers?: Record<number, string>;
+  classVocabCards?: ClassVocabCard[];
 }) {
   const { story, words, bioWords, expressions } = data;
-  const steps = useMemo(() => musicStepList(story), [story]);
+  const lessonSteps = useMemo(() => musicStepList(story), [story]);
   const [activeIndex, setActiveIndex] = useState(() => {
     if (!initialStep) return 0;
     return musicStepIndex(decodeMusicStep(initialStep, story), story);
@@ -120,18 +125,31 @@ export default function MusicLessonSteps({
   const classSaveTimer = useRef<number | null>(null);
   classAnswersRef.current = classAnswers;
 
-  const live =
-    readerMode !== "open" &&
-    Boolean(sessionStartTime) &&
-    Boolean(sessionEndTime) &&
-    getSessionPhase(
-      {
-        sessionStartTime: sessionStartTime as string,
-        sessionEndTime: sessionEndTime as string,
-        classEndedAt,
-      },
-      new Date(now)
-    ) === "live";
+  const phase: "before" | "live" | "after" =
+    readerMode !== "open" && sessionStartTime && sessionEndTime
+      ? getSessionPhase(
+          {
+            sessionStartTime,
+            sessionEndTime,
+            classEndedAt,
+          },
+          new Date(now)
+        )
+      : "before";
+  const live = phase === "live";
+  const showClassVocab = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
+  const steps = showClassVocab
+    ? [
+        ...lessonSteps,
+        { id: "class_vocab" as const, label: "Vocabulario de la clase" },
+      ]
+    : lessonSteps;
   const youtubeLive = live && Boolean(sessionId);
   const studentLive = live && !isTeacher;
 
@@ -251,7 +269,7 @@ export default function MusicLessonSteps({
     setActiveIndex(index);
     if (!isTeacher || !live || !sessionId) return;
     const stepId = steps[index]?.id;
-    if (!stepId) return;
+    if (!stepId || stepId === "class_vocab") return;
     setClassStep(stepId);
     void setMusicLessonStep(sessionId, stepId).then((result) => {
       if (!result.ok) return;
@@ -378,11 +396,17 @@ export default function MusicLessonSteps({
           {recordingYoutubeUrl ? (
             <RecordingBanner youtubeUrl={recordingYoutubeUrl} />
           ) : null}
-          <div key={active?.id} className="step-panel">
+          <StepCrossfade stepKey={active?.id ?? ""}>
             {active?.id === "bio" && story.artist_bio ? (
               <>
                 <MusicStepIntro copyId="bio" isTeacher={isTeacher} />
-                <SongBio bio={story.artist_bio} words={bioWords} />
+                <SongBio
+                  bio={story.artist_bio}
+                  words={bioWords}
+                  storyId={story.id}
+                  sessionId={sessionId}
+                  classCapture={Boolean(isTeacher && sessionId)}
+                />
               </>
             ) : null}
             {active?.id === "blind_listen" && youtubeId ? (
@@ -429,6 +453,7 @@ export default function MusicLessonSteps({
                 trackLookups={trackLookups}
                 lookedUpWordIds={lookedUpWordIds}
                 flagging={flagging}
+                classCapture={Boolean(isTeacher && sessionId)}
               />
               </>
             ) : null}
@@ -451,7 +476,15 @@ export default function MusicLessonSteps({
               />
               </>
             ) : null}
-          </div>
+            {active?.id === "class_vocab" && sessionId ? (
+              <ClassVocabStep
+                sessionId={sessionId}
+                storyId={story.id}
+                cards={classVocabCards}
+                mode={isTeacher ? "teacher" : "student"}
+              />
+            ) : null}
+          </StepCrossfade>
 
           <nav
             className={`step-nav${

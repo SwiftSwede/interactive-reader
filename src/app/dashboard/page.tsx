@@ -77,11 +77,14 @@ export default async function DashboardPage() {
 
   return (
     <BrowsingShell
-      activeTab="inicio"
       previewLevel={preview?.level ?? null}
       askSurface="inicio"
     >
-      <WelcomeGate skip={Boolean(preview)}>
+      <WelcomeGate
+        skip={Boolean(preview)}
+        seen={Boolean(profile?.welcomeSeenAt)}
+        frame="browsing"
+      >
       <section className="pt-6">
         <h1 className="text-headline-lg text-text-primary">{greeting}</h1>
 

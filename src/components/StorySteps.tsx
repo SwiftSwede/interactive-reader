@@ -24,10 +24,14 @@ import StoryTextSheet from "./StoryTextSheet";
 import LessonHeader from "@/components/lesson/LessonHeader";
 import RecordingBanner from "@/components/lesson/RecordingBanner";
 import StepInstructions from "@/components/lesson/StepInstructions";
+import { StepCrossfade, useKeptStep } from "@/components/lesson/StepCrossfade";
 import WelcomeGate from "@/components/WelcomeGate";
 import { readStepCopy } from "@/lib/lesson-copy";
 import { lessonHeaderWordCount } from "@/lib/lesson-header";
-import { storyStepRecordingUrl } from "@/lib/story-practice";
+import {
+  firstPracticeStepIndex,
+  storyStepRecordingUrl,
+} from "@/lib/story-practice";
 import MusicLessonSteps from "./music/MusicLessonSteps";
 import MovieTalkLessonSteps from "./movietalk/MovieTalkLessonSteps";
 import { PlaybackRateProvider } from "./PlaybackRateContext";
@@ -37,6 +41,8 @@ import FreePreviewNotice from "@/components/FreePreviewNotice";
 import { getSessionPhase } from "@/lib/session-phase";
 import { createClient } from "@/lib/supabase/client";
 import { recordStoryOpened } from "@/app/lesson/[slug]/actions";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
 import type { LoadedStory } from "@/lib/stories";
 import type { SavedPersonalResponse } from "@/lib/personal-responses";
 import type { CourseLevel, PronunciationWordNote, WordFlag, WordFlagging, WordFlagRequest } from "@/types";
@@ -48,7 +54,8 @@ type StepId =
   | "personal"
   | "dictation"
   | "choral"
-  | "pronunciation";
+  | "pronunciation"
+  | "class_vocab";
 
 type Step = {
   id: StepId;
@@ -98,6 +105,9 @@ export default function StorySteps({
   movieTalkClassAnswers = {},
   practiceLockedHint = false,
   practiceRecordingYoutubeUrl = null,
+  classVocabCards = [],
+  welcomeSeen = false,
+  startAtPractice = false,
 }: {
   data: LoadedStory;
   timestamps: WordTimestamp[];
@@ -134,6 +144,9 @@ export default function StorySteps({
   movieTalkClassAnswers?: Record<number, string>;
   practiceLockedHint?: boolean;
   practiceRecordingYoutubeUrl?: string | null;
+  classVocabCards?: ClassVocabCard[];
+  welcomeSeen?: boolean;
+  startAtPractice?: boolean;
 }) {
   if (data.story.kind === "movie_talk") {
     return (
@@ -157,6 +170,7 @@ export default function StorySteps({
         lessonStepLocked={lessonStepLocked}
         movieTalkClassAnswers={movieTalkClassAnswers}
         savedResponses={savedResponses}
+        classVocabCards={classVocabCards}
       />
     );
   }
@@ -185,6 +199,7 @@ export default function StorySteps({
         lessonStepLocked={lessonStepLocked}
         answersRevealed={answersRevealed}
         songClassAnswers={songClassAnswers}
+        classVocabCards={classVocabCards}
       />
     );
   }
@@ -220,6 +235,9 @@ export default function StorySteps({
       flagging={flagging}
       practiceLockedHint={practiceLockedHint}
       practiceRecordingYoutubeUrl={practiceRecordingYoutubeUrl}
+      classVocabCards={classVocabCards}
+      welcomeSeen={welcomeSeen}
+      startAtPractice={startAtPractice}
     />
   );
 }
@@ -254,6 +272,9 @@ function ClassicStorySteps({
   flagging,
   practiceLockedHint = false,
   practiceRecordingYoutubeUrl = null,
+  classVocabCards = [],
+  welcomeSeen = false,
+  startAtPractice = false,
 }: {
   data: LoadedStory;
   timestamps: WordTimestamp[];
@@ -284,6 +305,9 @@ function ClassicStorySteps({
   flagging?: WordFlagging;
   practiceLockedHint?: boolean;
   practiceRecordingYoutubeUrl?: string | null;
+  classVocabCards?: ClassVocabCard[];
+  welcomeSeen?: boolean;
+  startAtPractice?: boolean;
 }) {
   const {
     story,
@@ -307,7 +331,7 @@ function ClassicStorySteps({
         ? "Música"
         : "Historia";
 
-  const steps = useMemo<Step[]>(() => {
+  const baseSteps = useMemo<Step[]>(() => {
     const list: Step[] = [{ id: "story", label: storyStepLabel }];
     if (comprehensionQuestions.length > 0) {
       list.push({ id: "comprehension", label: "Comprensión" });
@@ -332,10 +356,31 @@ function ClassicStorySteps({
     coralAudio,
   ]);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(() =>
+    startAtPractice
+      ? firstPracticeStepIndex(baseSteps.map((step) => step.id))
+      : 0
+  );
   const [sheetOpen, setSheetOpen] = useState(false);
   const [classEndedAt, setClassEndedAt] = useState(initialEndedAt);
   const [now, setNow] = useState(() => Date.now());
+  const phase =
+    sessionId && sessionStartTime && sessionEndTime
+      ? getSessionPhase(
+          { sessionStartTime, sessionEndTime, classEndedAt },
+          new Date(now),
+        )
+      : "before";
+  const showVocab = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
+  const steps = showVocab
+    ? [...baseSteps, { id: "class_vocab" as const, label: "Vocabulario de la clase" }]
+    : baseSteps;
 
   const [liveFlags, setLiveFlags] = useState<WordFlag[]>(
     () => flagging?.flags ?? []
@@ -354,6 +399,8 @@ function ClassicStorySteps({
 
   const safeIndex = Math.min(activeIndex, steps.length - 1);
   const active = steps[safeIndex];
+  const comprehensionStep = useKeptStep(active.id === "comprehension");
+  const personalStep = useKeptStep(active.id === "personal");
   const prev = safeIndex > 0 ? steps[safeIndex - 1] : null;
   const next = safeIndex < steps.length - 1 ? steps[safeIndex + 1] : null;
   const isStory = active.id === "story";
@@ -449,6 +496,7 @@ function ClassicStorySteps({
       ? { ...flagging, flags: liveFlags, requests: liveRequests }
       : undefined,
     wordFlagState,
+    classCapture: Boolean(isTeacher && sessionId),
   };
 
   if (story.kind === "video_summary") {
@@ -514,10 +562,10 @@ function ClassicStorySteps({
           </nav>
         </div>
 
-        <article className="max-w-2xl mx-auto px-4 py-6">
-          <WelcomeGate skip={skipWelcome}>
+        <article className="step-stage max-w-2xl mx-auto px-4 py-6">
+          <WelcomeGate skip={skipWelcome} seen={welcomeSeen} frame="lesson">
           {bannerUrl ? <RecordingBanner youtubeUrl={bannerUrl} /> : null}
-          <div key={active.id} className="step-panel">
+          <StepCrossfade stepKey={active.id}>
             {!isStory && (
               <button
                 type="button"
@@ -585,13 +633,28 @@ function ClassicStorySteps({
               />
             )}
 
-          </div>
+            {active.id === "class_vocab" && sessionId ? (
+              <ClassVocabStep
+                sessionId={sessionId}
+                storyId={story.id}
+                cards={classVocabCards}
+                mode={isTeacher ? "teacher" : "student"}
+              />
+            ) : null}
+
+          </StepCrossfade>
 
           {comprehensionQuestions.length > 0 && (
             <div
-              className={active.id === "comprehension" ? "step-panel" : "hidden"}
-              hidden={active.id !== "comprehension"}
-              aria-hidden={active.id !== "comprehension" ? true : undefined}
+              className={
+                comprehensionStep === "show"
+                  ? "step-panel"
+                  : comprehensionStep === "leave"
+                    ? "step-panel-exit"
+                    : "hidden"
+              }
+              hidden={comprehensionStep === "hide"}
+              aria-hidden={comprehensionStep === "show" ? undefined : true}
             >
               <ComprehensionQuestions
                 questions={comprehensionQuestions.map((q) => ({
@@ -611,9 +674,15 @@ function ClassicStorySteps({
 
           {personalQuestions.length > 0 && (
             <div
-              className={active.id === "personal" ? "step-panel" : "hidden"}
-              hidden={active.id !== "personal"}
-              aria-hidden={active.id !== "personal" ? true : undefined}
+              className={
+                personalStep === "show"
+                  ? "step-panel"
+                  : personalStep === "leave"
+                    ? "step-panel-exit"
+                    : "hidden"
+              }
+              hidden={personalStep === "hide"}
+              aria-hidden={personalStep === "show" ? undefined : true}
             >
               <PersonalQuestions
                 questions={personalQuestions.map((q) => ({

@@ -12,20 +12,28 @@ import {
 
 type TeacherPanelState = {
   content: ReactNode | null;
+  open: boolean;
   setPanel: (content: ReactNode | null, onClose?: () => void) => void;
   closePanel: () => void;
+  releaseContent: () => void;
 };
 
 const TeacherPanelContext = createContext<TeacherPanelState | null>(null);
 
 export function TeacherPanelProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<ReactNode | null>(null);
+  const [open, setOpen] = useState(false);
   const onCloseRef = useRef<(() => void) | null>(null);
 
   const setPanel = useCallback(
     (next: ReactNode | null, onClose?: () => void) => {
-      onCloseRef.current = next ? (onClose ?? null) : null;
+      if (next == null) {
+        setOpen(false);
+        return;
+      }
+      onCloseRef.current = onClose ?? null;
       setContent(next);
+      setOpen(true);
     },
     []
   );
@@ -33,13 +41,17 @@ export function TeacherPanelProvider({ children }: { children: ReactNode }) {
   const closePanel = useCallback(() => {
     const onClose = onCloseRef.current;
     onCloseRef.current = null;
-    setContent(null);
+    setOpen(false);
     onClose?.();
   }, []);
 
+  const releaseContent = useCallback(() => {
+    setContent(null);
+  }, []);
+
   const value = useMemo(
-    () => ({ content, setPanel, closePanel }),
-    [content, setPanel, closePanel]
+    () => ({ content, open, setPanel, closePanel, releaseContent }),
+    [content, open, setPanel, closePanel, releaseContent]
   );
 
   return (

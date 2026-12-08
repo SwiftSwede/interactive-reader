@@ -27,9 +27,10 @@ type AttemptResponse = {
 };
 
 function attemptUrl(item: SessionItem): string {
-  return item.format === "cloze" && item.source === "flashcard"
-    ? "/api/flashcards/attempt"
-    : "/api/drills/attempt";
+  const flashcard =
+    (item.format === "cloze" || item.format === "translation") &&
+    item.source === "flashcard";
+  return flashcard ? "/api/flashcards/attempt" : "/api/drills/attempt";
 }
 
 const INPUT_CLASS =

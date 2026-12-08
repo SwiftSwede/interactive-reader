@@ -6,6 +6,7 @@ import {
   isWithinSessionWindow,
 } from "@/lib/sessions";
 import { sessionRecordingUrl } from "@/lib/session-phase";
+import { loadClassVocabCards } from "@/lib/class-vocab";
 import { loadOwnComprehensionResponses } from "@/lib/comprehension";
 import { loadOwnPersonalResponses } from "@/lib/personal-responses";
 import { getProfile } from "@/lib/auth-server";
@@ -42,10 +43,10 @@ export default async function LessonSlugPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ session?: string }>;
+  searchParams: Promise<{ session?: string; step?: string }>;
 }) {
   const { slug } = await params;
-  const { session } = await searchParams;
+  const { session, step } = await searchParams;
   const access = await resolveSessionAccess(slug, session);
 
   if (access.kind === "invalid") {
@@ -234,6 +235,7 @@ export default async function LessonSlugPage({
     ownRequests,
     savedAttempts,
     lookedUpWordIds,
+    classVocabCards,
   ] = await Promise.all([
     !isVideo && saveResponses
       ? loadOwnComprehensionResponses(
@@ -270,6 +272,12 @@ export default async function LessonSlugPage({
     trackLookups && user
       ? loadActiveLookupWordIds(supabase, user.id, data.story.id)
       : Promise.resolve([] as string[]),
+    sessionId
+      ? loadClassVocabCards(supabase, {
+          sessionId,
+          userId: user && profile?.role !== "teacher" ? user.id : null,
+        })
+      : Promise.resolve([]),
   ]);
 
   const flagging: WordFlagging | undefined = skipFlags
@@ -334,6 +342,8 @@ export default async function LessonSlugPage({
       movieTalkClassAnswers={
         access.kind === "ok" ? access.session.movieTalkClassAnswers : {}
       }
+      classVocabCards={classVocabCards}
+      startAtPractice={step === "practice"}
     />
   );
 }

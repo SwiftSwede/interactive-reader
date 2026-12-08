@@ -28,7 +28,6 @@ export default async function ProfilePage() {
 
   return (
     <BrowsingShell
-      activeTab={null}
       previewLevel={preview?.level ?? null}
       askSurface="perfil"
     >

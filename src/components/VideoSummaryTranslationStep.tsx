@@ -8,6 +8,7 @@ import {
   saveVideoSummaryTranslation,
   markParagraphReady,
 } from "@/app/lesson/[slug]/video-summary-actions";
+import { addClassVocabFromSelection } from "@/app/class-vocab/actions";
 import {
   HighlightedText,
   TeachingNoteLightbox,
@@ -56,7 +57,14 @@ export default function VideoSummaryTranslationStep({
     fieldId?: string;
     offsetX?: number;
     offsetY?: number;
+    allowVocab?: boolean;
   } | null>(null);
+  const [pendingEnglish, setPendingEnglish] = useState<{
+    position: number;
+    word: string;
+    paragraph: string;
+  } | null>(null);
+  const [vocabNotice, setVocabNotice] = useState("");
   const noteRootRef = useRef<HTMLDivElement>(null);
   const [viewNote, setViewNote] = useState<VideoSummaryTeachingNote | null>(
     null
@@ -299,6 +307,7 @@ export default function VideoSummaryTranslationStep({
       setNoteMenu({
         position,
         selectedText: selected,
+        allowVocab: host.hasAttribute("data-class-vocab"),
         textSide: textSide === "english" ? "english" : "spanish",
         rect: {
           top: box.top,
@@ -368,6 +377,47 @@ export default function VideoSummaryTranslationStep({
     };
   }, [isTeacher, live]);
 
+  async function addVocabFromSelection() {
+    if (!noteMenu || !isTeacher) return;
+    const menu = noteMenu;
+    setNoteMenu(null);
+    if (menu.textSide === "english") {
+      const index = paragraphs.findIndex((row) => row.position === menu.position);
+      const paragraph = englishCheatSheet[index];
+      if (!paragraph) {
+        setVocabNotice("Primero selecciona la palabra en el inglés original.");
+        return;
+      }
+      setPendingEnglish({
+        position: menu.position,
+        word: menu.selectedText,
+        paragraph,
+      });
+      setVocabNotice("Ahora selecciona el equivalente en español.");
+      return;
+    }
+    if (!pendingEnglish || pendingEnglish.position !== menu.position) {
+      setVocabNotice("Primero selecciona la palabra en el inglés original.");
+      return;
+    }
+    const result = await addClassVocabFromSelection({
+      sessionId,
+      paragraph: pendingEnglish.paragraph,
+      word: pendingEnglish.word,
+      spanish: menu.selectedText,
+    });
+    if (!result.ok) {
+      setVocabNotice(result.error);
+      return;
+    }
+    setPendingEnglish(null);
+    setVocabNotice(
+      result.status === "added"
+        ? "Añadida al vocabulario de la clase."
+        : "Ya está en el vocabulario de la clase.",
+    );
+  }
+
   const showOriginal = isTeacher || !live;
 
   return (
@@ -392,6 +442,9 @@ export default function VideoSummaryTranslationStep({
                 <p
                   key={index}
                   className="mt-2 font-heading text-body-main text-text-primary"
+                  data-note-side="english"
+                  data-paragraph-position={paragraphs[index]?.position ?? index}
+                  data-class-vocab="english"
                 >
                   {index + 1}. {paragraph}
                 </p>
@@ -401,6 +454,9 @@ export default function VideoSummaryTranslationStep({
         </div>
       )}
 
+      {isTeacher && vocabNotice ? (
+        <p className="text-label-md text-text-secondary">{vocabNotice}</p>
+      ) : null}
       {paragraphs.map((paragraph) => {
         const paragraphNotes = notes.filter(
           (note) => note.paragraphPosition === paragraph.position
@@ -420,6 +476,7 @@ export default function VideoSummaryTranslationStep({
             <div
               data-note-side="spanish"
               data-paragraph-position={paragraph.position}
+              data-class-vocab="spanish"
             >
               <HighlightedText
                 text={paragraph.spanishText}
@@ -518,6 +575,13 @@ export default function VideoSummaryTranslationStep({
           textSide={noteMenu.textSide}
           onClose={() => setNoteMenu(null)}
           onSaved={(note) => setNotes((current) => [...current, note])}
+          onVocab={
+            isTeacher && noteMenu.allowVocab
+              ? () => {
+                  void addVocabFromSelection();
+                }
+              : undefined
+          }
         />
       ) : null}
       {viewNote ? (

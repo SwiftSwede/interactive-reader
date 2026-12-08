@@ -12,6 +12,8 @@ import VideoSummaryTranslationStep from "@/components/VideoSummaryTranslationSte
 import AskTeacherButton from "@/components/ask/AskTeacherButton";
 import EndClassButton from "@/components/EndClassButton";
 import { getSessionPhase } from "@/lib/session-phase";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
 import { remainingMs } from "@/lib/writing";
 import {
   stepCopyForMode,
@@ -36,6 +38,7 @@ type TeacherWrite = {
 };
 
 type StepId = VideoSummaryStepId;
+type NavStepId = StepId | "class_vocab";
 
 const STEPS: { id: StepId; label: string }[] = (
   Object.keys(VIDEO_SUMMARY_COPY) as StepId[]
@@ -63,6 +66,7 @@ export default function VideoSummaryPlayer({
   freeWrite,
   teacherFreeWrites,
   recordingYoutubeUrl = null,
+  classVocabCards = [],
 }: {
   storyId: string;
   title: string;
@@ -85,9 +89,10 @@ export default function VideoSummaryPlayer({
   freeWrite: FreeWrite | null;
   teacherFreeWrites: TeacherWrite[];
   recordingYoutubeUrl?: string | null;
+  classVocabCards?: ClassVocabCard[];
 }) {
   const [now, setNow] = useState(() => Date.now());
-  const [step, setStep] = useState<StepId>(() => {
+  const [step, setStep] = useState<NavStepId>(() => {
     if (!sessionStartTime || !sessionEndTime) return "video";
     return getSessionPhase({
       sessionStartTime,
@@ -118,6 +123,19 @@ export default function VideoSummaryPlayer({
         )
       : "after";
   const live = phase === "live";
+  const showClassVocab = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
+  const steps = showClassVocab
+    ? [
+        ...STEPS,
+        { id: "class_vocab" as const, label: "Vocabulario de la clase" },
+      ]
+    : STEPS;
   const translateCopy = stepCopyForMode(VIDEO_SUMMARY_COPY.translate, live);
   const writingDone = Boolean(
     timerStartedAt && remainingMs(timerStartedAt, freeWriteMinutes, now) <= 0
@@ -126,7 +144,7 @@ export default function VideoSummaryPlayer({
   const canOpenTranslate =
     isTeacher || phase === "after" || (live && writingDone);
 
-  const safeIndex = STEPS.findIndex((row) => row.id === step);
+  const safeIndex = steps.findIndex((row) => row.id === step);
   const activeIndex = safeIndex < 0 ? 0 : safeIndex;
 
   useEffect(() => {
@@ -144,7 +162,10 @@ export default function VideoSummaryPlayer({
     if (step === "translate" && !canOpenTranslate) {
       setStep(canOpenWrite ? "write" : "video");
     }
-  }, [isTeacher, phase, step, canOpenWrite, canOpenTranslate]);
+    if (step === "class_vocab" && !showClassVocab) {
+      setStep(canOpenTranslate ? "translate" : "video");
+    }
+  }, [isTeacher, phase, step, canOpenWrite, canOpenTranslate, showClassVocab]);
 
   useEffect(() => {
     const supabase = createClient();
@@ -182,7 +203,12 @@ export default function VideoSummaryPlayer({
     };
   }, [sessionId]);
 
-  function goTo(id: StepId) {
+  function goTo(id: NavStepId) {
+    if (id === "class_vocab") {
+      if (!showClassVocab) return;
+      setStep(id);
+      return;
+    }
     if (id === "write" && !canOpenWrite) return;
     if (id === "translate" && !canOpenTranslate) return;
     setStep(id);
@@ -203,7 +229,7 @@ export default function VideoSummaryPlayer({
           viewToggle={viewToggle}
         />
         <nav className="step-progress mx-auto max-w-2xl px-2" aria-label="Pasos">
-          {STEPS.map((item, index) => {
+          {steps.map((item, index) => {
             const locked =
               (item.id === "write" && !canOpenWrite) ||
               (item.id === "translate" && !canOpenTranslate);
@@ -349,6 +375,14 @@ export default function VideoSummaryPlayer({
             ) : null}
           </>
         )}
+        {step === "class_vocab" ? (
+          <ClassVocabStep
+            sessionId={sessionId}
+            storyId={storyId}
+            cards={classVocabCards}
+            mode={isTeacher ? "teacher" : "student"}
+          />
+        ) : null}
         {!isTeacher && previewLevel == null ? (
           <AskTeacherButton
             layout="quiet-bar"

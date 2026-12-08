@@ -16,6 +16,7 @@ export default function SongLyricsMeaning({
   trackLookups,
   lookedUpWordIds,
   flagging,
+  classCapture = false,
 }: {
   bodyText: string;
   words: WordData[];
@@ -26,6 +27,7 @@ export default function SongLyricsMeaning({
   trackLookups: boolean;
   lookedUpWordIds?: string[];
   flagging?: WordFlagging;
+  classCapture?: boolean;
 }) {
   return (
     <div>
@@ -44,6 +46,7 @@ export default function SongLyricsMeaning({
             trackLookups={trackLookups}
             lookedUpWordIds={lookedUpWordIds}
             flagging={flagging}
+            classCapture={classCapture}
           />
         </div>
       </div>

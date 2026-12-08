@@ -18,6 +18,7 @@ export default function SceneDialogue({
   trackLookups,
   lookedUpWordIds,
   flagging,
+  classCapture = false,
 }: {
   data: LoadedStory;
   sceneIndex: number;
@@ -25,6 +26,7 @@ export default function SceneDialogue({
   trackLookups: boolean;
   lookedUpWordIds?: string[];
   flagging?: WordFlagging;
+  classCapture?: boolean;
 }) {
   const { story, words, expressions, movieTalkScenes } = data;
   const transcripts = splitTranscriptScenes(story.body_text);
@@ -115,6 +117,7 @@ export default function SceneDialogue({
         kind="movie_talk"
         flagging={flagging}
         lookedUpWordIds={lookedUpWordIds}
+        classCapture={classCapture}
         visibleSceneIndex={sceneIndex}
         highlightSpeaker={selected}
       />

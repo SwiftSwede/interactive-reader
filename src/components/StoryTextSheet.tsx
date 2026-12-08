@@ -26,6 +26,7 @@ type StoryTextSheetProps = {
   kind?: "story" | "dialogue" | "movie_talk" | "song";
   flagging?: WordFlagging;
   wordFlagState?: WordFlagStateControl;
+  classCapture?: boolean;
 };
 
 const FOCUSABLE =
@@ -46,6 +47,7 @@ export default function StoryTextSheet({
   kind,
   flagging,
   wordFlagState,
+  classCapture = false,
 }: StoryTextSheetProps) {
   const { present, exiting } = useSheetPresence(open);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -162,6 +164,7 @@ export default function StoryTextSheet({
             kind={kind}
             flagging={flagging}
             wordFlagState={wordFlagState}
+            classCapture={classCapture}
           />
         </div>
       </div>

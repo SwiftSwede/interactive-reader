@@ -88,7 +88,6 @@ export default async function ToolsPage() {
   if (!user) {
     return (
       <BrowsingShell
-        activeTab="herramientas"
         accountHref="/login"
         accountLabel="Entra"
       >
@@ -129,7 +128,6 @@ export default async function ToolsPage() {
 
   return (
     <BrowsingShell
-      activeTab="herramientas"
       previewLevel={preview?.level ?? null}
       askSurface="herramientas"
     >

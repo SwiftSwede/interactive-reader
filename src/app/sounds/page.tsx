@@ -20,7 +20,6 @@ export default async function SoundsPage() {
 
   return (
     <BrowsingShell
-      activeTab="herramientas"
       accountHref={user ? "/profile" : "/login"}
       accountLabel={user ? "Perfil" : "Entra"}
       askSurface={user ? "sonidos" : null}

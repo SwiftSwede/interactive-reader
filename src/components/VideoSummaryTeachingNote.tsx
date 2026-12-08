@@ -222,6 +222,7 @@ export function TeachingNoteMenu({
   textSide,
   onClose,
   onSaved,
+  onVocab,
 }: {
   rect: TeachingNoteAnchor;
   sessionId: string;
@@ -231,6 +232,7 @@ export function TeachingNoteMenu({
   textSide: VideoSummaryNoteSide;
   onClose: () => void;
   onSaved: (note: VideoSummaryTeachingNote) => void;
+  onVocab?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
@@ -270,6 +272,15 @@ export function TeachingNoteMenu({
         >
           Nota
         </button>
+        {onVocab ? (
+          <button
+            type="button"
+            className="selection-flag-menu-action"
+            onClick={onVocab}
+          >
+            Vocabulario
+          </button>
+        ) : null}
       </div>
       {open ? (
         <div className="selection-flag-menu-note">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import LessonHeader from "@/components/lesson/LessonHeader";
+import { StepCrossfade } from "@/components/lesson/StepCrossfade";
 import StepInstructions from "@/components/lesson/StepInstructions";
 import MicroExplanation from "@/components/MicroExplanation";
 import FreePreviewNotice from "@/components/FreePreviewNotice";
@@ -15,6 +16,8 @@ import SceneVideoQuestions from "@/components/movietalk/SceneVideoQuestions";
 import { PlaybackRateProvider } from "@/components/PlaybackRateContext";
 import { createClient } from "@/lib/supabase/client";
 import { getSessionPhase } from "@/lib/session-phase";
+import { classVocabStepVisible, type ClassVocabCard } from "@/lib/class-vocab";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
 import { recordStoryOpened } from "@/app/lesson/[slug]/actions";
 import {
   initMovieTalkLessonPacing,
@@ -92,6 +95,7 @@ export default function MovieTalkLessonSteps({
   lessonStepLocked: initialLocked = false,
   movieTalkClassAnswers: initialClassAnswers = {},
   savedResponses,
+  classVocabCards = [],
 }: {
   data: LoadedStory;
   sessionId?: string;
@@ -112,13 +116,14 @@ export default function MovieTalkLessonSteps({
   lessonStepLocked?: boolean;
   movieTalkClassAnswers?: Record<number, string>;
   savedResponses?: SavedComprehensionResponse[];
+  classVocabCards?: ClassVocabCard[];
 }) {
   const { story, movieTalkScenes, comprehensionQuestions } = data;
   const sceneFields = useMemo(
     () => toSceneFields(movieTalkScenes),
     [movieTalkScenes]
   );
-  const steps = useMemo(
+  const lessonSteps = useMemo(
     () => movieTalkStepList(story, sceneFields),
     [story, sceneFields]
   );
@@ -140,18 +145,31 @@ export default function MovieTalkLessonSteps({
   const classSaveTimer = useRef<number | null>(null);
   classAnswersRef.current = classAnswers;
 
-  const live =
-    readerMode !== "open" &&
-    Boolean(sessionStartTime) &&
-    Boolean(sessionEndTime) &&
-    getSessionPhase(
-      {
-        sessionStartTime: sessionStartTime as string,
-        sessionEndTime: sessionEndTime as string,
-        classEndedAt,
-      },
-      new Date(now)
-    ) === "live";
+  const phase: "before" | "live" | "after" =
+    readerMode !== "open" && sessionStartTime && sessionEndTime
+      ? getSessionPhase(
+          {
+            sessionStartTime,
+            sessionEndTime,
+            classEndedAt,
+          },
+          new Date(now)
+        )
+      : "before";
+  const live = phase === "live";
+  const showClassVocab = classVocabStepVisible({
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
+  const steps = showClassVocab
+    ? [
+        ...lessonSteps,
+        { id: "class_vocab" as const, label: "Vocabulario de la clase" },
+      ]
+    : lessonSteps;
   const studentLive = live && !isTeacher;
 
   const classIndex = useMemo(() => {
@@ -277,7 +295,7 @@ export default function MovieTalkLessonSteps({
     setActiveIndex(index);
     if (!isTeacher || !live || !sessionId) return;
     const stepId = steps[index]?.id;
-    if (!stepId) return;
+    if (!stepId || stepId === "class_vocab") return;
     setClassStep(stepId);
     void setMovieTalkLessonStep(sessionId, stepId).then((result) => {
       if (!result.ok) return;
@@ -329,7 +347,8 @@ export default function MovieTalkLessonSteps({
   const teacherPacing = isTeacher && live && Boolean(sessionId);
   const onStepButton = teacherPacing ? goWithClass : goTo;
   const showAsk = !isTeacher && previewLevel == null;
-  const parsed = active ? parseSceneStep(active.id) : null;
+  const parsed =
+    active && active.id !== "class_vocab" ? parseSceneStep(active.id) : null;
   const sceneRow = parsed
     ? movieTalkScenes.find((row) => row.scene_number === parsed.sceneNumber)
     : undefined;
@@ -414,7 +433,7 @@ export default function MovieTalkLessonSteps({
           {recordingYoutubeUrl ? (
             <RecordingBanner youtubeUrl={recordingYoutubeUrl} />
           ) : null}
-          <div key={active?.id} className="step-panel">
+          <StepCrossfade stepKey={active?.id ?? ""}>
             {active?.id === "warmup" ? (
               <>
                 <MovieTalkStepIntro
@@ -485,6 +504,7 @@ export default function MovieTalkLessonSteps({
                 trackLookups={trackLookups}
                 lookedUpWordIds={lookedUpWordIds}
                 flagging={flagging}
+                classCapture={Boolean(isTeacher && sessionId)}
               />
               </>
             ) : null}
@@ -496,7 +516,15 @@ export default function MovieTalkLessonSteps({
                 </p>
               </div>
             ) : null}
-          </div>
+            {active?.id === "class_vocab" && sessionId ? (
+              <ClassVocabStep
+                sessionId={sessionId}
+                storyId={story.id}
+                cards={classVocabCards}
+                mode={isTeacher ? "teacher" : "student"}
+              />
+            ) : null}
+          </StepCrossfade>
 
           <nav
             className={`step-nav${

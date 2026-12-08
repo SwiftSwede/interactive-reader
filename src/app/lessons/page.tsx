@@ -37,7 +37,6 @@ export default async function LessonsPage() {
 
   return (
     <BrowsingShell
-      activeTab="lecciones"
       previewLevel={preview?.level ?? null}
       askSurface="lecciones"
     >

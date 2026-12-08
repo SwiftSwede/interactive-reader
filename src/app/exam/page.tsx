@@ -12,6 +12,7 @@ import {
 import StoryAccessMessage from "@/components/StoryAccessMessage";
 import ExamSession from "@/components/ExamSession";
 import { EXAM_PROMPT_SELECT, mapExamPromptRow, type ExamPromptRow } from "@/lib/exam";
+import { loadClassVocabCards } from "@/lib/class-vocab";
 import type {
   ExamTask1Answer,
   ExamTask2CorrectionAnswer,
@@ -120,6 +121,10 @@ export default async function ExamPage({
     courseLevel,
     nextPath: lessonSessionNext("/exam", sessionToken),
   });
+  const classVocabCardsP = loadClassVocabCards(supabase, {
+    sessionId: access.session.id,
+    userId: user && profile?.role !== "teacher" ? user.id : null,
+  });
 
   let attended = false;
 
@@ -196,6 +201,7 @@ export default async function ExamPage({
       task1SubmittedAt={task1SubmittedAt}
       task2SubmittedAt={task2SubmittedAt}
       task3SubmittedAt={task3SubmittedAt}
+      classVocabCards={await classVocabCardsP}
     />
   );
 }

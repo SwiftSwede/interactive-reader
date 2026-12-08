@@ -23,6 +23,8 @@ const DAY_FILES: Record<string, { file: string; duration: number }> = {
   "7": { file: "/audio/iplo/day-7.m4a", duration: 1155.0 },
   // Unfilled final take; segments are on the unfilled timeline.
   "8": { file: "/audio/iplo/day-8.m4a", duration: 1123.22 },
+  "9": { file: "/audio/iplo/day-9.m4a", duration: 1133.72 },
+  // Filled: donor echo "Where do they live?" spliced at 157.9 (+1.16s); segments are on this timeline.
 };
 
 export default async function Page({

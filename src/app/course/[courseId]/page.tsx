@@ -82,7 +82,6 @@ export default async function SelfPacedCoursePage({
 
   return (
     <BrowsingShell
-      activeTab={null}
       previewLevel={previewLevel}
       accountHref={isTeacher ? "/teacher" : "/profile"}
       accountLabel={isTeacher ? "Inicio" : "Perfil"}

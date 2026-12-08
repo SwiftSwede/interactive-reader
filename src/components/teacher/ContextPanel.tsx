@@ -1,20 +1,58 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useTeacherPanel } from "./TeacherPanelContext";
 import { TEACHER_ICON_BUTTON } from "./teacher-ui";
 
 export const TEACHER_CONTEXT_PANEL_ID = "teacher-context-panel";
 
+const PANEL_MS = 200;
+
 export default function ContextPanel() {
-  const { content, closePanel } = useTeacherPanel();
+  const { content, open, closePanel, releaseContent } = useTeacherPanel();
   const panelRef = useRef<HTMLElement>(null);
-  const isOpen = content != null;
+  const presentRef = useRef(false);
+  const [present, setPresent] = useState(false);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (open) {
+      presentRef.current = true;
+      setPresent(true);
+      if (reduce) {
+        setShown(true);
+        return;
+      }
+      let second = 0;
+      const first = requestAnimationFrame(() => {
+        second = requestAnimationFrame(() => setShown(true));
+      });
+      return () => {
+        cancelAnimationFrame(first);
+        cancelAnimationFrame(second);
+      };
+    }
+
+    setShown(false);
+    if (!presentRef.current) return;
+    const timer = window.setTimeout(() => {
+      presentRef.current = false;
+      setPresent(false);
+      releaseContent();
+    }, reduce ? 0 : PANEL_MS + 40);
+    return () => clearTimeout(timer);
+  }, [open, releaseContent]);
+
+  useEffect(() => {
+    if (!shown) return;
     panelRef.current?.focus({ preventScroll: true });
+  }, [shown]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       if (document.querySelector("dialog[open]")) return;
@@ -22,15 +60,15 @@ export default function ContextPanel() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, closePanel]);
+  }, [open, closePanel]);
 
-  if (!isOpen) return null;
+  if (!present || content == null) return null;
 
   return (
-    <>
+    <div className="teacher-panel-slot" data-open={shown ? "true" : "false"}>
       <button
         type="button"
-        className="fixed inset-0 z-40 bg-text-primary/20 xl:hidden"
+        className="teacher-panel-scrim"
         aria-label="Cerrar panel"
         tabIndex={-1}
         onClick={closePanel}
@@ -39,8 +77,10 @@ export default function ContextPanel() {
         ref={panelRef}
         id={TEACHER_CONTEXT_PANEL_ID}
         tabIndex={-1}
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[360px] flex-col overflow-y-auto border-l border-paper-line bg-surface px-6 pt-4 pb-6 focus:outline-none xl:static xl:z-auto xl:h-full xl:w-[360px] xl:max-w-none xl:shrink-0"
+        className="teacher-panel"
         aria-label="Detalle"
+        aria-hidden={shown ? undefined : true}
+        inert={shown ? undefined : true}
       >
         <button
           type="button"
@@ -52,6 +92,6 @@ export default function ContextPanel() {
         </button>
         {content}
       </aside>
-    </>
+    </div>
   );
 }

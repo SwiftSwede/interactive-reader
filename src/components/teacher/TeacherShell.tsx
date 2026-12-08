@@ -146,7 +146,7 @@ export default function TeacherShell({
           />
         </aside>
 
-        <div className="flex min-h-0 min-w-0 flex-1">
+        <div className="teacher-stage flex min-h-0 min-w-0 flex-1">
           <main className="min-w-0 flex-1 overflow-y-auto">
             <div className="mx-auto max-w-[960px] px-6 py-8">
               {children}

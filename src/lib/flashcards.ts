@@ -23,7 +23,7 @@ import {
 
 export const FLASHCARDS_PER_SITTING = 5;
 
-export type FlashcardOrigin = "captured_word" | "deck" | "error_tag";
+export type FlashcardOrigin = "captured_word" | "deck" | "error_tag" | "class_vocab";
 
 export type FlashcardItem = {
   id: string;
@@ -60,7 +60,12 @@ export type FlashcardItemRow = {
   created_at: string;
 };
 
-const ORIGINS: readonly FlashcardOrigin[] = ["captured_word", "deck", "error_tag"];
+const ORIGINS: readonly FlashcardOrigin[] = [
+  "captured_word",
+  "deck",
+  "error_tag",
+  "class_vocab",
+];
 
 export function mapFlashcardItemRow(row: FlashcardItemRow): FlashcardItem | null {
   const origin = ORIGINS.find((value) => value === row.origin);
@@ -114,7 +119,7 @@ export function buildFlashcardDeck(input: {
   const cap = input.cap ?? FLASHCARDS_PER_SITTING;
   return input.owned
     .filter(({ item, state }) => {
-      if (!item.active || item.origin === "deck") return false;
+      if (!item.active || item.origin === "deck" || item.origin === "class_vocab") return false;
       if (input.level === null && item.origin !== "captured_word") return false;
       return isFlashcardDue(state, input.now);
     })
@@ -129,6 +134,19 @@ export function buildFlashcardDeck(input: {
 }
 
 export function toFlashcardSessionItem(owned: OwnedFlashcard): SessionItem | null {
+  if (owned.item.content.format === "translation") {
+    const prompt = stringOf(owned.item.content.prompt);
+    const answer = stringOf(owned.item.content.answer);
+    if (!prompt || !answer) return null;
+    return {
+      id: owned.item.id,
+      format: "translation",
+      repaso: owned.state.rounds > 0,
+      prompt,
+      options: null,
+      source: "flashcard",
+    };
+  }
   const text = stringOf(owned.item.content.text);
   if (!text || !text.includes("___")) return null;
   return {

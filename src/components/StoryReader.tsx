@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { getProfile } from "@/lib/auth-server";
 import SoundVideoProvider from "@/components/SoundVideoProvider";
 import StorySteps from "@/components/StorySteps";
 import VideoSummaryPlayer from "@/components/VideoSummaryPlayer";
@@ -12,6 +13,7 @@ import type { SavedComprehensionResponse } from "@/components/ComprehensionQuest
 import type { SavedPersonalResponse } from "@/lib/personal-responses";
 import type { WordTimestamp } from "@/components/InteractiveStory";
 import type { CourseLevel, WordFlagging } from "@/types";
+import type { ClassVocabCard } from "@/lib/class-vocab";
 import type { LessonViewToggle } from "@/lib/student-preview";
 import type { SavedSongAttempt } from "@/lib/services/songAttempts";
 import {
@@ -106,6 +108,8 @@ export default async function StoryReader({
   lessonStepLocked = false,
   songClassAnswers = {},
   movieTalkClassAnswers = {},
+  classVocabCards = [],
+  startAtPractice = false,
 }: {
   data: LoadedStory;
   allowReveal?: boolean;
@@ -134,6 +138,8 @@ export default async function StoryReader({
   lessonStepLocked?: boolean;
   songClassAnswers?: Record<number, string>;
   movieTalkClassAnswers?: Record<number, string>;
+  classVocabCards?: ClassVocabCard[];
+  startAtPractice?: boolean;
 }) {
   const { story, pronunciationDrill } = data;
 
@@ -222,6 +228,7 @@ export default async function StoryReader({
         freeWrite={freeWrite}
         teacherFreeWrites={teacherFreeWrites}
         recordingYoutubeUrl={recordingYoutubeUrl}
+        classVocabCards={classVocabCards}
       />
     );
   }
@@ -232,7 +239,7 @@ export default async function StoryReader({
     data: { user },
   } = await userPromise;
 
-  const [soundVideos, pronunciationSession] = await Promise.all([
+  const [soundVideos, pronunciationSession, profile] = await Promise.all([
     soundVideosPromise,
     loadPronunciationSession(supabase, {
       storyId: story.id,
@@ -241,6 +248,7 @@ export default async function StoryReader({
       storySessionStart: sessionStartTime,
       userId: user?.id ?? null,
     }),
+    user ? getProfile(user.id) : Promise.resolve(null),
   ]);
 
   let choralCompleted = false;
@@ -323,6 +331,9 @@ export default async function StoryReader({
         movieTalkClassAnswers={movieTalkClassAnswers}
         practiceLockedHint={practiceLockedHint}
         practiceRecordingYoutubeUrl={practiceRecordingYoutubeUrl}
+        welcomeSeen={Boolean(profile?.welcomeSeenAt)}
+        classVocabCards={classVocabCards}
+        startAtPractice={startAtPractice}
       />
     </SoundVideoProvider>
   );

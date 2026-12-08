@@ -1,5 +1,6 @@
 import BrowsingShell from "@/components/shell/BrowsingShell";
 import WelcomeCard from "@/components/WelcomeCard";
+import { WelcomeFrame } from "@/components/WelcomeGate";
 import { requireBrowsingStudent } from "@/lib/browsing-auth";
 import WelcomeContinueButton from "./WelcomeContinueButton";
 
@@ -12,15 +13,14 @@ export default async function WelcomePage() {
 
   return (
     <BrowsingShell
-      activeTab="inicio"
       previewLevel={preview?.level ?? null}
       askSurface="inicio"
     >
-      <section className="pt-6">
+      <WelcomeFrame frame="browsing">
         <WelcomeCard>
           <WelcomeContinueButton />
         </WelcomeCard>
-      </section>
+      </WelcomeFrame>
     </BrowsingShell>
   );
 }

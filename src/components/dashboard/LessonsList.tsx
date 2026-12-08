@@ -2,24 +2,11 @@
 
 import { useMemo, useState } from "react";
 import LessonCard from "@/components/dashboard/LessonCard";
+import { lessonFilterChips, lessonsForFilter } from "@/lib/activities";
 import { courseMonthHeading, type DashboardLesson } from "@/lib/dashboard";
+import type { SessionType } from "@/lib/activities";
 
-type FilterId =
-  | "todos"
-  | "story"
-  | "writing"
-  | "exam"
-  | "video_summary"
-  | "presentation";
-
-const FILTERS: { id: FilterId; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "story", label: "Historias" },
-  { id: "writing", label: "Escritura" },
-  { id: "exam", label: "Exámenes" },
-  { id: "video_summary", label: "Traducción" },
-  { id: "presentation", label: "Presentación" },
-];
+type FilterId = "todos" | SessionType;
 
 const PAGE_SIZE = 12;
 
@@ -37,14 +24,20 @@ export default function LessonsList({
   const [filter, setFilter] = useState<FilterId>("todos");
   const [visible, setVisible] = useState(PAGE_SIZE);
 
+  const chips = useMemo(
+    () =>
+      lessonFilterChips(
+        groups.flatMap((group) => group.lessons.map((lesson) => lesson.sessionType))
+      ),
+    [groups]
+  );
+
   const filteredGroups = useMemo(
     () =>
       groups
         .map((group) => ({
           ...group,
-          lessons: group.lessons.filter((lesson) =>
-            filter === "todos" ? true : lesson.sessionType === filter
-          ),
+          lessons: lessonsForFilter(group.lessons, filter),
         }))
         .filter((group) => group.lessons.length > 0),
     [filter, groups]
@@ -60,20 +53,12 @@ export default function LessonsList({
   const shown = flat.slice(0, visible);
   const hasMore = flat.length > visible;
 
-  if (flat.length === 0) {
-    return (
-      <p className="mt-8 text-center text-body-main text-text-secondary">
-        No hay clases de ese tipo todavía.
-      </p>
-    );
-  }
-
   let lastHeading = "";
 
   return (
     <>
       <div className="mt-4 flex flex-wrap gap-2">
-        {FILTERS.map((chip) => {
+        {chips.map((chip) => {
           const active = filter === chip.id;
           return (
             <button
@@ -94,6 +79,12 @@ export default function LessonsList({
           );
         })}
       </div>
+
+      {flat.length === 0 ? (
+        <p className="mt-8 text-center text-body-main text-text-secondary">
+          No hay clases de ese tipo todavía.
+        </p>
+      ) : null}
 
       <ul className="mt-6 flex flex-col gap-2">
         {shown.map((row) => {

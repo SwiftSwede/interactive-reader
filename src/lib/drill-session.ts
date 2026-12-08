@@ -33,6 +33,8 @@ export type SessionItem =
       repaso: boolean;
       prompt: string;
       options: string[] | null;
+      /** Flashcards grade on their own route. Drill items leave this unset. */
+      source?: "flashcard";
     };
 
 export type InlineSpan =

@@ -18,6 +18,8 @@ export type FlashcardCaptureResult =
 export type FlashcardCaptureControl = {
   preview: (word: WordData) => CaptureCard | null;
   save: (word: WordData) => Promise<FlashcardCaptureResult>;
+  /** Teacher plus writes the class list. Students keep the collection. */
+  purpose?: "collection" | "class";
 };
 
 type CaptureStep = "idle" | "confirm" | "saving" | "added" | "exists" | "error";
@@ -141,6 +143,7 @@ function WordTooltip({
   const displayTranslation = expression
     ? expression.spanish_translation
     : word.spanish_translation;
+  const classList = capture?.purpose === "class";
   const capturePreview = useMemo(
     () =>
       isActive && capture && displayTranslation.trim()
@@ -324,7 +327,11 @@ function WordTooltip({
                   e.stopPropagation();
                   setCaptureStep((step) => (step === "idle" ? "confirm" : step));
                 }}
-                aria-label="Guardar como tarjeta"
+                aria-label={
+                  classList
+                    ? "Añadir al vocabulario de la clase"
+                    : "Guardar como tarjeta"
+                }
                 aria-expanded={captureStep !== "idle"}
                 type="button"
               >
@@ -332,7 +339,7 @@ function WordTooltip({
               </button>
             ) : null}
           </div>
-          {capturePreview && captureStep === "idle" && !saved ? (
+          {capturePreview && captureStep === "idle" && !saved && !classList ? (
             <MicroExplanation
               text={FLASHCARD_PLUS_CALLOUT}
               dismissKey="flashcard-plus"
@@ -351,8 +358,12 @@ function WordTooltip({
                 <p className="word-capture-status" role="status">
                   <Check size={16} strokeWidth={1.75} aria-hidden />
                   {captureStep === "added"
-                    ? "Guardada en tus tarjetas."
-                    : "Ya está en tus tarjetas."}
+                    ? classList
+                      ? "Añadida al vocabulario de la clase."
+                      : "Guardada en tus tarjetas."
+                    : classList
+                      ? "Ya está en el vocabulario de la clase."
+                      : "Ya está en tus tarjetas."}
                 </p>
               ) : (
                 <>
@@ -384,7 +395,7 @@ function WordTooltip({
                         void handleCaptureSave();
                       }}
                     >
-                      Guardar tarjeta
+                      {classList ? "Añadir a la clase" : "Guardar tarjeta"}
                     </ActionButton>
                   </div>
                 </>

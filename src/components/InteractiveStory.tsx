@@ -8,6 +8,7 @@ import WordTooltip, {
 } from "./WordTooltip";
 import StoryAudioPlayer from "./StoryAudioPlayer";
 import { captureWordFlashcard, recordWordLookup } from "@/app/lesson/[slug]/actions";
+import { addClassVocabFromWord } from "@/app/class-vocab/actions";
 import { buildCaptureCard } from "@/lib/flashcard-capture";
 import {
   audioHighlightMode,
@@ -167,6 +168,8 @@ type InteractiveStoryProps = {
   storyId?: string;
   sessionId?: string;
   trackLookups?: boolean;
+  /** Teacher on a session: the plus writes the class list, not a personal card. */
+  classCapture?: boolean;
   lookedUpWordIds?: string[];
   hideAudio?: boolean;
   kind?: "story" | "dialogue" | "movie_talk" | "song";
@@ -190,6 +193,7 @@ export default function InteractiveStory({
   storyId,
   sessionId,
   trackLookups = false,
+  classCapture = false,
   lookedUpWordIds = [],
   hideAudio = false,
   kind = "story",
@@ -912,6 +916,35 @@ export default function InteractiveStory({
   );
 
   const flashcardCapture = useMemo<FlashcardCaptureControl | undefined>(() => {
+    if (classCapture && storyId && sessionId) {
+      return {
+        purpose: "class",
+        preview: (word) =>
+          buildCaptureCard({
+            bodyText,
+            kind,
+            tappedPosition: word.position,
+            positions: word.expression_id
+              ? [...(expressionPositions.get(word.expression_id) ?? [])]
+              : [word.position],
+          }),
+        save: async (word) => {
+          try {
+            const result = await addClassVocabFromWord({
+              wordId: word.id,
+              storyId,
+              sessionId,
+            });
+            return result.ok
+              ? { ok: true, status: result.status === "hidden" ? "exists" : result.status }
+              : result;
+          } catch (error) {
+            console.error("addClassVocabFromWord failed:", error);
+            return { ok: false, error: "Algo salió mal. Intenta de nuevo." };
+          }
+        },
+      };
+    }
     if (!trackLookups || !storyId) return undefined;
     return {
       preview: (word) =>
@@ -940,7 +973,7 @@ export default function InteractiveStory({
         }
       },
     };
-  }, [trackLookups, storyId, bodyText, kind, expressionPositions]);
+  }, [classCapture, sessionId, trackLookups, storyId, bodyText, kind, expressionPositions]);
 
   const handleDismiss = useCallback(() => {
     setActivePosition(null);

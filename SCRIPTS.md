@@ -378,6 +378,18 @@ npx tsx scripts/seed-flashcards.ts
 **Flags:** `--dry-run` (counts only).
 **Cost / time / status:** Ran against production 2026-12-04 (17 + 612 inserted). No AI cost. Requires `supabase/migrations/20261204_slice101_flashcards.sql` and the error-tag catalog.
 
+### Import class vocab (Slice 103)
+
+Loads a Hermes JSON list into `flashcard_items` with origin `class_vocab`. Each row needs `word`, `spanish`, `sentence`, `format` (`cloze` or `sentence_translation`), and `session` (`session_id`, or `course_id` plus `date`). The same word and sentence on that session is a no-op. A card Kyle already quit stays inactive. A row with no Spanish, an unknown session, or a word that is not in the sentence is logged and skipped. The teacher list on that session has the same importer as a paste box.
+
+```bash
+npx tsx scripts/import-class-vocab.ts --file batch.json --dry-run
+npx tsx scripts/import-class-vocab.ts --file batch.json
+```
+
+**Flags:** `--file` (required), `--dry-run` (resolves sessions and prints rows, no writes).
+**Cost / time / status:** No AI cost. Requires `supabase/migrations/20261208_slice103_class_vocab.sql`.
+
 ### Seed the evaluación bank (/evaluacion)
 
 Loads `scripts/evaluacion-bank-v1.ts` (60 structures, one placement and one draft confirmation item each) into `eval_structures` and `eval_items`. Validates every item rule first and writes nothing if one fails. New items land as `draft`. A re-run never touches `status`, so Kyle's approvals and retirements stay put. An existing item whose content changed is logged and left alone unless you pass `--force`, which is refused once any `eval_attempts` row exists (retire the old item and add a new one instead). Never touches attempts, answers, or error tags.

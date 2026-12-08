@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import InAppBrowserRedirect, {
   PostHogIdentity,
 } from "@/components/InAppBrowserRedirect";
+import StudentTabBar from "@/components/shell/StudentTabBar";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <InAppBrowserRedirect />
         <PostHogIdentity />
         {children}
+        <StudentTabBar />
         <Analytics />
       </body>
     </html>

@@ -15,6 +15,7 @@ import {
   type PresentationResponseRow,
 } from "@/lib/presentation";
 import type { PresentationVocabNote } from "@/types";
+import { loadClassVocabCards } from "@/lib/class-vocab";
 
 export async function generateMetadata({
   searchParams,
@@ -95,7 +96,7 @@ export default async function PresentationPage({
   const responseSelect =
     "id, presentation_prompt_id, user_id, course_session_id, segment_id, question_id, response_text, revealed_answer, revealed_at, submitted_at";
 
-  const [promptResult, noteResult, courseResult] = await Promise.all([
+  const [promptResult, noteResult, courseResult, classVocabCards] = await Promise.all([
     supabase
       .from("presentation_prompts")
       .select(
@@ -114,6 +115,10 @@ export default async function PresentationPage({
       .select("teacher_id, level")
       .eq("id", access.session.courseId)
       .maybeSingle(),
+    loadClassVocabCards(supabase, {
+      sessionId: access.session.id,
+      userId: user && profile?.role !== "teacher" ? user.id : null,
+    }),
   ]);
 
   const teacherUserId =
@@ -213,6 +218,7 @@ export default async function PresentationPage({
       classAnswers={classAnswers}
       teacherUserId={teacherUserId}
       vocabNotes={vocabNotes}
+      classVocabCards={classVocabCards}
     />
   );
 }

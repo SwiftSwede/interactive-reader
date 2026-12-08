@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -19,6 +20,13 @@ type NavItem = {
   exact?: boolean;
 };
 
+type IndicatorBox = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
 const NAV: NavItem[] = [
   { href: "/teacher", label: "Este mes", icon: Home, exact: true },
   { href: "/teacher/groups", label: "Grupos", icon: Users },
@@ -28,15 +36,64 @@ const NAV: NavItem[] = [
   { href: "/teacher/content", label: "Contenido", icon: BookOpen },
 ];
 
+const LINK_CLASS =
+  "relative z-[1] flex min-h-11 items-center gap-3 rounded-l-none rounded-r-card border-l-[3px] border-l-transparent px-3 text-label-md";
+
 export default function TeacherNav({
   onNavigate,
 }: {
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const listRef = useRef<HTMLUListElement>(null);
+  const [box, setBox] = useState<IndicatorBox | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active || active.offsetHeight === 0) {
+        setBox(null);
+        return;
+      }
+      setBox({
+        x: active.offsetLeft,
+        y: active.offsetTop,
+        width: active.offsetWidth,
+        height: active.offsetHeight,
+      });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
   return (
-    <ul className="flex flex-col gap-1 pr-2">
+    <ul
+      ref={listRef}
+      className="teacher-nav relative flex flex-col gap-1 pr-2"
+      data-ready={ready ? "true" : "false"}
+    >
+      {box ? (
+        <span
+          className="teacher-nav-indicator"
+          style={{
+            width: box.width,
+            height: box.height,
+            transform: `translate(${box.x}px, ${box.y}px)`,
+          }}
+          aria-hidden="true"
+        />
+      ) : null}
       {NAV.map((item) => {
         const Icon = item.icon;
         const disabled = item.href == null;
@@ -44,13 +101,11 @@ export default function TeacherNav({
           !disabled && item.href
             ? isTeacherNavActive(pathname, item.href)
             : false;
-        const className = `flex min-h-11 items-center gap-3 rounded-l-none rounded-r-card border-l-[3px] px-3 text-label-md transition-colors ${
-          disabled
-            ? "cursor-not-allowed border-l-transparent text-text-muted"
-            : active
-              ? "border-l-accent bg-surface-hover text-text-primary"
-              : "border-l-transparent text-text-secondary hover:bg-surface-hover hover:text-text-primary"
-        }`;
+        const className = disabled
+          ? `${LINK_CLASS} cursor-not-allowed text-text-muted`
+          : active
+            ? `${LINK_CLASS} text-text-primary`
+            : `${LINK_CLASS} text-text-secondary hover:bg-surface-hover hover:text-text-primary`;
 
         const inner = (
           <>

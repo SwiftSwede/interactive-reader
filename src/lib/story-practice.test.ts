@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   canShowStoryPractice,
+  firstPracticeStepIndex,
   isStoryPracticeGated,
   pickPronunciationStart,
   pickPronunciationStartForStory,
@@ -216,6 +217,33 @@ describe("pickPronunciationStartForStory", () => {
       beforeClass2
     );
     assert.equal(start, class2Start);
+  });
+});
+
+describe("firstPracticeStepIndex", () => {
+  test("opens Dictado when the story has the practice audio", () => {
+    assert.equal(
+      firstPracticeStepIndex([
+        "story",
+        "comprehension",
+        "personal",
+        "dictation",
+        "choral",
+        "pronunciation",
+      ]),
+      3
+    );
+  });
+
+  test("opens Pronunciación when dictado and coral are absent", () => {
+    assert.equal(
+      firstPracticeStepIndex(["story", "comprehension", "pronunciation"]),
+      2
+    );
+  });
+
+  test("stays on the story when practice is still hidden", () => {
+    assert.equal(firstPracticeStepIndex(["story", "comprehension"]), 0);
   });
 });
 
