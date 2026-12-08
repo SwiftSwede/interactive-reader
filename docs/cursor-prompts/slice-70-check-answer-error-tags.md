@@ -108,3 +108,6 @@ Transcript-mining workflow established: Kyle drops Zoom recording transcripts (m
 - near vs close is a dialect preference, NOT an error: never tag or correct it (Kyle, class 7).
 - actual -> current filed as false_friend evidence (class 7); cards in vault flashcard-examples-error-tags.md.
 - Commit: 9b11f59 (route.ts only; catalog stays 37; tests 14/14).
+
+## Correction (2026-12-04)
+The class 7 entries above were dated 2026-11-27 by cadence assumption; the class actually happened Friday 2026-12-04 (next class Dec 11). Vault batch dates corrected to 2026-12-04. Commit messages 9b11f59/a891523 keep the wrong date but the rulings themselves are unaffected. Standing rule: confirm the class Friday date with Kyle (or the transcript filename) before dating any report or batch; do not infer it from the weekly cadence.
