@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import InAppBrowserRedirect, {
   PostHogIdentity,
 } from "@/components/InAppBrowserRedirect";
+import BrowsingPageFade from "@/components/shell/BrowsingPageFade";
 import StudentTabBar from "@/components/shell/StudentTabBar";
 
 const lora = Lora({
@@ -41,8 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <InAppBrowserRedirect />
         <PostHogIdentity />
-        {children}
-        <StudentTabBar />
+        <BrowsingPageFade page={children} tabBar={<StudentTabBar />} />
         <Analytics />
       </body>
     </html>

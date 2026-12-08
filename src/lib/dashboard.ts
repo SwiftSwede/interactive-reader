@@ -6,9 +6,7 @@ import {
   studentSessionPath,
   type SessionType,
 } from "@/lib/activities";
-import { loadStudentProgress } from "@/lib/progress";
 import {
-  ensureSelfPacedEnrollments,
   getOwnedGrants,
   loadSelfPacedCards,
   studentCanAccessSelfPacedCourse,
@@ -51,11 +49,6 @@ export type DashboardData = {
   zoomUrl: string | null;
   resume: { title: string; href: string } | null;
   selfPacedCourses: SelfPacedCourseCard[];
-  practice: {
-    dictationAttempts: number;
-    wordsLookedUp: number;
-    pronunciationSessions: number;
-  };
 };
 
 type ContentRefs = {
@@ -424,25 +417,9 @@ export async function loadDashboard(
     zoomUrl: null,
     resume: null,
     selfPacedCourses: [],
-    practice: {
-      dictationAttempts: 0,
-      wordsLookedUp: 0,
-      pronunciationSessions: 0,
-    },
   };
 
   try {
-    if (!options?.previewAsLevel) {
-      try {
-        await ensureSelfPacedEnrollments(userId);
-      } catch (error) {
-        console.error(
-          "ensureSelfPacedEnrollments:",
-          error instanceof Error ? error.message : error
-        );
-      }
-    }
-
     const enrollmentPromise = options?.previewAsLevel
       ? Promise.resolve({ data: [] as never[], error: null })
       : supabase
@@ -477,7 +454,6 @@ export async function loadDashboard(
       enrollmentResult,
       previewCoursesResult,
       previewSelfPacedResult,
-      progress,
       writingRows,
       progressRows,
       freeWriteRows,
@@ -487,7 +463,6 @@ export async function loadDashboard(
       enrollmentPromise,
       previewCoursesPromise,
       previewSelfPacedPromise,
-      loadStudentProgress(supabase, userId, classroomLevel),
       safeSelect<{ writing_prompt_id: string }>("writing_submissions", () =>
         supabase
           .from("writing_submissions")
@@ -766,11 +741,6 @@ export async function loadDashboard(
       zoomUrl: active?.enrollment.course.zoom_url ?? null,
       resume: pickResumeLesson(lessons, older, inProgressStories),
       selfPacedCourses,
-      practice: {
-        dictationAttempts: progress.dictationTrend.length,
-        wordsLookedUp: progress.wordsLookedUp,
-        pronunciationSessions: progress.pronunciationHistory.length,
-      },
     };
   } catch (error) {
     console.error("loadDashboard failed:", error);

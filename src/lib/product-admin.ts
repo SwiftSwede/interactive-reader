@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AppError } from "@/lib/errors";
+import { ensureSelfPacedEnrollments } from "@/lib/library-access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { LibraryLevel, ProductKind } from "@/types";
 
@@ -277,7 +278,16 @@ export async function grantProduct(input: {
     product_id: input.productId,
     stripe_checkout_session_id: null,
   });
-  if (!error) return "granted";
-  if (error.code === "23505") return "already";
-  throw new AppError(error.message, "PURCHASE_GRANT_FAILED", 500);
+  if (error && error.code !== "23505") {
+    throw new AppError(error.message, "PURCHASE_GRANT_FAILED", 500);
+  }
+  try {
+    await ensureSelfPacedEnrollments(input.studentId);
+  } catch (enrollError) {
+    console.error(
+      "ensureSelfPacedEnrollments:",
+      enrollError instanceof Error ? enrollError.message : enrollError
+    );
+  }
+  return error ? "already" : "granted";
 }

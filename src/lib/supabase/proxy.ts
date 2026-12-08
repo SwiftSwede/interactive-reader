@@ -1,21 +1,33 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import {
+  applyVerifiedUserHeaders,
+  type VerifiedSessionUser,
+} from "./forwarded-auth";
 import { getSupabaseAnonKey, getSupabaseUrl } from "./keys";
 
-function passThrough(request: NextRequest) {
+type PendingCookie = {
+  name: string;
+  value: string;
+  options?: Parameters<NextResponse["cookies"]["set"]>[2];
+};
+
+function forward(request: NextRequest, user: VerifiedSessionUser | null) {
   const headers = new Headers(request.headers);
   headers.set("x-pathname", request.nextUrl.pathname);
+  applyVerifiedUserHeaders(headers, user);
   return NextResponse.next({ request: { headers } });
 }
 
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = passThrough(request);
+  let pendingCookies: PendingCookie[] = [];
+  let pendingHeaders: Record<string, string> = {};
 
   const url = getSupabaseUrl();
   const key = getSupabaseAnonKey();
 
   if (!url || !key) {
-    return supabaseResponse;
+    return forward(request, null);
   }
 
   const supabase = createServerClient(url, key, {
@@ -25,19 +37,23 @@ export async function updateSession(request: NextRequest) {
       },
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        supabaseResponse = passThrough(request);
-        cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
-        );
-        Object.entries(headers).forEach(([header, value]) =>
-          supabaseResponse.headers.set(header, value)
-        );
+        pendingCookies = cookiesToSet;
+        pendingHeaders = headers ?? {};
       },
     },
   });
 
   // Refresh the auth token. Do not put logic between createServerClient and this call.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  return supabaseResponse;
+  const response = forward(request, user);
+  pendingCookies.forEach(({ name, value, options }) => {
+    response.cookies.set(name, value, options);
+  });
+  Object.entries(pendingHeaders).forEach(([header, value]) => {
+    response.headers.set(header, value);
+  });
+  return response;
 }

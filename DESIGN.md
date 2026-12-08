@@ -72,6 +72,7 @@ motion:
   karaoke_highlight: "200ms ease-smooth-out. Duration stays 200ms."
   sticky_bar_enter: "180ms ease-smooth-out. Audio bar and character band."
   sheets_and_steps: "Ver el texto, Cómo, and word help: 200ms --ease-smooth-out rise, symmetric. Reduced motion keeps a short fade and drops the slide. Lesson steps: 180ms rise in and drop out."
+  browsing_tab_page: "Switching Inicio, Lecciones, or Herramientas fades the page body to paper in 200ms --ease-smooth-out and leaves it blank until the next body fades in. Header and tab bar stay. Reduced motion cuts."
   trigger_pop: "Dialogs only, transform-origin center. 250ms ease-smooth-out, scale 0.96 plus fade. Reduced motion keeps the fade and drops the scale. Selection and Traducción note menus show immediately. Bottom sheets and the teacher side panel stay on their edge slides."
   unused: "Bounce easings are defined and not used. No bounce or rotation. No scale on chrome except sound-chart cells (see Guía de sonidos), ActionButton, the shared teacher buttons in teacher-ui.ts, the student tab bar, the lesson step buttons, and trigger_pop."
 layout:
@@ -733,7 +734,7 @@ Pages: Inicio (dashboard), Lecciones (lesson list), Herramientas (tools), Perfil
 - **Bottom tab bar** with 3 tabs: Inicio, Lecciones, Herramientas
 - Tab bar is 56px tall, fixed at the bottom of the screen
 - Tab labels use `label-md` (Roboto Flex, 14px, 600)
-- Active tab: `--accent` (terracotta) text color. One 4px terracotta dot sits above the active tab and travels there in 200ms `--ease-smooth-out`. `prefers-reduced-motion`: the dot jumps. Each tab scales to 0.97 while pressed, same as ActionButton.
+- Active tab: `--accent` (terracotta) text color. One 4px terracotta dot sits above the active tab and travels there in 200ms `--ease-smooth-out`. The page body fades to the paper background in that same 200ms and stays blank until the next body fades in. The header and the tab bar stay. `prefers-reduced-motion`: the dot jumps and the body cuts. Each tab scales to 0.97 while pressed, same as ActionButton.
 - Inactive tabs: `--text-muted` color
 - Tab icons (Lucide, 20px): Home (Inicio), BookOpen (Lecciones), Wrench or LayoutGrid (Herramientas)
 - Content area has bottom padding so content never hides behind the tab bar: 72px on mobile (56px bar + 16px gap) and 88px from the desktop breakpoint up (56px bar + 16px float + 16px gap), plus the safe area

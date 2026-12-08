@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AUTH_NEXT_COOKIE, isEmailOtpKind, resolveAuthNext } from "@/lib/auth";
 import { getAppOrigin, promoteTeacherIfNeeded } from "@/lib/auth-server";
+import { ensureSelfPacedEnrollments } from "@/lib/library-access";
 import { createClient } from "@/lib/supabase/server";
 
 export type VerifyOtpResult =
@@ -45,6 +46,14 @@ async function finishLogin(nextPath: string): Promise<void> {
   } = await supabase.auth.getUser();
   if (user) {
     await promoteTeacherIfNeeded(user.id, user.email);
+    try {
+      await ensureSelfPacedEnrollments(user.id);
+    } catch (error) {
+      console.error(
+        "ensureSelfPacedEnrollments:",
+        error instanceof Error ? error.message : error
+      );
+    }
   }
   const cookieStore = await cookies();
   cookieStore.delete(AUTH_NEXT_COOKIE);

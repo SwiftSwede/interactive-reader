@@ -9,6 +9,7 @@ import {
   browsingTabForPath,
   type BrowsingTab,
 } from "@/lib/browsing-tab";
+import { useBeginBrowsingLeave } from "@/components/shell/BrowsingPageFade";
 
 const TABS: {
   id: BrowsingTab;
@@ -38,6 +39,7 @@ function plainClick(event: MouseEvent<HTMLAnchorElement>) {
 
 export default function StudentTabBar() {
   const pathname = usePathname();
+  const beginLeave = useBeginBrowsingLeave();
   const visible = browsingTabBarVisible(pathname);
   const pathTab = browsingTabForPath(pathname);
   const [pending, setPending] = useState<BrowsingTab | null>(null);
@@ -113,6 +115,7 @@ export default function StudentTabBar() {
                 onClick={(event) => {
                   if (!plainClick(event) || tab.id === shown) return;
                   setPending(tab.id);
+                  beginLeave();
                 }}
                 className={`action-press relative flex h-full min-h-11 flex-col items-center justify-center gap-0.5 text-label-md ${
                   active ? "text-accent" : "text-text-muted hover:text-text-secondary"

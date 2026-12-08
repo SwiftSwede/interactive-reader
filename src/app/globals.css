@@ -1049,6 +1049,23 @@ button.exam-vocab-item:disabled {
   transition: transform 200ms var(--ease-smooth-out);
 }
 
+.browsing-page {
+  display: flex;
+  min-height: 100%;
+  flex: 1;
+  flex-direction: column;
+}
+
+.browsing-body {
+  opacity: 1;
+  transition: opacity 200ms var(--ease-smooth-out);
+}
+
+.browsing-page[data-leaving="true"] .browsing-body {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Teacher right panel: phone slides from the right; wide screens open the column. */
 .teacher-panel-slot {
   position: relative;
@@ -3075,6 +3092,10 @@ body.sticky-character-band-active {
   }
 
   .student-tabs[data-ready="true"] .student-tab-mark {
+    transition: none;
+  }
+
+  .browsing-body {
     transition: none;
   }
 }

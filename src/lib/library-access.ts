@@ -269,6 +269,7 @@ export async function getOwnedGrants(userId: string): Promise<OwnedGrants> {
   return grantsFromItems(items);
 }
 
+/** Writes missing course rows for purchases. Call this at login and when a product is granted, not on each page. */
 export async function ensureSelfPacedEnrollments(userId: string): Promise<void> {
   const admin = createAdminClient();
   const grants = await getOwnedGrants(userId);
