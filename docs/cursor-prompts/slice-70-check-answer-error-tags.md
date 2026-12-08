@@ -101,3 +101,10 @@ Transcript-mining workflow established: Kyle drops Zoom recording transcripts (m
 
 ## 2026-11-24 (gerunds and infinitives merge)
 - Kyle ruled: `gerund_after_preposition` + `negative_infinitive` are one family (form of the verb, not position). Survivor is the `gerund_after_preposition` row, renamed in place to `gerunds_and_infinitives` ("Gerunds and infinitives"). `negative_infinitive` refs re-point then the row is deleted. Catalog 37 → 36. Grammar seeds `infinitive_clauses` / `gerunds` untouched. Spec: `docs/cursor-prompts/slice-97-verb-form-tag-merge.md`.
+
+## 2026-11-27 (Paola class 7) - Kyle ruled: fold 2 candidates into existing tags, no new rows
+- "the most people" -> fold into article_usage gloss: "No article with most: 'the most people' becomes 'most people' or 'most of the people'." Evidence: Paola class 7.
+- "return at the office" / "go to home" -> fold into preposition_partner gloss: "Verbs of returning and going fix their prepositions: 'return at the office' becomes 'return to the office'; 'go to home' becomes 'go home' (home takes no to)." Evidence: Paola class 7.
+- near vs close is a dialect preference, NOT an error: never tag or correct it (Kyle, class 7).
+- actual -> current filed as false_friend evidence (class 7); cards in vault flashcard-examples-error-tags.md.
+- Commit: 9b11f59 (route.ts only; catalog stays 37; tests 14/14).
