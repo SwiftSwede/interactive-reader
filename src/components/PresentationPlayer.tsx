@@ -404,6 +404,7 @@ export default function PresentationPlayer({
 
   const goTo = useCallback(
     (next: PresentationStep) => {
+      setClassVocabOn(false);
       const resolved = resolvePresentationStep(next, prompt);
       setStep(resolved);
       if (!writeStepRef.current) return;
@@ -423,6 +424,7 @@ export default function PresentationPlayer({
 
   const prev = adjacentPresentationStep(step, prompt, -1);
   const next = adjacentPresentationStep(step, prompt, 1);
+  const vocabForward = !classVocabOn && showClassVocab && !next;
   const segment =
     step.kind === "warmup" || step.kind === "done"
       ? null
@@ -579,18 +581,6 @@ export default function PresentationPlayer({
             </nav>
           </div>
         ) : null}
-        {showClassVocab ? (
-          <div className="mx-auto flex max-w-2xl justify-end px-4 pb-2">
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center text-label-md text-text-accent"
-              aria-current={classVocabOn ? "step" : undefined}
-              onClick={() => setClassVocabOn((open) => !open)}
-            >
-              Vocabulario de la clase
-            </button>
-          </div>
-        ) : null}
       </div>
 
       <article className="mx-auto max-w-2xl px-4 py-6">
@@ -685,14 +675,27 @@ export default function PresentationPlayer({
         </StepCrossfade>
         )}
 
-        {showNav && !classVocabOn ? (
+        {showNav ? (
           <nav
             className={`step-nav${
-              showAsk ? (next ? " step-nav-ask" : " step-nav-ask step-nav-ask-done") : ""
+              showAsk
+                ? next || vocabForward
+                  ? " step-nav-ask"
+                  : " step-nav-ask step-nav-ask-done"
+                : ""
             }`}
             aria-label="Navegación de pasos"
           >
-            {prev ? (
+            {classVocabOn ? (
+              <button
+                type="button"
+                className="step-nav-btn"
+                onClick={() => setClassVocabOn(false)}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+                Volver
+              </button>
+            ) : prev ? (
               <button
                 type="button"
                 className="step-nav-btn"
@@ -704,13 +707,13 @@ export default function PresentationPlayer({
             ) : (
               <span />
             )}
-            {showAsk && next ? (
+            {showAsk && (next || vocabForward) ? (
               <AskTeacherButton
                 surface="presentacion"
                 courseSessionId={sessionId}
               />
             ) : null}
-            {next ? (
+            {next && !classVocabOn ? (
               <button
                 type="button"
                 className="step-nav-btn step-nav-btn-next"
@@ -719,10 +722,20 @@ export default function PresentationPlayer({
                 {step.kind === "warmup" ? "Empezar" : presentationStepLabel(next)}
                 <ChevronRight size={16} aria-hidden="true" />
               </button>
+            ) : vocabForward ? (
+              <button
+                type="button"
+                className="step-nav-btn step-nav-btn-next"
+                onClick={() => setClassVocabOn(true)}
+                aria-label="Vocabulario de la clase"
+              >
+                Vocabulario
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
             ) : (
               <span />
             )}
-            {showAsk && !next ? (
+            {showAsk && !next && (classVocabOn || !showClassVocab) ? (
               <AskTeacherButton
                 surface="presentacion"
                 courseSessionId={sessionId}
@@ -743,7 +756,7 @@ export default function PresentationPlayer({
             ) : null}
           </>
         )}
-        {isTeacher && liveVideo && !next ? (
+        {isTeacher && liveVideo && !next && !classVocabOn ? (
           <EndClassButton
             sessionId={sessionId}
             classEndedAt={classEndedAt}
