@@ -455,7 +455,8 @@ const PRESENTATIONS: PresentationSeed[] = [
     title: "History of Christmas",
     level: "intermediate",
     theme: "History of Christmas",
-    warmup_question: null,
+    warmup_question:
+      "Which day of Christmas is most important for you? The 24th or the 25th?",
     segments: [
       {
         id: 1,
@@ -482,36 +483,35 @@ const PRESENTATIONS: PresentationSeed[] = [
             ],
             0
           ),
-          // Distractors below are AI-drafted. The correct slot matches the deck.
-          // Fix the other options in /teacher/content.
+          // Deck-verbatim distractors (must match the Google Slides deck).
           mc(
             2,
             "What day is the winter solstice in the north?",
-            ["December 1st", "December 15th", "December 21st", "December 25th"],
+            ["December 1st", "December 8th", "December 21st", "December 24th"],
             2
           ),
           mc(
             3,
             "Who celebrated Saturnalia?",
-            ["The Norse", "The Egyptians", "The Greeks", "The Romans"],
+            ["The Greeks", "The Persians", "The Macedonians", "The Romans"],
             3
           ),
           mc(
             4,
             "For Ancient Romans, December 25th was the birthday of…",
-            ["Jupiter", "Saturn", "Mithra", "Sol"],
+            ["Jesus", "Mohammed", "Mithra", "Santa Claus"],
             2
           ),
           mc(
             5,
             "Saint Nicholas was originally from…",
-            ["Turkey", "Greece", "Italy", "Germany"],
+            ["Turkey", "Armenia", "Azerbaijan", "Egypt"],
             0
           ),
           mc(
             6,
             "Modern-day Santa Claus was created in…",
-            ["The Netherlands", "England", "The USA", "Germany"],
+            ["Canada", "Great Britain", "The USA", "Norway"],
             2
           ),
         ],
