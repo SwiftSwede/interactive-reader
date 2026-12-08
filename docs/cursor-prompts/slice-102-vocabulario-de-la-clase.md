@@ -1,6 +1,17 @@
 # Slice 102: Vocabulario de la clase (class-vocab capture + lesson step + batch import)
 
-If this PRD number is taken, use the next free number and note it in the header.
+PRD number is **103**. Slice 102 is presentation multiple choice and true/false. This filename stays.
+
+## Plan review decisions (Kyle, 2026-12-08)
+
+- Students see the step only after class (`getSessionPhase` "after"), only on that session URL, only with at least one active card. A missed Zoom still sees it. The teacher sees the list during class, including when it is empty, so Importar and the convert button have a home. Vista de estudiante stays read-only.
+- Quitar sets `active=false`. A re-import does not resurrect it. A student who already saved keeps their own `captured_word` copy.
+- Sentence-translation cards from JSON are in. Live taps stay cloze. The player shows a card with no `___` when `content.format` is `translation`, and grades ` / ` alternatives.
+- Traducción has no glossed words. The selection menu gains Vocabulario beside Nota. Select the English word in "Ver inglés original", then the Spanish equivalent. The second selection saves. No typing.
+- Both a script and Importar JSON on the teacher list. Same importer. The paste session is the page. The script accepts `session_id` or `course_id` plus date.
+- Row: word, then Spanish, then muted sentence, checkbox on the right. A check saves immediately. Already saved stays checked and does not un-save. "Añadir todas" is text at the top. No search, no second Save bar.
+- Presentation and exam can add, with one button "Añadir al vocabulario de la clase". Presentation: one cloze per vocab row whose example contains the word. Exam: each Task 1 blank is a cloze. Each Task 3 sentence is a translation card. Task 2 and the exam word list stay out. Writing and conversation stay out. Students still pick from the checklist.
+- Origin `class_vocab` on `flashcard_items`, nullable `course_session_id`. Service-role writes, same as capture.
 
 **Merge danger:** two-way door, additive. New origin value on flashcard_items, one new teacher-side write path, one new lesson step. No changes to existing drill/flashcard grading, capture keying, or attempt acceptance. All existing tests must stay green.
 
@@ -53,3 +64,9 @@ Close the biggest gap in the flashcard system (Kyle, 2026-12-08): students learn
 - Student manual card creation (separate slice, two formats agreed there).
 - Comprehension-question grading hookup to error auto-add.
 - Beginner routing and the Anki picture-face slice (unchanged parkings).
+
+## Late addendum (2026-12-08, Kyle ratified)
+
+1. **annotate-story.ts: never glue punctuation to word text.** The annotation/LLM parse currently produces tokens like "hand," "is." "out." (~2,100 rows found; the trailing punctuation belongs to the sentence, not the word). Strip trailing/leading sentence punctuation from every emitted token at insert time, and strip whitespace. Note: some existing rows were fixed by a live data pass (1,576+ rows); the script must not reintroduce the pattern on re-annotation, and re-annotating an already-fixed story must not create duplicate word rows for the trimmed spelling (upsert by story + position, not by text).
+2. **annotate-story.ts: add a --bio flag** so artist bios (stories.artist_bio, words.source='bio') can be annotated with the same LLM pass. 7 bios await annotation; the SongBio component already renders bioWords through InteractiveStory, so no UI work is needed. Cost note: under $0.50 total via OpenRouter Sonnet.
+3. The words-table scan scripts (any future bulk pass) must paginate with head counts, not assume a 1,000-row PostgREST default cap silently covers the table (25,415+ rows).
