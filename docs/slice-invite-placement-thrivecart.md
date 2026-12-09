@@ -61,15 +61,28 @@ Fix: a Thrivecart webhook endpoint, because Thrivecart fires it for BOTH
 payment methods (PayPal and Stripe).
 
 - New route: `src/app/api/webhooks/thrivecart/route.ts`.
-- Verify the Thrivecart signature header against a
-  `THRIVECART_WEBHOOK_SECRET` env var (both production and preview in Vercel).
-- Map Thrivecart product ID to level. Confirmed by Kyle (Dec 2026):
-  pre-intermediate Circle is Thrivecart product `69`, intermediate Circle is
-  product `68`. Store as env vars
-  `THRIVECART_PRODUCT_INTERMEDIATE=68` and
+- Thrivecart POSTs x-www-form-urlencoded form fields (not JSON). Next.js:
+  `await request.formData()` and read values from there. Must also respond
+  HTTP 2xx to a HEAD request (Thrivecart pings it on setup) and to POST.
+- Auth: no per-endpoint secret exists. Every payload carries
+  `thrivecart_secret`, which must equal the account "Secret word" under
+  Account > Settings > API & Webhooks > ThriveCart order validation. Store
+  it in Vercel as `THRIVECART_SECRET_WORD`; reject the request when the
+  values do not match.
+- Level mapping: read `base_product` (front-end product ID, integer as
+  string) and/or entries in `purchase_map` like `product-68`. Confirmed by
+  Kyle: product `68` = intermediate Circle, product `69` = pre-intermediate
+  Circle. Env vars `THRIVECART_PRODUCT_INTERMEDIATE=68` and
   `THRIVECART_PRODUCT_PRE_INTERMEDIATE=69` (comma-separated lists allowed,
-  reuse the `parsePriceIdList` pattern). The webhook payload arrives as
-  JSON with `product_id` as a string; compare against the parsed list.
+  reuse the `parsePriceIdList` pattern).
+- Events to handle (the `event` field): `order.success` and
+  `order.subscription_payment` enroll/place the student; `order.refund`,
+  `order.subscription_cancelled`, `order.subscription_paused` flip
+  `subscription_status` on the profile; ignore everything else (the webhook
+  is a catch-all for the whole account, so filter by event + product).
+- Payment processor is in `order[processor]` (`stripe` or `paypal`); do not
+  care, both mean the student paid. Use `customer[email]` for the account
+  email and `customer[first_name]`/`customer[last_name]` for display name.
 - On purchase success: create/ensure the auth user + profile (reuse
   `ensureClassroomUser` shape), set `classroom_level` from the product map,
   `classroom_cohort: "main"` default, and insert the enrollment row via
