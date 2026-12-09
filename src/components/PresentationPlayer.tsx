@@ -203,11 +203,14 @@ export default function PresentationPlayer({
     }
 
     pullStep();
-    const poll = window.setInterval(pullStep, 2000);
+    function onVisible() {
+      if (document.visibilityState === "visible") pullStep();
+    }
+    document.addEventListener("visibilitychange", onVisible);
 
     return () => {
       stepChannelRef.current = null;
-      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
     };
   }, [sessionId, applyRemoteStep]);
@@ -379,16 +382,17 @@ export default function PresentationPlayer({
         });
     }
 
+    function onVisible() {
+      if (document.visibilityState === "visible") pullClassAnswers();
+    }
     if (!isTeacher) {
       pullClassAnswers();
+      document.addEventListener("visibilitychange", onVisible);
     }
-    const poll = isTeacher
-      ? null
-      : window.setInterval(pullClassAnswers, 2000);
 
     return () => {
       answerChannelRef.current = null;
-      if (poll) window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
     };
   }, [sessionId, teacherUserId, isTeacher, applyClassAnswer]);

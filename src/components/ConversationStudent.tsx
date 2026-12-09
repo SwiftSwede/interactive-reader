@@ -134,16 +134,17 @@ export default function ConversationStudent({
         });
     }
 
+    function onVisible() {
+      if (document.visibilityState === "visible") pullRound();
+    }
     if (!isTeacher) {
       pullRound();
+      document.addEventListener("visibilitychange", onVisible);
     }
-    const poll = isTeacher
-      ? null
-      : window.setInterval(pullRound, 2000);
 
     return () => {
       channelRef.current = null;
-      if (poll) window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
     };
   }, [sessionId, applySync, isTeacher]);

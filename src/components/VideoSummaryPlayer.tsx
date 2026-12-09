@@ -189,16 +189,21 @@ export default function VideoSummaryPlayer({
         (payload) => apply(payload.new as never)
       )
       .subscribe();
-    const poll = window.setInterval(async () => {
+    async function pullSession() {
       const { data } = await supabase
         .from("course_sessions")
         .select("timer_started_at, class_ended_at")
         .eq("id", sessionId)
         .maybeSingle();
       if (data) apply(data);
-    }, 3000);
+    }
+    void pullSession();
+    function onVisible() {
+      if (document.visibilityState === "visible") void pullSession();
+    }
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
-      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
     };
   }, [sessionId]);

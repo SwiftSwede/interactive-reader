@@ -190,7 +190,7 @@ export default function VideoSummaryTranslationStep({
       )
       .subscribe();
 
-    const poll = window.setInterval(async () => {
+    async function pullLive() {
       const [{ data }, { data: noteRows, error: noteError }] = await Promise.all([
         supabase
           .from("video_summary_paragraphs")
@@ -222,10 +222,15 @@ export default function VideoSummaryTranslationStep({
           }))
         );
       }
-    }, 3000);
+    }
+    void pullLive();
+    function onVisible() {
+      if (document.visibilityState === "visible") void pullLive();
+    }
+    document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
     };
   }, [isTeacher, storyId, sessionId]);
