@@ -1,7 +1,11 @@
-import { BookOpen } from "lucide-react";
 import BrowsingShell from "@/components/shell/BrowsingShell";
 import LessonsList from "@/components/dashboard/LessonsList";
+import PlacementEmpty from "@/components/dashboard/PlacementEmpty";
 import { requireBrowsingStudent, browsingClassroomLevel } from "@/lib/browsing-auth";
+import {
+  isPlacedWithoutGroup,
+  isWaitingForPlacement,
+} from "@/lib/classroom-access";
 import { loadDashboard } from "@/lib/dashboard";
 
 export const metadata = {
@@ -34,6 +38,14 @@ export default async function LessonsPage() {
 
   const showHeadings = groups.length > 1;
   const empty = groups.length === 0;
+  const placementProfile = preview ? null : profile;
+  const hasGroup = data.courseDisplayName != null;
+  const emptyMode =
+    placementProfile && isWaitingForPlacement(placementProfile)
+      ? "waiting"
+      : placementProfile && isPlacedWithoutGroup(placementProfile, hasGroup)
+        ? "no-group"
+        : "none";
 
   return (
     <BrowsingShell
@@ -43,15 +55,10 @@ export default async function LessonsPage() {
       <section className="pt-6">
         <h1 className="text-headline-lg text-text-primary">Lecciones</h1>
         {empty ? (
-          <div className="mt-16 flex flex-col items-center px-4 text-center">
-            <BookOpen
-              className="h-12 w-12 text-text-muted"
-              aria-hidden="true"
-            />
-            <p className="mt-4 text-body-main text-text-secondary">
-              Aún no tienes clases asignadas. Tu profe te enviará un enlace.
-            </p>
-          </div>
+          <PlacementEmpty
+            mode={emptyMode}
+            fallback="Aún no tienes clases asignadas. Tu profe te enviará un enlace."
+          />
         ) : (
           <LessonsList groups={groups} showHeadings={showHeadings} />
         )}

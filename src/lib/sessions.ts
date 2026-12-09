@@ -14,6 +14,7 @@ import {
 import {
   classroomStudentCanAccessSession,
   isActiveClassroomSubscription,
+  isWaitingForPlacement,
 } from "@/lib/classroom-access";
 import {
   cohortAllowsSessionEnroll,
@@ -117,7 +118,8 @@ export type SessionAccess =
   | { kind: "invalid" }
   | { kind: "refused" }
   | { kind: "expired" }
-  | { kind: "wrong-group" };
+  | { kind: "wrong-group" }
+  | { kind: "unplaced" };
 
 export function mapSession(row: SessionRow): CourseSession {
   const sessionType: SessionType = isSessionType(row.session_type)
@@ -453,6 +455,7 @@ export async function loadSessionAccess(
   if (profile?.role === "student-classroom") {
     const allowed = await classroomStudentCanAccessSession(profile, session);
     if (!allowed) return { kind: "expired" };
+    if (isWaitingForPlacement(profile)) return { kind: "unplaced" };
 
     const displayName =
       typeof user.user_metadata?.display_name === "string"

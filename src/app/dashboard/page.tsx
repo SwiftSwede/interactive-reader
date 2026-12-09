@@ -4,7 +4,13 @@ import { BookOpen, ChevronRight } from "lucide-react";
 import BrowsingShell from "@/components/shell/BrowsingShell";
 import ClassDayCard from "@/components/dashboard/ClassDayCard";
 import LessonCard from "@/components/dashboard/LessonCard";
+import PlacementEmpty from "@/components/dashboard/PlacementEmpty";
 import { requireBrowsingStudent, browsingClassroomLevel } from "@/lib/browsing-auth";
+import {
+  isPlacedWithoutGroup,
+  isWaitingForPlacement,
+  WAITING_FOR_PLACEMENT,
+} from "@/lib/classroom-access";
 import { loadDashboard } from "@/lib/dashboard";
 import { sessionTypeLabel } from "@/lib/activities";
 import { getClassDayPhase } from "@/lib/session-phase";
@@ -60,6 +66,14 @@ export default async function DashboardPage() {
 
   const greeting = data.displayName ? `Hola, ${data.displayName}` : "Hola";
   const hasCourse = data.courseDisplayName != null;
+  const placementProfile = preview ? null : profile;
+  const waiting = placementProfile
+    ? isWaitingForPlacement(placementProfile)
+    : false;
+  const groupMissing = placementProfile
+    ? isPlacedWithoutGroup(placementProfile, hasCourse)
+    : false;
+  const emptyMode = waiting ? "waiting" : groupMissing ? "no-group" : "none";
 
   const today = data.todaySession;
   const joinHero =
@@ -87,6 +101,11 @@ export default async function DashboardPage() {
       >
       <section className="pt-6">
         <h1 className="text-headline-lg text-text-primary">{greeting}</h1>
+        {waiting && (hasCourse || data.selfPacedCourses.length > 0) ? (
+          <p className="mt-4 text-body-main text-text-secondary">
+            {WAITING_FOR_PLACEMENT.body}
+          </p>
+        ) : null}
 
         {today && data.courseDisplayName ? (
           <ClassDayCard
@@ -177,15 +196,10 @@ export default async function DashboardPage() {
         ) : null}
 
         {!hasCourse && data.selfPacedCourses.length === 0 ? (
-          <div className="mt-16 flex flex-col items-center px-4 text-center">
-            <BookOpen
-              className="h-12 w-12 text-text-muted"
-              aria-hidden="true"
-            />
-            <p className="mt-4 text-body-main text-text-secondary">
-              Aún no estás en un grupo. Tu profe te enviará un enlace.
-            </p>
-          </div>
+          <PlacementEmpty
+            mode={emptyMode}
+            fallback="Aún no estás en un grupo. Tu profe te enviará un enlace."
+          />
         ) : data.lessons.length === 0 ? (
           <div className="mt-16 flex flex-col items-center px-4 text-center">
             <BookOpen

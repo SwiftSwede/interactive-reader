@@ -10,6 +10,7 @@ import {
   readTeacherStudentPreview,
 } from "@/lib/student-preview-server";
 import StoryAccessMessage from "@/components/StoryAccessMessage";
+import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import ExamSession from "@/components/ExamSession";
 import { EXAM_PROMPT_SELECT, mapExamPromptRow, type ExamPromptRow } from "@/lib/exam";
 import { loadClassVocabCards } from "@/lib/class-vocab";
@@ -69,6 +70,9 @@ export default async function ExamPage({
         body="Pídele el link de tu clase al Profe Kyle. Este es del otro horario."
       />
     );
+  }
+  if (access.kind === "unplaced") {
+    return <UnplacedAccessMessage />;
   }
   if (access.kind !== "ok") {
     return (

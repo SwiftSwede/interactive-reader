@@ -10,6 +10,7 @@ export type TeacherStudentRow = {
   displayName: string | null;
   groupName: string | null;
   courseId: string | null;
+  unplaced?: boolean;
 };
 
 export default function StudentRoster({
@@ -56,7 +57,14 @@ export default function StudentRoster({
             const name = student.displayName ?? "Sin nombre";
             const body = (
               <>
-                <p className="text-label-md text-text-primary">{name}</p>
+                <p className="flex flex-wrap items-center gap-2 text-label-md text-text-primary">
+                  <span>{name}</span>
+                  {student.unplaced ? (
+                    <span className="inline-flex items-center rounded-card bg-accent-soft px-2 py-1 text-label-sm text-text-accent">
+                      Sin colocar
+                    </span>
+                  ) : null}
+                </p>
                 <p className="mt-0.5 text-label-sm text-text-muted">
                   {student.email}
                 </p>

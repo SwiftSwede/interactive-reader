@@ -7,6 +7,47 @@ export function isActiveClassroomSubscription(
   return status === "active";
 }
 
+export const WAITING_FOR_PLACEMENT = {
+  title: "Tu cuenta ya está lista",
+  body: "Tu profe está terminando de colocarte en tu grupo. Vuelve a abrir el enlace en unos minutos.",
+} as const;
+
+export const GROUP_NOT_FOUND = {
+  title: "No encontré tu grupo",
+  body: "Tu nivel ya está. Falta el grupo de este mes. Avísale al Profe Kyle y vuelve a abrir el enlace.",
+} as const;
+
+/** Active classroom account with no level yet. The teacher still has to place them. */
+export function isWaitingForPlacement(profile: {
+  role?: string | null;
+  subscriptionStatus?: SubscriptionStatus | null;
+  classroomLevel?: string | null;
+}): boolean {
+  return (
+    profile.role === "student-classroom" &&
+    isActiveClassroomSubscription(profile.subscriptionStatus) &&
+    (profile.classroomLevel == null || profile.classroomLevel === "")
+  );
+}
+
+/** Level is set, but this student is not on a live group course. */
+export function isPlacedWithoutGroup(
+  profile: {
+    role?: string | null;
+    subscriptionStatus?: SubscriptionStatus | null;
+    classroomLevel?: string | null;
+  },
+  hasGroup: boolean
+): boolean {
+  if (hasGroup || isWaitingForPlacement(profile)) return false;
+  return (
+    profile.role === "student-classroom" &&
+    isActiveClassroomSubscription(profile.subscriptionStatus) &&
+    profile.classroomLevel != null &&
+    profile.classroomLevel !== ""
+  );
+}
+
 export type SubscriptionPeriodWindow = {
   startedAt: string;
   endedAt: string | null;

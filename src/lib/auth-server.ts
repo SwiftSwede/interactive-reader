@@ -135,13 +135,14 @@ export type ClassroomStudent = {
   id: string;
   email: string;
   displayName: string | null;
+  classroomLevel: CourseLevel | null;
 };
 
 export async function getClassroomStudents(): Promise<ClassroomStudent[]> {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("profiles")
-    .select("id, email, subscription_status")
+    .select("id, email, subscription_status, classroom_level")
     .eq("role", "student-classroom");
 
   if (error || !data) return [];
@@ -158,10 +159,17 @@ export async function getClassroomStudents(): Promise<ClassroomStudent[]> {
           ? authUser.user.user_metadata.display_name.trim()
           : "";
 
+      const level = row.classroom_level;
       return {
         id: row.id,
         email: row.email,
         displayName: displayName || null,
+        classroomLevel:
+          level === "pre-intermediate" ||
+          level === "intermediate" ||
+          level === "beginner"
+            ? level
+            : null,
       };
     })
   );

@@ -18,6 +18,7 @@ import {
 } from "@/lib/student-preview-server";
 import StoryReader from "@/components/StoryReader";
 import StoryAccessMessage from "@/components/StoryAccessMessage";
+import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import {
   loadOwnWordFlagRequests,
   loadSessionWordFlagRequests,
@@ -83,6 +84,10 @@ export default async function LessonSlugPage({
         body="Pídele el link de tu clase al Profe Kyle. Este es del otro horario."
       />
     );
+  }
+
+  if (access.kind === "unplaced") {
+    return <UnplacedAccessMessage />;
   }
 
   const supabase = await createClient();

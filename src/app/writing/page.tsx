@@ -10,6 +10,7 @@ import {
   readTeacherStudentPreview,
 } from "@/lib/student-preview-server";
 import StoryAccessMessage from "@/components/StoryAccessMessage";
+import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import WritingSession from "@/components/WritingSession";
 import type { CourseLevel } from "@/types";
 import type { DiffSegment, InlineNote } from "@/lib/writing";
@@ -94,6 +95,10 @@ export default async function WritingPage({
         body="Pídele el link de tu clase al Profe Kyle. Este es del otro horario."
       />
     );
+  }
+
+  if (access.kind === "unplaced") {
+    return <UnplacedAccessMessage />;
   }
 
   if (access.kind !== "ok") {

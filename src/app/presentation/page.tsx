@@ -6,6 +6,7 @@ import { documentTitle, presentationSessionTitle } from "@/lib/page-title";
 import { isTeacherView, lessonSessionNext, lessonViewToggle, parseStudentPreviewLevel } from "@/lib/student-preview";
 import { readTeacherStudentPreview } from "@/lib/student-preview-server";
 import StoryAccessMessage from "@/components/StoryAccessMessage";
+import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import PresentationPlayer from "@/components/PresentationPlayer";
 import {
   classAnswerFromResponse,
@@ -66,6 +67,9 @@ export default async function PresentationPage({
         body="Pídele el link de tu clase al Profe Kyle. Este es del otro horario."
       />
     );
+  }
+  if (access.kind === "unplaced") {
+    return <UnplacedAccessMessage />;
   }
   if (access.kind !== "ok") {
     return (

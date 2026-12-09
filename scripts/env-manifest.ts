@@ -68,6 +68,21 @@ export const ENV_MANIFEST: EnvVarSpec[] = [
     feature: "Payments (Stripe checkout + webhooks)",
   },
   {
+    name: "THRIVECART_WEBHOOK_SECRET",
+    severity: "feature",
+    feature: "Payments (Thrivecart webhook)",
+  },
+  {
+    name: "THRIVECART_PRODUCT_PRE_INTERMEDIATE",
+    severity: "feature",
+    feature: "Payments (Thrivecart webhook)",
+  },
+  {
+    name: "THRIVECART_PRODUCT_INTERMEDIATE",
+    severity: "feature",
+    feature: "Payments (Thrivecart webhook)",
+  },
+  {
     name: "OPENROUTER_API_KEY",
     severity: "feature",
     feature: "AI answer and writing feedback",

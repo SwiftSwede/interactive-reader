@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   alumniMayAccessSession,
+  isPlacedWithoutGroup,
+  isWaitingForPlacement,
   periodCoversSessionStart,
 } from "./classroom-access";
 
@@ -26,6 +28,71 @@ describe("periodCoversSessionStart", () => {
           endedAt: "2026-09-30T23:59:59.000Z",
         },
       ]),
+      false
+    );
+  });
+});
+
+describe("isWaitingForPlacement", () => {
+  test("active classroom student with no level is waiting", () => {
+    assert.equal(
+      isWaitingForPlacement({
+        role: "student-classroom",
+        subscriptionStatus: "active",
+        classroomLevel: null,
+      }),
+      true
+    );
+  });
+
+  test("a set level is not waiting, even with no group", () => {
+    assert.equal(
+      isWaitingForPlacement({
+        role: "student-classroom",
+        subscriptionStatus: "active",
+        classroomLevel: "intermediate",
+      }),
+      false
+    );
+    assert.equal(
+      isPlacedWithoutGroup(
+        {
+          role: "student-classroom",
+          subscriptionStatus: "active",
+          classroomLevel: "intermediate",
+        },
+        false
+      ),
+      true
+    );
+  });
+
+  test("cancelled, teacher, and already-grouped students are not waiting", () => {
+    assert.equal(
+      isWaitingForPlacement({
+        role: "student-classroom",
+        subscriptionStatus: "cancelled",
+        classroomLevel: null,
+      }),
+      false
+    );
+    assert.equal(
+      isWaitingForPlacement({
+        role: "teacher",
+        subscriptionStatus: "active",
+        classroomLevel: null,
+      }),
+      false
+    );
+    assert.equal(
+      isPlacedWithoutGroup(
+        {
+          role: "student-classroom",
+          subscriptionStatus: "active",
+          classroomLevel: "pre-intermediate",
+        },
+        true
+      ),
       false
     );
   });

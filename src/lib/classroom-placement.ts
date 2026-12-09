@@ -104,7 +104,7 @@ export async function enrollStudentInUnarchivedLevel(params: {
   level: CourseLevel;
   displayName: string;
   cohort: ClassroomCohort;
-}): Promise<void> {
+}): Promise<{ enrolled: number }> {
   const admin = createAdminClient();
   const { data: courses, error } = await admin
     .from("courses")
@@ -116,10 +116,20 @@ export async function enrollStudentInUnarchivedLevel(params: {
 
   if (error) {
     console.error("enrollStudentInUnarchivedLevel load failed:", error);
-    return;
+    throw new Error(error.message);
   }
 
-  for (const course of courses ?? []) {
+  if (!courses?.length) {
+    console.error(
+      "enrollStudentInUnarchivedLevel: no live course",
+      params.level,
+      params.cohort
+    );
+    return { enrolled: 0 };
+  }
+
+  let enrolled = 0;
+  for (const course of courses) {
     const { error: insertError } = await admin.from("course_enrollments").insert({
       course_id: course.id,
       student_id: params.studentId,
@@ -127,8 +137,11 @@ export async function enrollStudentInUnarchivedLevel(params: {
     });
     if (insertError && insertError.code !== "23505") {
       console.error("enrollStudentInUnarchivedLevel insert failed:", insertError);
+      throw new Error(insertError.message);
     }
+    enrolled += 1;
   }
+  return { enrolled };
 }
 
 export async function unenrollStudentFromUnarchivedLevel(params: {

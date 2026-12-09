@@ -29,6 +29,7 @@ export default async function TeacherStudentsPage() {
       displayName: student.displayName,
       groupName: group?.groupName ?? null,
       courseId: group?.courseId ?? null,
+      unplaced: student.classroomLevel == null,
     };
   });
 
