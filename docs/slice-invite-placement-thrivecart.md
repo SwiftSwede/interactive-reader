@@ -63,10 +63,13 @@ payment methods (PayPal and Stripe).
 - New route: `src/app/api/webhooks/thrivecart/route.ts`.
 - Verify the Thrivecart signature header against a
   `THRIVECART_WEBHOOK_SECRET` env var (both production and preview in Vercel).
-- Map Thrivecart product/offer ID to level. Needs Kyle to give the two IDs:
-  intermediate Circle offer and pre-intermediate Circle offer. Store as env
-  vars `THRIVECART_PRODUCT_INTERMEDIATE`, `THRIVECART_PRODUCT_PRE_INTERMEDIATE`
-  (comma-separated lists allowed, reuse the `parsePriceIdList` pattern).
+- Map Thrivecart product ID to level. Confirmed by Kyle (Dec 2026):
+  pre-intermediate Circle is Thrivecart product `69`, intermediate Circle is
+  product `68`. Store as env vars
+  `THRIVECART_PRODUCT_INTERMEDIATE=68` and
+  `THRIVECART_PRODUCT_PRE_INTERMEDIATE=69` (comma-separated lists allowed,
+  reuse the `parsePriceIdList` pattern). The webhook payload arrives as
+  JSON with `product_id` as a string; compare against the parsed list.
 - On purchase success: create/ensure the auth user + profile (reuse
   `ensureClassroomUser` shape), set `classroom_level` from the product map,
   `classroom_cohort: "main"` default, and insert the enrollment row via
@@ -81,3 +84,11 @@ payment methods (PayPal and Stripe).
 
 - Marking ylhlira cancelled: no longer taking classes, teacher decides.
 - Any change to the existing Stripe webhook or checkout links.
+
+## Build deviations (2026-12-09)
+
+- Cohort values in the database are `main` and `extra` (ADR 018), not `early` / `late`. The invite form says Horario de siempre / Otro horario and writes `main` / `extra`.
+- Thrivecart does not send an HMAC signature header. The route checks the body field `thrivecart_secret` (the secret word) against `THRIVECART_WEBHOOK_SECRET`, and also a matching `x-thrivecart-signature` header if one is present. HEAD returns 200 so the URL can be saved.
+- A new Thrivecart payment uses cohort `main` only when `classroom_cohort` is null. An existing `extra` cohort is left alone, same as Stripe. Level is seeded only when empty, then `enrollInClassroomHome` enrolls that home level.
+- Purchase events that enroll: `order.success` and `order.subscription_payment`. A brand-new auth user also gets the same login code Stripe sends.
+- Re-invite writes the chosen level and cohort, enrolls that live group, and drops the other level's live enrollments. It does not remove a same-level enrollment in the other cohort. If that horario has no live month, the action reports the error and does not claim success. The profile row is already written.
