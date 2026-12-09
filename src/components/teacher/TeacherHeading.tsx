@@ -31,13 +31,13 @@ export function TeacherTitle({
   const href = parentTeacherPath(usePathname());
 
   return (
-    <div className={className}>
-      {href ? <TeacherBackLink /> : null}
-      <h1
-        className={`min-w-0 text-balance break-words text-headline-lg text-text-primary ${
-          href ? "mt-3" : ""
-        }`}
-      >
+    <div className={`flex min-w-0 items-start gap-2 ${className}`}>
+      {href ? (
+        <span className="mt-0.5">
+          <TeacherBackLink />
+        </span>
+      ) : null}
+      <h1 className="min-w-0 text-balance break-words text-headline-lg text-text-primary">
         {children}
       </h1>
     </div>

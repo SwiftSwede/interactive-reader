@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { nextStableId, type ConversationForEdit } from "@/lib/content-editor";
+import type { ConversationForEdit } from "@/lib/content-editor";
 import {
-  AddButton,
+  parsePastedQuestionList,
+  questionsFromClipboard,
+} from "@/lib/conversation";
+import {
   EditorField,
   EditorSection,
-  ReorderControls,
   SaveBar,
   fieldClass,
-  moveItem,
 } from "@/components/teacher/content/editor-ui";
 import { saveConversationAction } from "@/app/teacher/content/actions";
 
@@ -20,7 +21,13 @@ export default function ConversationEditor({
 }) {
   const [title, setTitle] = useState(prompt.title);
   const [theme, setTheme] = useState(prompt.theme ?? "");
-  const [questions, setQuestions] = useState(prompt.questions);
+  const [listText, setListText] = useState(
+    prompt.questions.map((row) => row.question).join("\n")
+  );
+  const questions = parsePastedQuestionList(listText).map((question, index) => ({
+    id: index + 1,
+    question,
+  }));
   const [pending, setPending] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -50,54 +57,41 @@ export default function ConversationEditor({
           }}
         />
       </EditorField>
-      {questions.map((row, index) => (
-        <div key={row.id} className="rounded-card border border-paper-line p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <p className="text-label-md text-text-secondary">
-              Pregunta {index + 1} · id {row.id}
-            </p>
-            <ReorderControls
-              index={index}
-              total={questions.length}
-              onMove={(direction) => {
-                setQuestions(moveItem(questions, index, direction));
-                setSaved(false);
-              }}
-              onDelete={() => {
-                if (questions.length <= 3) return;
-                setQuestions(questions.filter((item) => item.id !== row.id));
-                setSaved(false);
-              }}
-              deleteLabel="Quitar pregunta"
-            />
-          </div>
-          <textarea
-            className={fieldClass}
-            rows={3}
-            value={row.question}
-            onChange={(event) => {
-              const next = [...questions];
-              next[index] = { ...row, question: event.target.value };
-              setQuestions(next);
+      <EditorField
+        label="Preguntas (mínimo 3)"
+        hint="Pega la lista del Doc. Una pregunta por renglón. Los estudiantes las ven numeradas."
+      >
+        <textarea
+          className={`${fieldClass} resize-y`}
+          rows={8}
+          value={listText}
+          onChange={(event) => {
+            setListText(event.target.value);
+            setSaved(false);
+          }}
+          onPaste={(event) => {
+            const text = event.clipboardData.getData("text/plain");
+            const html = event.clipboardData.getData("text/html");
+            const pasted = questionsFromClipboard({ html, text });
+            const empty = listText.trim() === "";
+            if (pasted.length >= 2 || (empty && pasted.length === 1)) {
+              event.preventDefault();
+              setListText(pasted.join("\n"));
               setSaved(false);
-            }}
-          />
-        </div>
-      ))}
-      <AddButton
-        label="+ Agregar"
-        onClick={() => {
-          setQuestions([
-            ...questions,
-            {
-              id: nextStableId(questions.map((row) => row.id)),
-              question: "",
-            },
-          ]);
-          setSaved(false);
-        }}
-      />
-      <p className="text-label-sm text-text-muted">Mínimo 3 preguntas.</p>
+            }
+          }}
+          placeholder={
+            "What is one thing you wanted to accomplish?\nWhat got in the way?\nWhat are you taking into next year?"
+          }
+        />
+      </EditorField>
+      {questions.length > 0 ? (
+        <ol className="list-decimal space-y-1 pl-6 text-body-main text-text-primary">
+          {questions.map((row) => (
+            <li key={row.id}>{row.question}</li>
+          ))}
+        </ol>
+      ) : null}
       <SaveBar
         dirty={dirty}
         pending={pending}
