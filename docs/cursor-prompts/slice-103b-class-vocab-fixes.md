@@ -1,6 +1,8 @@
 # Slice 103b: Class-vocab step fixes (Kyle review of the pilot, 2026-12-08)
 
-If this PRD number is taken, use the next free number and note it in the header.
+If this PRD number is taken, use the next free number and note it in the header. PRD 103 stays the parent. 104 is invite placement, so this stays 103b.
+
+**Plan review:** `content_source` is a nullable text column with a check (`lesson`, `conversation`, or null), not jsonb. Omitted `source` stamps `lesson` on insert and does not overwrite a stored flag. An explicit source updates an active row. Live taps and convert leave the column null. An empty sentence with only an inflected story form is skipped and logged, because there is no supplied sentence to keep. Confirm copy is "Agregar a mis tarjetas".
 
 **Merge danger:** two-way door. One UI behavior change in the class-vocab step, one import-script enhancement, one nullable metadata column on flashcard_items. No changes to capture keying, grading, or RLS. All existing tests stay green.
 

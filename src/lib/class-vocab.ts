@@ -6,6 +6,11 @@ import {
   sentenceKey,
   surfaceKey,
 } from "@/lib/flashcard-capture";
+import {
+  endsSpokenSentence,
+  spokenTokenLines,
+  type SentenceHighlightKind,
+} from "@/lib/sentence-highlight";
 
 // Slice 103. A class card is a template on the session. A student save copies
 // it into captured_word. Quitar sets active false and a later import leaves
@@ -21,6 +26,8 @@ export type ClassVocabDraft = {
   content: Record<string, unknown>;
 };
 
+export type ClassVocabSource = "lesson" | "conversation";
+
 export type ClassVocabCard = {
   id: string;
   surface: string;
@@ -28,6 +35,7 @@ export type ClassVocabCard = {
   sentence: string;
   format: ClassVocabFormat;
   saved: boolean;
+  contentSource: ClassVocabSource | null;
 };
 
 export type FillSlotInput = {
@@ -57,6 +65,8 @@ export type ImportRow = {
   sentence: string;
   format: "cloze" | "sentence_translation";
   session: ImportSession;
+  /** Omitted on insert becomes "lesson". Omitted on a re-import leaves the stored flag. */
+  source?: ClassVocabSource;
 };
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;
@@ -140,6 +150,108 @@ export function blankWord(
     from = index + 1;
   }
   return null;
+}
+
+export function toggleClassVocabPick(
+  picked: ReadonlySet<string>,
+  id: string,
+  saved: boolean,
+): Set<string> {
+  if (saved) return new Set(picked);
+  const next = new Set(picked);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  return next;
+}
+
+/** Checked rows that are not already in the student's collection. */
+export function classVocabIdsToSave(
+  picked: ReadonlySet<string>,
+  cards: readonly { id: string; saved: boolean }[],
+): string[] {
+  return cards.filter((card) => picked.has(card.id) && !card.saved).map((card) => card.id);
+}
+
+export function classVocabSourceLabel(source: ClassVocabSource | null): string | null {
+  if (source === "conversation") return "De la conversación";
+  if (source === "lesson") return "De la clase";
+  return null;
+}
+
+export function spokenSentences(
+  bodyText: string,
+  kind: SentenceHighlightKind,
+): string[] {
+  const sentences: string[] = [];
+  let current: string[] = [];
+  for (const line of spokenTokenLines(bodyText, kind)) {
+    if (line.perLine) {
+      if (line.tokens.length > 0) sentences.push(line.tokens.join(" "));
+      continue;
+    }
+    for (const token of line.tokens) {
+      current.push(token);
+      if (endsSpokenSentence(token)) {
+        sentences.push(current.join(" "));
+        current = [];
+      }
+    }
+  }
+  if (current.length > 0) sentences.push(current.join(" "));
+  return sentences;
+}
+
+function tokenCore(token: string): string {
+  return token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+function inflectedForm(word: string, token: string): boolean {
+  const base = word.toLocaleLowerCase("en");
+  const form = tokenCore(token).toLocaleLowerCase("en");
+  if (!base || !form || form === base || base.includes(" ")) return false;
+  if (!form.startsWith(base)) return false;
+  return /^(s|es|ed|ing|d)$/i.test(form.slice(base.length));
+}
+
+/** The reader's sentence that contains `word` as its own word. */
+export function lessonSentenceForWord(
+  bodyText: string,
+  word: string,
+  kind: SentenceHighlightKind,
+): { sentence: string } | { inflection: string } | null {
+  const needle = word.replace(/\s+/g, " ").trim();
+  if (!needle) return null;
+  let inflection = "";
+  for (const sentence of spokenSentences(bodyText, kind)) {
+    if (blankWord(sentence, needle)) return { sentence };
+    if (!inflection) {
+      const hit = sentence.split(/\s+/).find((token) => inflectedForm(needle, token));
+      if (hit) inflection = tokenCore(hit);
+    }
+  }
+  return inflection ? { inflection } : null;
+}
+
+export function resolveImportSentence(input: {
+  word: string;
+  sentence: string;
+  bodyText: string | null;
+  kind: SentenceHighlightKind;
+}): { sentence: string | null; log: string | null } {
+  const supplied = input.sentence.replace(/\s+/g, " ").trim();
+  if (supplied) return { sentence: supplied, log: null };
+  if (!input.bodyText?.trim()) {
+    return { sentence: null, log: "no hay texto de la lección para esa palabra." };
+  }
+  const found = lessonSentenceForWord(input.bodyText, input.word, input.kind);
+  if (found && "sentence" in found) return { sentence: found.sentence, log: null };
+  if (found && "inflection" in found) {
+    return {
+      sentence: null,
+      log: `la lección tiene "${found.inflection}", no "${input.word.trim()}".`,
+    };
+  }
+  return { sentence: null, log: "esa palabra no está en la lección." };
 }
 
 function uniqueJoined(parts: readonly string[]): string {
@@ -332,15 +444,27 @@ export function parseImportPayload(value: unknown): {
     const sentence = typeof item.sentence === "string" ? item.sentence.trim() : "";
     const format = item.format;
     const session = sessionOf(item.session);
+    const source = item.source;
     if (format !== "cloze" && format !== "sentence_translation") {
       errors.push(`${where}: format tiene que ser cloze o sentence_translation.`);
       return;
     }
-    if (!word || !spanish || !sentence || !session) {
-      errors.push(`${where}: faltan word, spanish, sentence o session.`);
+    if (source != null && source !== "lesson" && source !== "conversation") {
+      errors.push(`${where}: source tiene que ser lesson o conversation.`);
       return;
     }
-    rows.push({ word, spanish, sentence, format, session });
+    if (!word || !spanish || !session) {
+      errors.push(`${where}: faltan word, spanish o session.`);
+      return;
+    }
+    rows.push({
+      word,
+      spanish,
+      sentence,
+      format,
+      session,
+      ...(source === "lesson" || source === "conversation" ? { source } : {}),
+    });
   });
   return { rows, errors };
 }
@@ -364,8 +488,14 @@ type ClassRow = {
   surface_key: string;
   sentence_key: string | null;
   content: Record<string, unknown> | null;
+  content_source?: string | null;
   active: boolean;
 };
+
+function contentSourceOf(value: string | null | undefined): ClassVocabSource | null {
+  if (value === "lesson" || value === "conversation") return value;
+  return null;
+}
 
 function formatOf(content: Record<string, unknown> | null): ClassVocabFormat {
   return content?.format === "translation" ? "translation" : "cloze";
@@ -377,9 +507,7 @@ export async function loadClassVocabCards(
 ): Promise<ClassVocabCard[]> {
   const { data, error } = await client
     .from("flashcard_items")
-    .select(
-      "id, surface, spanish, sentence_text, surface_key, sentence_key, content, active",
-    )
+    .select("id, surface, spanish, sentence_text, surface_key, sentence_key, content, active")
     .eq("origin", "class_vocab")
     .eq("course_session_id", input.sessionId)
     .eq("active", true)
@@ -389,6 +517,26 @@ export async function loadClassVocabCards(
     return [];
   }
   const rows = (data ?? []) as ClassRow[];
+  if (rows.length > 0) {
+    const { data: sources, error: sourceError } = await client
+      .from("flashcard_items")
+      .select("id, content_source")
+      .in(
+        "id",
+        rows.map((row) => row.id),
+      );
+    if (sourceError) {
+      console.error("class vocab source read failed:", sourceError.message);
+    } else {
+      const byId = new Map(
+        ((sources ?? []) as { id: string; content_source: string | null }[]).map((row) => [
+          row.id,
+          row.content_source,
+        ]),
+      );
+      for (const row of rows) row.content_source = byId.get(row.id) ?? null;
+    }
+  }
   const saved = new Set<string>();
   if (input.userId) {
     const { data: owned, error: ownedError } = await client
@@ -416,6 +564,7 @@ export async function loadClassVocabCards(
         spanish: row.spanish,
         sentence: row.sentence_text,
         format: formatOf(row.content),
+        contentSource: contentSourceOf(row.content_source),
         saved: saved.has(`${row.surface_key}\n${row.sentence_key}`),
       },
     ];
@@ -444,12 +593,33 @@ async function findClassItem(
 
 export async function insertClassDraft(
   admin: SupabaseClient,
-  input: { sessionId: string; draft: ClassVocabDraft },
+  input: {
+    sessionId: string;
+    draft: ClassVocabDraft;
+    /** Set on an existing active row. Omitted leaves the stored flag. */
+    contentSource?: ClassVocabSource;
+    /** Written on insert. Live taps omit it and stay unlabeled. */
+    stampSource?: ClassVocabSource;
+  },
 ): Promise<"added" | "exists" | "hidden"> {
   const keys = draftKeys(input.draft);
   const existing = await findClassItem(admin, { sessionId: input.sessionId, ...keys });
   const decision = classWriteDecision(existing);
-  if (decision !== "insert") return decision;
+  if (decision === "hidden") return "hidden";
+  if (decision === "exists") {
+    if (input.contentSource && existing) {
+      const { error } = await admin
+        .from("flashcard_items")
+        .update({ content_source: input.contentSource })
+        .eq("id", existing.id)
+        .eq("active", true);
+      if (error) {
+        console.error("class vocab source update failed:", error.message);
+        throw new AppError("No pude marcar el origen.", "CLASS_VOCAB_SOURCE_FAILED", 500);
+      }
+    }
+    return "exists";
+  }
   const { error } = await admin.from("flashcard_items").insert({
     origin: "class_vocab",
     course_session_id: input.sessionId,
@@ -459,6 +629,7 @@ export async function insertClassDraft(
     sentence_key: keys.sentenceKey,
     spanish: input.draft.spanish,
     content: input.draft.content,
+    ...(input.stampSource ? { content_source: input.stampSource } : {}),
     active: true,
   });
   if (error) {
@@ -715,4 +886,70 @@ export function ownedKey(row: OwnedKeyRow | null | undefined): string | null {
     return null;
   }
   return `${row.surface_key}\n${row.sentence_key}`;
+}
+
+function storyKind(value: unknown): SentenceHighlightKind {
+  if (value === "dialogue" || value === "movie_talk" || value === "song") return value;
+  return "story";
+}
+
+type LessonText = { bodyText: string; kind: SentenceHighlightKind };
+
+export async function lessonTextForSession(
+  admin: SupabaseClient,
+  sessionId: string,
+  cache: Map<string, LessonText | null>,
+): Promise<LessonText | null> {
+  const cached = cache.get(sessionId);
+  if (cached !== undefined) return cached;
+  const { data: session, error } = await admin
+    .from("course_sessions")
+    .select("story_id")
+    .eq("id", sessionId)
+    .maybeSingle();
+  if (error || !session?.story_id) {
+    cache.set(sessionId, null);
+    return null;
+  }
+  const { data: story, error: storyError } = await admin
+    .from("stories")
+    .select("body_text, kind")
+    .eq("id", session.story_id)
+    .maybeSingle();
+  if (storyError || !story?.body_text) {
+    cache.set(sessionId, null);
+    return null;
+  }
+  const lesson = { bodyText: story.body_text as string, kind: storyKind(story.kind) };
+  cache.set(sessionId, lesson);
+  return lesson;
+}
+
+export async function materializeImportRow(
+  admin: SupabaseClient,
+  row: ImportRow,
+  cache: Map<string, LessonText | null>,
+): Promise<
+  | { ok: true; sessionId: string; draft: ClassVocabDraft; contentSource: ClassVocabSource }
+  | { ok: false; error: string }
+> {
+  const sessionId = await resolveImportSession(admin, row.session);
+  if (!sessionId) return { ok: false, error: "no encontré esa clase." };
+  let sentence = row.sentence;
+  if (!sentence.trim()) {
+    const lesson = await lessonTextForSession(admin, sessionId, cache);
+    const resolved = resolveImportSentence({
+      word: row.word,
+      sentence: "",
+      bodyText: lesson?.bodyText ?? null,
+      kind: lesson?.kind ?? "story",
+    });
+    if (!resolved.sentence) {
+      return { ok: false, error: resolved.log ?? "esa palabra no está en la lección." };
+    }
+    sentence = resolved.sentence;
+  }
+  const draft = draftFromImport({ ...row, sentence });
+  if (!draft) return { ok: false, error: "la palabra no está en la frase." };
+  return { ok: true, sessionId, draft, contentSource: row.source ?? "lesson" };
 }

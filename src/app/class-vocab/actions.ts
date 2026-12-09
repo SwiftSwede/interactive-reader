@@ -8,7 +8,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError } from "@/lib/errors";
 import {
   copyClassCardToCollection,
-  draftFromImport,
   blankWord,
   draftFromWord,
   examFillDrafts,
@@ -16,9 +15,9 @@ import {
   hideClassItem,
   insertClassDraft,
   insertClassDrafts,
+  materializeImportRow,
   parseImportPayload,
   presentationDraft,
-  resolveImportSession,
   sentenceAround,
   type ClassVocabDraft,
   type ImportRow,
@@ -234,21 +233,21 @@ export async function importRowsForSession(
   const admin = createAdminClient();
   const errors: string[] = [];
   const totals = { added: 0, exists: 0, hidden: 0, skipped: 0 };
+  const cache = new Map<string, { bodyText: string; kind: "story" | "dialogue" | "movie_talk" | "song" } | null>();
   for (const [index, row] of rows.entries()) {
     const where = `Fila ${index + 1}`;
-    const sessionId = await resolveImportSession(admin, row.session);
-    if (!sessionId || (onlySessionId && sessionId !== onlySessionId)) {
+    const prepared = await materializeImportRow(admin, row, cache);
+    if (!prepared.ok || (onlySessionId && prepared.ok && prepared.sessionId !== onlySessionId)) {
       totals.skipped += 1;
-      errors.push(`${where}: no encontré esa clase.`);
+      errors.push(`${where}: ${prepared.ok ? "no encontré esa clase." : prepared.error}`);
       continue;
     }
-    const draft = draftFromImport(row);
-    if (!draft) {
-      totals.skipped += 1;
-      errors.push(`${where}: la palabra no está en la frase.`);
-      continue;
-    }
-    const status = await insertClassDraft(admin, { sessionId, draft });
+    const status = await insertClassDraft(admin, {
+      sessionId: prepared.sessionId,
+      draft: prepared.draft,
+      contentSource: row.source,
+      stampSource: row.source ?? "lesson",
+    });
     totals[status] += 1;
   }
   return { ok: true, ...totals, errors };

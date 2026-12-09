@@ -3,16 +3,20 @@ import { describe, test } from "node:test";
 import { answersMatch } from "./drills";
 import {
   blankWord,
+  classVocabIdsToSave,
+  classVocabSourceLabel,
   classWriteDecision,
   draftFromImport,
   examFillDrafts,
   examTranslationDrafts,
   parseImportPayload,
   presentationDraft,
+  resolveImportSentence,
   sentenceAround,
   classVocabStepVisible,
   showStudentClassVocab,
   showTeacherClassVocab,
+  toggleClassVocabPick,
   translationDraft,
 } from "./class-vocab";
 
@@ -174,5 +178,99 @@ describe("sentenceAround", () => {
 
   test("blankWord does not match inside a longer word", () => {
     assert.equal(blankWord("The category is clear.", "cat"), null);
+  });
+});
+
+describe("class vocab selection", () => {
+  const cards = [
+    { id: "a", saved: false },
+    { id: "b", saved: false },
+    { id: "owned", saved: true },
+  ];
+
+  test("a checkbox tap only changes the selection", () => {
+    const picked = toggleClassVocabPick(new Set(), "a", false);
+    assert.deepEqual([...picked], ["a"]);
+    assert.deepEqual(classVocabIdsToSave(picked, cards), ["a"]);
+    assert.equal(toggleClassVocabPick(picked, "owned", true).has("owned"), false);
+  });
+
+  test("confirm saves every checked card, and a second confirm adds nothing", () => {
+    const picked = toggleClassVocabPick(toggleClassVocabPick(new Set(), "a", false), "b", false);
+    assert.deepEqual(classVocabIdsToSave(picked, cards), ["a", "b"]);
+    const after = cards.map((card) =>
+      card.id === "a" || card.id === "b" ? { ...card, saved: true } : card,
+    );
+    assert.deepEqual(classVocabIdsToSave(picked, after), []);
+  });
+});
+
+describe("import sentence and source", () => {
+  const story = "Mr Bean grabs the turkey. Then he can grab the box.";
+
+  test("an empty sentence takes the verbatim story sentence", () => {
+    const resolved = resolveImportSentence({
+      word: "grab",
+      sentence: "",
+      bodyText: story,
+      kind: "story",
+    });
+    assert.equal(resolved.sentence, "Then he can grab the box.");
+    assert.equal(resolved.log, null);
+  });
+
+  test("a written sentence stays verbatim", () => {
+    const resolved = resolveImportSentence({
+      word: "slots",
+      sentence: "There weren't any open slots this week.",
+      bodyText: story,
+      kind: "story",
+    });
+    assert.equal(resolved.sentence, "There weren't any open slots this week.");
+  });
+
+  test("an inflection with no supplied sentence is skipped and logged", () => {
+    const resolved = resolveImportSentence({
+      word: "grab",
+      sentence: "  ",
+      bodyText: "Mr Bean grabs the turkey.",
+      kind: "story",
+    });
+    assert.equal(resolved.sentence, null);
+    assert.match(resolved.log ?? "", /grabs/);
+  });
+
+  test("source is optional, and a bad source is an error", () => {
+    const parsed = parseImportPayload([
+      {
+        word: "duck",
+        spanish: "pato",
+        format: "cloze",
+        session: { session_id: "11111111-1111-4111-8111-111111111111" },
+      },
+      {
+        word: "slots",
+        spanish: "cupos",
+        sentence: "There weren't any open slots this week.",
+        format: "cloze",
+        source: "conversation",
+        session: { session_id: "11111111-1111-4111-8111-111111111111" },
+      },
+      {
+        word: "nope",
+        spanish: "no",
+        sentence: "Nope.",
+        format: "cloze",
+        source: "chat",
+        session: { session_id: "11111111-1111-4111-8111-111111111111" },
+      },
+    ]);
+    assert.equal(parsed.rows[0]?.source, undefined);
+    assert.equal(parsed.rows[0]?.sentence, "");
+    assert.equal(parsed.rows[1]?.source, "conversation");
+    assert.equal(parsed.errors.length, 1);
+    assert.equal(classVocabSourceLabel("conversation"), "De la conversación");
+    assert.equal(classVocabSourceLabel("lesson"), "De la clase");
+    assert.equal(classVocabSourceLabel(null), null);
   });
 });

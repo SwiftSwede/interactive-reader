@@ -6,6 +6,11 @@ import ActionButton from "@/components/ActionButton";
 import MicroExplanation from "@/components/MicroExplanation";
 import type { ClassVocabCard } from "@/lib/class-vocab";
 import {
+  classVocabIdsToSave,
+  classVocabSourceLabel,
+  toggleClassVocabPick,
+} from "@/lib/class-vocab";
+import {
   convertExamVocab,
   convertPresentationVocab,
   hideClassVocab,
@@ -29,7 +34,7 @@ export default function ClassVocabStep({
   convert?: "presentation" | "exam" | null;
 }) {
   const [cards, setCards] = useState(initialCards);
-  const [pendingId, setPendingId] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [importOpen, setImportOpen] = useState(false);
@@ -40,10 +45,8 @@ export default function ClassVocabStep({
     if (ids.length === 0 || busy) return;
     setError("");
     setBusy("add");
-    setPendingId(ids.length === 1 ? ids[0]! : "all");
     const result = await saveClassVocabCards({ sessionId, itemIds: ids, storyId });
     setBusy(null);
-    setPendingId(null);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -52,6 +55,11 @@ export default function ClassVocabStep({
     setCards((current) =>
       current.map((card) => (saved.has(card.id) ? { ...card, saved: true } : card)),
     );
+    setPicked((current) => {
+      const next = new Set(current);
+      for (const id of ids) next.delete(id);
+      return next;
+    });
   }
 
   async function remove(id: string) {
@@ -103,7 +111,7 @@ export default function ClassVocabStep({
     if (result.added > 0) window.location.reload();
   }
 
-  const unsaved = cards.filter((card) => !card.saved).map((card) => card.id);
+  const toSave = classVocabIdsToSave(picked, cards);
 
   return (
     <section className="space-y-3" aria-label="Vocabulario de la clase">
@@ -111,18 +119,8 @@ export default function ClassVocabStep({
         <MicroExplanation dismissKey="class-vocab-step" text={CALLOUT} />
       ) : null}
 
-      <div className="flex min-h-11 items-center justify-end">
-        {mode === "student" && unsaved.length > 0 ? (
-          <button
-            type="button"
-            className="min-h-11 px-2 text-label-md text-text-accent hover:text-text-accent-dark disabled:opacity-60"
-            disabled={busy !== null}
-            onClick={() => void save(unsaved)}
-          >
-            {pendingId === "all" ? "Añadiendo..." : "Añadir todas"}
-          </button>
-        ) : null}
-        {mode === "teacher" && convert ? (
+      {mode === "teacher" && convert ? (
+        <div className="flex min-h-11 items-center justify-end">
           <ActionButton
             variant="secondary"
             state={busy === "convert" ? "pending" : "idle"}
@@ -131,8 +129,8 @@ export default function ClassVocabStep({
           >
             Añadir al vocabulario de la clase
           </ActionButton>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {mode === "teacher" ? (
         <div>
@@ -190,6 +188,8 @@ export default function ClassVocabStep({
           {cards.map((card) => {
             const titleLang =
               card.format === "translation" && card.surface === card.spanish ? "es" : "en";
+            const selected = picked.has(card.id) && !card.saved;
+            const sourceLabel = mode === "teacher" ? classVocabSourceLabel(card.contentSource) : null;
             return (
               <li
                 key={card.id}
@@ -210,6 +210,9 @@ export default function ClassVocabStep({
                         {card.sentence}
                       </p>
                     ) : null}
+                    {sourceLabel ? (
+                      <p className="mt-1 text-label-sm text-text-muted">{sourceLabel}</p>
+                    ) : null}
                     {mode === "student" && card.saved ? (
                       <p className="mt-2 flex items-center gap-1 text-label-sm text-text-secondary" role="status">
                         <Check size={16} className="text-success" aria-hidden />
@@ -223,19 +226,27 @@ export default function ClassVocabStep({
                       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-card border ${
                         card.saved
                           ? "border-success bg-success-bg"
-                          : "border-paper-line bg-surface hover:border-accent"
+                          : selected
+                            ? "border-accent bg-accent-softer"
+                            : "border-paper-line bg-surface hover:border-accent"
                       }`}
-                      aria-pressed={card.saved}
+                      aria-pressed={card.saved || selected}
                       aria-label={
                         card.saved
                           ? `${card.surface} ya está en tus tarjetas`
-                          : `Añadir ${card.surface}`
+                          : selected
+                            ? `Quitar ${card.surface} de la selección`
+                            : `Seleccionar ${card.surface}`
                       }
                       disabled={card.saved || busy !== null}
-                      onClick={() => void save([card.id])}
+                      onClick={() =>
+                        setPicked((current) => toggleClassVocabPick(current, card.id, card.saved))
+                      }
                     >
-                      {card.saved || pendingId === card.id ? (
+                      {card.saved ? (
                         <Check size={18} className="text-success" aria-hidden />
+                      ) : selected ? (
+                        <Check size={18} className="text-accent" aria-hidden />
                       ) : null}
                     </button>
                   ) : (
@@ -254,6 +265,19 @@ export default function ClassVocabStep({
           })}
         </ul>
       )}
+
+      {mode === "student" && cards.length > 0 ? (
+        <ActionButton
+          className="w-full"
+          variant="primary"
+          state={busy === "add" ? "pending" : "idle"}
+          pendingLabel="Agregando..."
+          disabled={toSave.length === 0}
+          onClick={() => void save(toSave)}
+        >
+          Agregar a mis tarjetas
+        </ActionButton>
+      ) : null}
     </section>
   );
 }

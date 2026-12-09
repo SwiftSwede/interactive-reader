@@ -380,7 +380,7 @@ npx tsx scripts/seed-flashcards.ts
 
 ### Import class vocab (Slice 103)
 
-Loads a Hermes JSON list into `flashcard_items` with origin `class_vocab`. Each row needs `word`, `spanish`, `sentence`, `format` (`cloze` or `sentence_translation`), and `session` (`session_id`, or `course_id` plus `date`). The same word and sentence on that session is a no-op. A card Kyle already quit stays inactive. A row with no Spanish, an unknown session, or a word that is not in the sentence is logged and skipped. The teacher list on that session has the same importer as a paste box.
+Loads a Hermes JSON list into `flashcard_items` with origin `class_vocab`. Each row needs `word`, `spanish`, `format` (`cloze` or `sentence_translation`), and `session` (`session_id`, or `course_id` plus `date`). `sentence` may be empty: the importer takes the sentence from that session's story, using the same split as the reader. A sentence that is already written stays as written. If the story only has an inflected form, the row is skipped and logged. Optional `source` is `lesson` or `conversation`. A missing source stamps `lesson` on a new row and leaves an existing flag alone. The same word and sentence on that session is a no-op. A card Kyle already quit stays inactive. A row with no Spanish, an unknown session, or a word that is not in the sentence is logged and skipped. The teacher list on that session has the same importer as a paste box.
 
 ```bash
 npx tsx scripts/import-class-vocab.ts --file batch.json --dry-run
@@ -388,7 +388,7 @@ npx tsx scripts/import-class-vocab.ts --file batch.json
 ```
 
 **Flags:** `--file` (required), `--dry-run` (resolves sessions and prints rows, no writes).
-**Cost / time / status:** No AI cost. Requires `supabase/migrations/20261208_slice103_class_vocab.sql`.
+**Cost / time / status:** No AI cost. Requires `supabase/migrations/20261208_slice103_class_vocab.sql` and `supabase/migrations/20261209_slice103b_class_vocab_source.sql`.
 
 ### Seed the evaluación bank (/evaluacion)
 

@@ -4,7 +4,8 @@
 //   npx tsx scripts/import-class-vocab.ts --file batch.json --dry-run
 //
 // Each row: { word, spanish, sentence, format: "cloze" | "sentence_translation",
-// session: { session_id } | { course_id, date } }.
+// session: { session_id } | { course_id, date }, source?: "lesson" | "conversation" }.
+// An empty sentence is filled from the lesson story. A sentence that is present stays as written.
 // Idempotent. A row Kyle already quit (active false) stays inactive.
 // A bad row is logged and skipped. Nothing else in the file is rolled back.
 
@@ -14,10 +15,9 @@ config({ path: ".env.local", override: true });
 
 import { createAdminClient } from "../src/lib/supabase/admin";
 import {
-  draftFromImport,
   insertClassDraft,
+  materializeImportRow,
   parseImportPayload,
-  resolveImportSession,
 } from "../src/lib/class-vocab";
 
 const DRY_RUN = process.argv.includes("--dry-run");
@@ -42,26 +42,28 @@ async function main() {
 
   const admin = createAdminClient();
   const totals = { added: 0, exists: 0, hidden: 0, skipped: 0 };
+  const cache = new Map<string, { bodyText: string; kind: "story" | "dialogue" | "movie_talk" | "song" } | null>();
   for (const [index, row] of payload.rows.entries()) {
     const where = `Fila ${index + 1}`;
-    const sessionId = await resolveImportSession(admin, row.session);
-    if (!sessionId) {
+    const prepared = await materializeImportRow(admin, row, cache);
+    if (!prepared.ok) {
       totals.skipped += 1;
-      console.log(`${where}: no encontré esa clase.`);
-      continue;
-    }
-    const draft = draftFromImport(row);
-    if (!draft) {
-      totals.skipped += 1;
-      console.log(`${where}: la palabra no está en la frase.`);
+      console.log(`${where}: ${prepared.error}`);
       continue;
     }
     if (DRY_RUN) {
       totals.added += 1;
-      console.log(`${where}: ${draft.format} "${draft.surface}" -> ${sessionId}`);
+      console.log(
+        `${where}: ${prepared.draft.format} "${prepared.draft.surface}" -> ${prepared.sessionId} (${prepared.contentSource})`,
+      );
       continue;
     }
-    const status = await insertClassDraft(admin, { sessionId, draft });
+    const status = await insertClassDraft(admin, {
+      sessionId: prepared.sessionId,
+      draft: prepared.draft,
+      contentSource: row.source,
+      stampSource: row.source ?? "lesson",
+    });
     totals[status] += 1;
   }
 
