@@ -27,6 +27,9 @@
   --success-bg: #d0e5d2;
   --error: #ba1a1a;
   --error-bg: #ffdad6;
+  /* Pressable primaries (Drill Lab + recovery-strip actions). */
+  --press-ink: #2d2a26;
+  --press-offset: 3px 3px 0;
   --warning: #644c23;
   --warning-bg: #f5e6c4;
   --select-caret-size: 16px;
@@ -126,6 +129,7 @@ select:not([multiple]) {
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
+  letter-spacing: -0.02em;
 }
 
 .text-headline-md {
@@ -133,6 +137,7 @@ select:not([multiple]) {
   font-size: 18px;
   font-weight: 600;
   line-height: 24px;
+  letter-spacing: -0.02em;
 }
 
 .text-story-body {
@@ -803,7 +808,7 @@ button.exam-vocab-item:disabled {
   color: var(--text-primary);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
 }
@@ -892,7 +897,7 @@ button.exam-vocab-item:disabled {
   color: var(--text-primary);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
 }
@@ -1610,7 +1615,7 @@ body:has(.step-nav):has(
   color: var(--text-primary);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
   text-align: left;
@@ -1695,7 +1700,7 @@ body:has(.step-nav):has(
   color: var(--text-accent);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
@@ -1761,7 +1766,7 @@ body:has(.step-nav):has(
   color: #ffffff;
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
 }
@@ -1783,7 +1788,7 @@ body:has(.step-nav):has(
   background: transparent;
   color: var(--text-muted);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .ask-teacher-btn-header:hover {
@@ -1831,6 +1836,7 @@ body:has(.step-nav):has(
   font-size: 18px;
   font-weight: 600;
   line-height: 24px;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -1984,7 +1990,7 @@ body:has(.step-nav):has(
   background: var(--surface);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 20px;
   color: var(--text-accent);
   cursor: pointer;
@@ -2028,7 +2034,7 @@ body:has(.step-nav):has(
   color: var(--text-accent);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
 }
@@ -2146,6 +2152,7 @@ body:has(.step-nav):has(
   font-size: 18px;
   font-weight: 600;
   line-height: 24px;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -2331,6 +2338,7 @@ body.sticky-character-band-active .word-help-sheet {
   font-size: 18px;
   font-weight: 600;
   line-height: 24px;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -2475,7 +2483,7 @@ body.sticky-character-band-active .word-help-sheet {
   color: var(--text-accent);
   font-family: var(--font-roboto-flex), system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   flex-shrink: 0;
@@ -2917,6 +2925,7 @@ body.sticky-character-band-active {
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -2994,6 +3003,97 @@ body.sticky-character-band-active {
   .action-press:active:not(:disabled) {
     transform: none;
   }
+}
+
+/* Hard-shadow press. Drill Lab primaries and recovery-strip actions only. */
+.pressable {
+  border: 2px solid var(--press-ink);
+  box-shadow: var(--press-offset) var(--press-ink);
+  font-weight: 700;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  touch-action: manipulation;
+}
+
+.pressable:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--press-ink);
+}
+
+.pressable:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.pressable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pressable:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .pressable:hover:not(:disabled),
+  .pressable:active:not(:disabled) {
+    transform: none;
+    transition: box-shadow 120ms ease;
+  }
+}
+
+.recovery-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-card);
+}
+
+.recovery-strip-error {
+  background: var(--error-bg);
+}
+
+.recovery-strip-pending {
+  background: var(--accent-softer);
+}
+
+.recovery-strip-plain {
+  background: var(--surface);
+}
+
+.recovery-strip-line {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.recovery-strip-action {
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  border-radius: var(--radius-card);
+  background: var(--accent);
+  color: white;
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.recovery-strip-action:hover:not(:disabled) {
+  background: var(--accent-hover);
 }
 
 .sound-diagram svg {
@@ -3232,4 +3332,26 @@ body.sticky-character-band-active {
   .live-dot-pulse {
     animation: live-dot-pulse 1.6s ease-in-out infinite;
   }
+}
+
+/* Button labels are 700. Section labels that share label-md stay 600.
+   These beat .text-label-md / .text-label-sm on the control itself.
+   Text inside a button that sets its own weight (story body, label-sm names) stays put. */
+button.text-label-md,
+button.text-label-sm,
+button.text-nav-ui,
+button.text-sm,
+button.text-xs,
+[role="button"].text-label-md,
+[role="button"].text-label-sm,
+[role="button"].text-sm,
+a.rounded-card.text-label-md,
+a.rounded-card.text-label-sm,
+a.rounded-card.text-sm,
+a.rounded-card.text-nav-ui,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  font-weight: 700;
 }

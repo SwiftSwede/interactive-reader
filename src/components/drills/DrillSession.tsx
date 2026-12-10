@@ -321,7 +321,7 @@ export default function DrillSession({
             ) : null}
           </div>
           <div className="mt-8 flex justify-center">
-            <ActionButton onClick={advance} className="min-h-12 min-w-48">
+            <ActionButton pressable onClick={advance} className="min-h-12 min-w-48">
               Siguiente
             </ActionButton>
           </div>
@@ -434,12 +434,13 @@ export default function DrillSession({
 
           <div className="mt-4 flex justify-center">
             {feedback ? (
-              <ActionButton key="next" type="submit" className="min-h-12 min-w-48">
+              <ActionButton key="next" pressable type="submit" className="min-h-12 min-w-48">
                 Siguiente
               </ActionButton>
             ) : (
               <ActionButton
                 key="check"
+                pressable
                 type="submit"
                 state={pending ? "pending" : "idle"}
                 pendingLabel="Comprobando…"

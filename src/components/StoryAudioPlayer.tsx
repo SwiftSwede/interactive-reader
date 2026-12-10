@@ -4,6 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Play } from "lucide-react";
 import { usePlaybackRate } from "./PlaybackRateContext";
+import RecoveryStrip from "./RecoveryStrip";
 import StickyNowPlaying from "./StickyNowPlaying";
 
 type StoryAudioPlayerProps = {
@@ -83,24 +84,35 @@ export default function StoryAudioPlayer({
     [applyTime]
   );
 
-  // Play/pause toggle
+  const startPlayback = useCallback(
+    (reload: boolean) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      triedPlayRef.current = true;
+      setAudioError(false);
+      if (reload) audio.load();
+      audio.playbackRate = rate;
+      audio.play().catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setAudioError(true);
+        setIsPlaying(false);
+        onPlayStateChange(false);
+      });
+    },
+    [onPlayStateChange, rate]
+  );
+
+  // Play/pause toggle. A failed element reloads before it tries again.
   const handleToggle = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (audio.paused) {
-      triedPlayRef.current = true;
-      setAudioError(false);
-      audio.playbackRate = rate;
-      audio.play().catch(() => {
-        setAudioError(true);
-        setIsPlaying(false);
-        onPlayStateChange(false);
-      });
+      startPlayback(audio.error != null);
     } else {
       audio.pause();
     }
-  }, [onPlayStateChange, rate]);
+  }, [startPlayback]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -204,9 +216,14 @@ export default function StoryAudioPlayer({
       />
 
       {audioError ? (
-        <p className="mb-3 text-label-md text-text-secondary" role="alert">
-          No pude cargar el audio. Toca play otra vez.
-        </p>
+        <div className="mb-4">
+          <RecoveryStrip
+            tone="error"
+            message="No pude cargar el audio."
+            actionLabel="Reintentar"
+            onAction={() => startPlayback(true)}
+          />
+        </div>
       ) : null}
 
       {hasStarted ? null : (

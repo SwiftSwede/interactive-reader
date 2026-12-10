@@ -202,7 +202,7 @@ Self-host both fonts using `next/font` with `font-display: swap` to prevent flas
 | `story-english` | Roboto Flex | 18px | 400 | 32px | English under Spanish in Traducción. Same size as story-body, sans so the two languages do not blend. |
 | `body-main` | Lora | 16px | 400 | 28px | General body text, callouts |
 | `nav-ui` | Roboto Flex | 16px | 500 | 24px | Navigation labels, button text |
-| `label-md` | Roboto Flex | 14px | 600 | 20px | Section labels, button labels |
+| `label-md` | Roboto Flex | 14px | 600 | 20px | Section labels, instructions. Button labels are 700. |
 | `label-sm` | Roboto Flex | 12px | 500 | 16px | Metadata, captions, timestamps |
 
 ### Headline tracking and button labels
@@ -548,7 +548,7 @@ Before play, the story shows one control. After play starts, that control leaves
 ### Opening control
 - One 48x48px circle, `--accent` background, white Play icon, with the label "Escuchar" (`label-md`, `--text-secondary`) beside it.
 - No card, no skip, no speed, no seek, no "Lee y escucha" status.
-- If play fails: the story stays, and a line says "No pude cargar el audio. Toca play otra vez." The same button tries again.
+- If play fails: the story stays. A recovery strip (error fill) says "No pude cargar el audio." with one pressable **Reintentar** (40px). The opening play control stays and tries again too.
 
 ### Sticky Player (bottom of screen, after play starts)
 - Container: `--audio-bg` background, top border 1px `--audio-border`, subtle shadow (sticky exception)

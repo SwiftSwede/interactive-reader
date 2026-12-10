@@ -21,6 +21,8 @@ type ActionButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   successLabel?: ReactNode;
   state?: ActionButtonState;
   variant?: ActionButtonVariant;
+  /** Drill Lab primaries only. Hard-shadow press instead of the scale. */
+  pressable?: boolean;
 };
 
 export default function ActionButton({
@@ -29,6 +31,7 @@ export default function ActionButton({
   successLabel,
   state = "idle",
   variant = "primary",
+  pressable = false,
   className = "",
   disabled,
   type = "button",
@@ -43,13 +46,18 @@ export default function ActionButton({
       ? (successLabel ?? children)
       : children;
 
+  const variantClass =
+    pressable && variant === "primary"
+      ? "bg-accent text-white hover:bg-accent-hover"
+      : VARIANT[variant];
+
   return (
     <button
       {...rest}
       type={type}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
-      className={`inline-flex min-h-11 items-center justify-center rounded-card px-5 text-label-md font-medium action-press ${VARIANT[variant]} ${className}`.trim()}
+      className={`inline-flex min-h-11 items-center justify-center rounded-card px-5 text-label-md ${pressable ? "pressable" : "action-press font-medium"} ${variantClass} ${className}`.trim()}
     >
       {label}
     </button>
