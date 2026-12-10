@@ -82,3 +82,10 @@ Only add tables that are missing; if all are present, no migration.
   clean.
 - Live behavior unchanged in practice: teacher answers, step changes, timers, and
   class-ended state still reach students through the push paths.
+
+## Follow-up (Kyle, 2026-12-09)
+
+`word_flags` is not torn down with the session. That lifecycle belongs to
+`word_flag_requests` (ADR 015). `word_flags` stays on the story (ADR 009). ADR 014
+is amended: publish `word_flags`, replica identity full, refetch on change.
+The 3-second poll is removed.

@@ -674,12 +674,13 @@ export default function InteractiveStory({
     ) {
       return;
     }
+    const storyId = flagging.storyId;
     const supabase = createClient();
-    const poll = window.setInterval(async () => {
+    async function pullFlags() {
       const { data } = await supabase
         .from("word_flags")
         .select("id, story_id, flag_type, flag_text, occurrence_index, note")
-        .eq("story_id", flagging.storyId);
+        .eq("story_id", storyId);
       if (!data) return;
       setFlags(
         data.flatMap((row) => {
@@ -698,8 +699,31 @@ export default function InteractiveStory({
           ];
         })
       );
-    }, 3000);
-    return () => window.clearInterval(poll);
+    }
+    const channel = supabase
+      .channel(`word-flags-${storyId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "word_flags",
+          filter: `story_id=eq.${storyId}`,
+        },
+        () => {
+          void pullFlags();
+        }
+      )
+      .subscribe();
+    void pullFlags();
+    function onVisible() {
+      if (document.visibilityState === "visible") void pullFlags();
+    }
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      void supabase.removeChannel(channel);
+    };
   }, [flagging, kind]);
 
   useEffect(() => {
