@@ -1,0 +1,98 @@
+[
+  {
+    "word": "shift (turno)",
+    "spanish": "turno",
+    "sentence": "I work the night shift, so I sleep during the day.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "blindfold",
+    "spanish": "venda para cubrir los ojos",
+    "sentence": "For the game, the kids wore a blindfold to put the nose on the reindeer.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "fair (justo)",
+    "spanish": "justo",
+    "sentence": "It is fair that people who work on holidays get paid extra.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "just happened to (justamente / casualmente)",
+    "spanish": "Casualmente hoy hablamos de ese tema.",
+    "sentence": "We just happened to talk about that topic today.",
+    "format": "sentence_translation",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "run into / bump into (toparse con alguien)",
+    "spanish": "Hoy me topé con tu esposo.",
+    "sentence": "I just happened to run into your husband today.",
+    "format": "sentence_translation",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "ahead of time (con anticipación)",
+    "spanish": "con anticipación / con tiempo",
+    "sentence": "In December, I do everything ahead of time so I can relax with my family.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "get done (pendientes)",
+    "spanish": "terminé todo lo que tenía pendiente antes de Navidad.",
+    "sentence": "I finished everything I needed to get done before Christmas.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "previous years (años anteriores)",
+    "spanish": "años anteriores",
+    "sentence": "In previous years, the company closed for the whole week between Christmas and New Year.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "normal (vs usual)",
+    "spanish": "normal (más natural que usual)",
+    "sentence": "It is not normal to get a lot of work during this time of year.",
+    "format": "cloze",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "make + person + verb (hacer que alguien haga algo)",
+    "spanish": "No me hacen trabajar esos días.",
+    "sentence": "They don't make me work those days.",
+    "format": "sentence_translation",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "I haven't experienced that before (no he experimentado eso)",
+    "spanish": "No he experimentado eso antes.",
+    "sentence": "I haven't experienced that before.",
+    "format": "sentence_translation",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "have a good time (vs funny time) (pasarlo bien)",
+    "spanish": "Los niños se divierten en la fiesta.",
+    "sentence": "The kids have a good time at the party.",
+    "format": "sentence_translation",
+    "session": { "course_id": "c9f21c7e-1102-40d6-a91c-a7d7e0eb3952", "date": "2026-12-10" },
+    "source": "conversation"
+  }
+]

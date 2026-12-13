@@ -1,0 +1,74 @@
+[
+  {
+    "word": "honeymoon",
+    "spanish": "luna de miel",
+    "sentence": "They got married in October, and in December they finally went on their honeymoon in Spain.",
+    "format": "cloze",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "plumbing",
+    "spanish": "la plomería (las tuberías)",
+    "sentence": "In Canada, the plumbing can freeze in the winter, so you cannot turn off the heat.",
+    "format": "cloze",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "uninstall",
+    "spanish": "desinstalar",
+    "sentence": "The new water heater did not work, so they had to uninstall it and take it back to the store.",
+    "format": "cloze",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "time off (vs time out)",
+    "spanish": "tiempo libre / vacaciones",
+    "sentence": "Teachers get a lot of time off over the holidays.",
+    "format": "cloze",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "on the other hand (por otro lado)",
+    "spanish": "Por otro lado, las tiendas deberían cerrar unos días.",
+    "sentence": "On the other hand, stores should close for a few days.",
+    "format": "sentence_translation",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "do the math (hacer la cuenta)",
+    "spanish": "Yo hago la cuenta con el precio de una cerveza.",
+    "sentence": "The way I do the math is with the price of a beer.",
+    "format": "sentence_translation",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "retire (jubilarse)",
+    "spanish": "Mi mamá se jubiló hace diez años.",
+    "sentence": "My mom retired ten years ago.",
+    "format": "sentence_translation",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "when you get the chance (cuando tengas tiempo)",
+    "spanish": "Cuando tengas tiempo, ¿me puedes escribir ese correo?",
+    "sentence": "When you get the chance, could you write that email for me?",
+    "format": "sentence_translation",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  },
+  {
+    "word": "spend time together (compartir tiempo)",
+    "spanish": "Pasamos tiempo juntos en las fiestas.",
+    "sentence": "We spend time together over the holidays.",
+    "format": "sentence_translation",
+    "session": { "course_id": "920dba1c-383b-4f44-bbf9-c1f7ba78b672", "date": "2026-12-10" },
+    "source": "conversation"
+  }
+]
