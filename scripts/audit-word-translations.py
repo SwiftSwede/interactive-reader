@@ -29,7 +29,7 @@ EXPECTED = {
     #  IN fear -> con, BUT in "nothing but" -> más que). A running-sentence smear
     # produces words like the=>edificio or She=>También — never in these lists.
     "the": ["el", "la", "los", "las", "lo", "de la", "del", "de los", "a los", "a la", "al", "toda la", "todo el", "la ", "el ", "punta", "límite", "un", "ni", "ese"],
-    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en", "a la/por", "hace"],
+    "a": ["un", "una", "uno", "por", "para", "cada", "al", "año", "en", "a la/por", "hace", "la", "ninguna"],
     "and": ["y", "e", "mientras"],
     "of": ["de", "del", "por", "con", "en"],
     "to": ["a", "para", "que", "de", "al", "hacia", "ser", "darse", "continuar", "verla", "darte", "ir", "seguir", "hasta", "(infinitivo)", "(preposición de infinitivo)", "contigo"],
@@ -40,7 +40,7 @@ EXPECTED = {
     "her": ["su", "sus", "la", "le", "ella", "a su", "a ella", "se"],
     "his": ["su", "sus"],
     "was": ["era", "estaba", "fue", "estuvo", "iba", "estaría", "había", "hubo", "quedaba", "eran", "estuviera", "fui", "tenía"],
-    "is": ["es", "está", "esta", "sea", "hay", "tiene"],  # "Is there..." => hay
+    "is": ["es", "está", "esta", "sea", "hay", "tiene", "son", "va"],  # "Is there..." => hay; "everybody is an adult" => son; "that is going to" => va
     "are": ["son", "están", "estan", "sean", "vas", "estamos"],
     "when": ["cuando", "cuándo"],
     "for": ["para", "por", "durante", "de", "por ", "en"],

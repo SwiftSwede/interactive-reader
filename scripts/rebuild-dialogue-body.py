@@ -28,6 +28,7 @@ VAULT_FILES = {
     "what-are-you-wearing": ("pre-int dialogues", "Pre-What-Are-You-Wearing.md"),
     "interview-with-a-witch": ("int dialogues", "Interview-with-a-Witch.md"),
     "two-weeks-notice": ("int dialogues", "Two-Weeks-Notice.md"),
+    "christmas-plans": ("pre-int dialogues", "Pre-Christmas-Plans.md"),
 }
 
 
