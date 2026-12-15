@@ -1358,9 +1358,12 @@ Wham! became famous for their colourful music videos, energetic performances, an
     // cast you aside, thanks for the show, another dance more, your comb,
     // thrill when I touch your hand, don't you see, got pneumonia, hold out
     // tail). Body below = Genius (Menzel & Bublé), sequential line layout like
-    // the deck, INCLUDING the sung interlude and spoken outro (deck omitted
-    // both). Deck's unnumbered "Like waves on a tropical _____" blank dropped:
-    // real line is "Waves upon a tropical shore" and Kyle never numbered it.
+    // the deck, see the REDO note below for what shipped.
+    // 2026-12-15 REDO: Kyle pasted the Genius (Menzel & Bublé) lyrics VERBATIM
+    // and said "reseed because the lyrics are wrong". Body below = his paste
+    // exactly, 63 sung lines: the sung interlude and the spoken outro are
+    // GONE (they were in the video but not his paste). Blanks (1)-(15) are
+    // unchanged; every blank word survives the paste.
     slug: "baby-its-cold-outside",
     title: "Baby, It's Cold Outside",
     artist: "Michael Bublé",
@@ -1399,9 +1402,6 @@ I really can't stay
 Baby, don't hold out
 Baby it's cold outside
 
-You're very pushy, you know
-I'd like to think of it as opportunistic
-
 I simply must go
 Baby, it's cold outside
 So thanks for the show
@@ -1434,10 +1434,7 @@ If you got pneumonia and died
 I really can't stay
 Get over that hold out
 Baby it's cold
-Baby it's cold outside
-
-Okay, fine, just another drink
-That took a lot of convincing`,
+Baby it's cold outside`,
     // Blanks (1)-(14), Kyle's deck numbering, ids 2 and 10 each sit on two
     // DIFFERENT lines (two entries, same id). Word "delicious" also blanks on
     // both 10 lines; "look"/"are" stay visible text. Prompts reconstruct the
@@ -1572,42 +1569,38 @@ Bublé has also recorded several popular duets, including “Baby, It's Cold Out
       { line_index: 28, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
       { line_index: 29, ipa_text: "ˈbeɪbi, doʊnt hoʊld aʊt" },
       { line_index: 30, ipa_text: "ˈbeɪbi ɪts koʊld ˌaʊtˈsaɪd" },
-      { line_index: 31, ipa_text: "jʊɹ ˈvɛɹi ˈpʊʃi, ju noʊ" },
-      { line_index: 32, ipa_text: "aɪd laɪk tə θɪŋk əv ɪt əz ˌɑpɚˈtunɪstɪk" },
-      { line_index: 33, ipa_text: "aɪ ˈsɪmpli mʌst ɡoʊ" },
-      { line_index: 34, ipa_text: "ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
-      { line_index: 35, ipa_text: "soʊ θæŋks fɚ ðə ʃoʊ" },
-      { line_index: 36, ipa_text: "bʌt, ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
-      { line_index: 37, ipa_text: "ðə ˈwɛlkəm hæz bɪn" },
-      { line_index: 38, ipa_text: "haʊ ˈlʌki ðətʃu dɹɑpt ɪn" },
-      { line_index: 39, ipa_text: "soʊ naɪs ənd wɔɹm" },
-      { line_index: 40, ipa_text: "lʊk aʊt ðə ˈwɪndoʊ ət ðæt stɔɹm" },
-      { line_index: 41, ipa_text: "maɪ ˈsɪstɚ wɪl bi səˈspɪʃəs" },
-      { line_index: 42, ipa_text: "ɡɑʃ, jʊɹ lɪps lʊk dɪˈlɪʃəs" },
-      { line_index: 43, ipa_text: "maɪ ˈbɹʌðɚ wɪl bi ðɛɹ ət ðə dɔɹ" },
-      { line_index: 44, ipa_text: "weɪvz əˈpɑn ə ˈtɹɑpɪkəl ʃɔɹ" },
-      { line_index: 45, ipa_text: "maɪ ˈmeɪdən ænts maɪnd ɪz ˈvɪʃəs" },
-      { line_index: 46, ipa_text: "ɡɑʃ, jʊɹ lɪps ɑɹ dɪˈlɪʃəs" },
-      { line_index: 47, ipa_text: "bʌt ˈmeɪbi dʒʌst əˈnʌðɚ dæns mɔɹ" },
-      { line_index: 48, ipa_text: "ˈnɛvɚ sʌtʃ ə ˈblɪzɚd bɪˈfɔɹ" },
-      { line_index: 49, ipa_text: "aɪv ɡɑt tə ɡɛt hoʊm" },
-      { line_index: 50, ipa_text: "ˈbeɪbi, jul fɹiz aʊt ðɛɹ" },
-      { line_index: 51, ipa_text: "seɪ, lɛnd mi jʊɹ koʊm" },
-      { line_index: 52, ipa_text: "ɪts ʌp tə jʊɹ niz aʊt ðɛɹ" },
-      { line_index: 53, ipa_text: "juv ˈɹɪli bɪn ɡɹænd" },
-      { line_index: 54, ipa_text: "aɪ θɹɪl wɛn aɪ tʌtʃ jʊɹ hænd" },
-      { line_index: 55, ipa_text: "bʌt doʊntʃu si" },
-      { line_index: 56, ipa_text: "haʊ kæn ju du ðɪs θɪŋ tə mi" },
-      { line_index: 57, ipa_text: "ðɛɹz baʊnd tə bi tɔk təˈmɑɹoʊ" },
-      { line_index: 58, ipa_text: "θɪŋk əv maɪ ˈlaɪflɔŋ ˈsɑɹoʊ" },
-      { line_index: 59, ipa_text: "ət list ðɛɹ wɪl bi ˈplɛnti ɪmˈplaɪd" },
-      { line_index: 60, ipa_text: "ɪf ju ɡɑt nuˈmoʊnjə ənd daɪd" },
-      { line_index: 61, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
-      { line_index: 62, ipa_text: "ɡɛt ˈoʊvɚ ðæt hoʊld aʊt" },
-      { line_index: 63, ipa_text: "ˈbeɪbi ɪts koʊld" },
-      { line_index: 64, ipa_text: "ˈbeɪbi ɪts koʊld ˌaʊtˈsaɪd" },
-      { line_index: 65, ipa_text: "oʊˈkeɪ, faɪn, dʒʌst əˈnʌðɚ dɹɪŋk" },
-      { line_index: 66, ipa_text: "ðæt tʊk ə lɑt əv kənˈvɪnsɪŋ" },
+      { line_index: 31, ipa_text: "aɪ ˈsɪmpli mʌst ɡoʊ" },
+      { line_index: 32, ipa_text: "ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 33, ipa_text: "soʊ θæŋks fɚ ðə ʃoʊ" },
+      { line_index: 34, ipa_text: "bʌt, ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 35, ipa_text: "ðə ˈwɛlkəm hæz bɪn" },
+      { line_index: 36, ipa_text: "haʊ ˈlʌki ðətʃu dɹɑpt ɪn" },
+      { line_index: 37, ipa_text: "soʊ naɪs ənd wɔɹm" },
+      { line_index: 38, ipa_text: "lʊk aʊt ðə ˈwɪndoʊ ət ðæt stɔɹm" },
+      { line_index: 39, ipa_text: "maɪ ˈsɪstɚ wɪl bi səˈspɪʃəs" },
+      { line_index: 40, ipa_text: "ɡɑʃ, jʊɹ lɪps lʊk dɪˈlɪʃəs" },
+      { line_index: 41, ipa_text: "maɪ ˈbɹʌðɚ wɪl bi ðɛɹ ət ðə dɔɹ" },
+      { line_index: 42, ipa_text: "weɪvz əˈpɑn ə ˈtɹɑpɪkəl ʃɔɹ" },
+      { line_index: 43, ipa_text: "maɪ ˈmeɪdən ænts maɪnd ɪz ˈvɪʃəs" },
+      { line_index: 44, ipa_text: "ɡɑʃ, jʊɹ lɪps ɑɹ dɪˈlɪʃəs" },
+      { line_index: 45, ipa_text: "bʌt ˈmeɪbi dʒʌst əˈnʌðɚ dæns mɔɹ" },
+      { line_index: 46, ipa_text: "ˈnɛvɚ sʌtʃ ə ˈblɪzɚd bɪˈfɔɹ" },
+      { line_index: 47, ipa_text: "aɪv ɡɑt tə ɡɛt hoʊm" },
+      { line_index: 48, ipa_text: "ˈbeɪbi, jul fɹiz aʊt ðɛɹ" },
+      { line_index: 49, ipa_text: "seɪ, lɛnd mi jʊɹ koʊm" },
+      { line_index: 50, ipa_text: "ɪts ʌp tə jʊɹ niz aʊt ðɛɹ" },
+      { line_index: 51, ipa_text: "juv ˈɹɪli bɪn ɡɹænd" },
+      { line_index: 52, ipa_text: "aɪ θɹɪl wɛn aɪ tʌtʃ jʊɹ hænd" },
+      { line_index: 53, ipa_text: "bʌt doʊntʃu si" },
+      { line_index: 54, ipa_text: "haʊ kæn ju du ðɪs θɪŋ tə mi" },
+      { line_index: 55, ipa_text: "ðɛɹz baʊnd tə bi tɔk təˈmɑɹoʊ" },
+      { line_index: 56, ipa_text: "θɪŋk əv maɪ ˈlaɪflɔŋ ˈsɑɹoʊ" },
+      { line_index: 57, ipa_text: "ət list ðɛɹ wɪl bi ˈplɛnti ɪmˈplaɪd" },
+      { line_index: 58, ipa_text: "ɪf ju ɡɑt nuˈmoʊnjə ənd daɪd" },
+      { line_index: 59, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
+      { line_index: 60, ipa_text: "ɡɛt ˈoʊvɚ ðæt hoʊld aʊt" },
+      { line_index: 61, ipa_text: "ˈbeɪbi ɪts koʊld" },
+      { line_index: 62, ipa_text: "ˈbeɪbi ɪts koʊld ˌaʊtˈsaɪd" },
     ],
   },
 ];
