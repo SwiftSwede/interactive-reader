@@ -1120,6 +1120,233 @@ Let’s take a look.`,
     // songMeaning intentionally ABSENT — ratification 2026-09-16: Kyle dictates
     // his interpretation first; it gets pasted verbatim. Never AI-draft.
   },
+  {
+    // Last Christmas (pre-int, Dec 2026). Deck "Pre-Int Music: Last Christmas".
+    // Body = the deck's Lyric slide layout, with [Chorus] blocks expanded to
+    // the actual chorus text. The deck omitted the chorus PAIR between verse 1
+    // and verse 2 (real song order: chorus x2, V1, chorus x2, V2, chorus x2,
+    // bridge); those two choruses are restored (same class of omission Kyle
+    // rejected on I'm With You). Deck says "recognize"/"under cover"; kept.
+    slug: "last-christmas",
+    title: "Last Christmas",
+    artist: "Wham!",
+    level: "pre-intermediate",
+    youtubeUrl: "https://www.youtube.com/watch?v=E8gmARGvPlI",
+    body: `Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+Once bitten and twice shy
+I keep my distance
+But you still catch my eye
+Tell me, baby
+Do you recognize me?
+Well, it's been a year
+It doesn't surprise me
+
+“Merry Christmas” I wrapped it up and sent it
+With a note saying "I love you"
+I meant it
+Now I know what a fool I've been
+But if you kissed me now
+I know you'd fool me again
+
+Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+A crowded room
+Friends with tired eyes
+I'm hiding from you
+And your soul of ice
+My god, I thought you were someone to rely on
+Me? I guess I was a shoulder to cry on
+
+A face on a lover with a fire in his heart
+A man under cover, but you tore me apart
+Now I've found a real love. You'll never fool me again
+
+Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+Last Christmas
+I gave you my heart
+But the very next day you gave it away
+This year
+To save me from tears
+I'll give it to someone special
+
+A face on a lover with a fire in his heart
+I gave you my heart
+A man under cover, but you tore him apart
+Maybe next year I'll give it to someone—
+I'll give it to someone special`,
+    // Blanks (1)-(10), Kyle's deck numbering. (1)+(2) sit on the chorus,
+    // which repeats 6x with identical lines -> ONE entry each; placeLyricBlanks
+    // matches every identical line. (7) "fool" and (10) "tore" sit on two or
+    // three DIFFERENT lines -> one entry per distinct line, same id.
+    lyricBlanks: [
+      {
+        id: 1,
+        prompt: "But the very next day you ______ __ ______",
+        answer: "gave it away",
+      },
+      {
+        id: 2,
+        prompt: "To save me from _____",
+        answer: "tears",
+      },
+      {
+        id: 3,
+        prompt: "Once bitten and twice ____",
+        answer: "shy",
+      },
+      {
+        id: 4,
+        prompt: "But you still _____ my eye",
+        answer: "catch",
+      },
+      {
+        id: 5,
+        prompt: "It doesn't ________ me",
+        answer: "surprise",
+      },
+      {
+        id: 6,
+        prompt: "“Merry Christmas” I ________ it up and sent it",
+        answer: "wrapped",
+      },
+      {
+        id: 7,
+        prompt: "Now I know what a ____ I've been",
+        answer: "fool",
+      },
+      {
+        id: 7,
+        prompt: "I know you'd ____ me again",
+        answer: "fool",
+      },
+      {
+        id: 7,
+        prompt: "Now I've found a real love. You'll never ____ me again",
+        answer: "fool",
+      },
+      {
+        id: 8,
+        prompt: "I'm ______ from you",
+        answer: "hiding",
+      },
+      {
+        id: 9,
+        prompt: "My god, I thought you were someone to ___ on",
+        answer: "rely",
+      },
+      {
+        id: 10,
+        prompt: "A man under cover, but you ____ me apart",
+        answer: "tore",
+      },
+      {
+        id: 10,
+        prompt: "A man under cover, but you ____ him apart",
+        answer: "tore",
+      },
+    ],
+    // VERBATIM from the deck bio slide. Never rewrite.
+    artistBio: `Wham! was a British pop duo formed in 1981 by George Michael and Andrew Ridgeley, two school friends from Bushey, England. They became one of the most successful pop acts of the 1980s, combining catchy melodies, dance rhythms, and youthful energy. Their debut album, Fantastic (1983), introduced them to British audiences, while their second album, Make It Big (1984), brought international success with hits such as “Wake Me Up Before You Go-Go,” “Everything She Wants,” and “Careless Whisper.”
+Wham! became famous for their colourful music videos, energetic performances, and fashionable image. In 1985, they became the first Western pop group to perform in China, attracting considerable international attention. Despite their success, the duo decided to separate in 1986 so George Michael could focus on his solo career. Their farewell concert at Wembley Stadium attracted tens of thousands of fans. Although their time together was relatively short, Wham! remains one of the defining pop acts of the 1980s.`,
+    // songMeaning intentionally ABSENT — ratification 2026-09-16: Kyle dictates
+    // his interpretation first; it gets pasted verbatim. Never AI-draft.
+    lyricsIpa: [
+      { line_index: 0, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 1, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 2, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 3, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 4, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 5, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 6, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 7, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 8, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 9, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 10, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 11, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 12, ipa_text: "wʌns ˈbɪtən ənd twaɪs ʃaɪ" },
+      { line_index: 13, ipa_text: "aɪ kip maɪ ˈdɪstəns" },
+      { line_index: 14, ipa_text: "bʌt ju stɪl kætʃ maɪ aɪ" },
+      { line_index: 15, ipa_text: "tɛl mi, ˈbeɪbi" },
+      { line_index: 16, ipa_text: "dəju ˈɹɛkəɡnaɪz mi" },
+      { line_index: 17, ipa_text: "wɛl, ɪts bɪn ə jɪɹ" },
+      { line_index: 18, ipa_text: "ɪt ˈdʌzənt sɚˈpɹaɪz mi" },
+      { line_index: 19, ipa_text: "ˈmɛɹi ˈkɹɪsməs, aɪ ɹæpt ɪt ʌp ənd sɛnt ɪt" },
+      { line_index: 20, ipa_text: "wɪθ ə noʊt ˈseɪɪŋ aɪ lʌv ju" },
+      { line_index: 21, ipa_text: "aɪ mɛnt ɪt" },
+      { line_index: 22, ipa_text: "naʊ aɪ noʊ wʌt ə ful aɪv bɪn" },
+      { line_index: 23, ipa_text: "bʌt ɪf ju kɪst mi naʊ" },
+      { line_index: 24, ipa_text: "aɪ noʊ jud ful mi əˈɡɛn" },
+      { line_index: 25, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 26, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 27, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 28, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 29, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 30, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 31, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 32, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 33, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 34, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 35, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 36, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 37, ipa_text: "ə ˈkɹaʊdɪd ɹum" },
+      { line_index: 38, ipa_text: "fɹɛndz wɪθ ˈtaɪɚd aɪz" },
+      { line_index: 39, ipa_text: "aɪm ˈhaɪdɪŋ fɹʌm ju" },
+      { line_index: 40, ipa_text: "ənd jʊɹ soʊl əv aɪs" },
+      { line_index: 41, ipa_text: "maɪ ɡɑd, aɪ θɔt ju wɚ ˈsʌmwʌn tə ɹɪˈlaɪ ɑn" },
+      { line_index: 42, ipa_text: "mi? aɪ ɡɛs aɪ wʌz ə ˈʃoʊldɚ tə kɹaɪ ɑn" },
+      { line_index: 43, ipa_text: "ə feɪs ɑn ə ˈlʌvɚ wɪθ ə ˈfaɪɚ ɪn hɪz hɑɹt" },
+      { line_index: 44, ipa_text: "ə mæn ˈʌndɚ kʌvɚ, bʌt ju tɔɹ mi əˈpɑɹt" },
+      { line_index: 45, ipa_text: "naʊ aɪv faʊnd ə ˈɹil lʌv. jul ˈnɛvɚ ful mi əˈɡɛn" },
+      { line_index: 46, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 47, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 48, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 49, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 50, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 51, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 52, ipa_text: "læst ˈkɹɪsməs" },
+      { line_index: 53, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 54, ipa_text: "bʌt ðə ˈvɛɹi nɛkst deɪ ju ɡeɪv ɪt əˈweɪ" },
+      { line_index: 55, ipa_text: "ðɪs jɪɹ" },
+      { line_index: 56, ipa_text: "tə seɪv mi fɹəm tɪɹz" },
+      { line_index: 57, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+      { line_index: 58, ipa_text: "ə feɪs ɑn ə ˈlʌvɚ wɪθ ə ˈfaɪɚ ɪn hɪz hɑɹt" },
+      { line_index: 59, ipa_text: "aɪ ɡeɪv ju maɪ hɑɹt" },
+      { line_index: 60, ipa_text: "ə mæn ˈʌndɚ kʌvɚ, bʌt ju tɔɹ hɪm əˈpɑɹt" },
+      { line_index: 61, ipa_text: "ˈmeɪbi nɛkst jɪɹ aɪl ɡɪv ɪt tə ˈsʌmwʌn" },
+      { line_index: 62, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
+    ],
+  },
 ];
 
 function tokensOf(body: string): number {
