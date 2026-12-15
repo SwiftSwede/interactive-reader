@@ -1,0 +1,110 @@
+[
+ {
+  "word": "fish out of water",
+  "spanish": "sentirse como pez fuera del agua",
+  "sentence": "You just feel like a fish out of water at the moment.",
+  "format": "cloze",
+  "session": {
+   "session_id": "337abdea-99a9-4219-845c-2801fc9cab5f"
+  }
+ },
+ {
+  "word": "common ground",
+  "spanish": "puntos en común",
+  "sentence": "They have lots of common ground, shared experiences, right?",
+  "format": "cloze",
+  "session": {
+   "session_id": "337abdea-99a9-4219-845c-2801fc9cab5f"
+  }
+ },
+ {
+  "word": "shared experiences",
+  "spanish": "experiencias compartidas",
+  "sentence": "They have shared experiences from previous roles.",
+  "format": "cloze",
+  "session": {
+   "session_id": "337abdea-99a9-4219-845c-2801fc9cab5f"
+  }
+ },
+ {
+  "word": "lots on your plate",
+  "spanish": "muchas cosas que hacer",
+  "sentence": "You got lots on your plate for Christmas.",
+  "format": "cloze",
+  "session": {
+   "session_id": "337abdea-99a9-4219-845c-2801fc9cab5f"
+  }
+ },
+ {
+  "word": "side hustle",
+  "spanish": "un ingreso extra",
+  "sentence": "He makes extra money with a side hustle.",
+  "format": "cloze",
+  "session": {
+   "session_id": "337abdea-99a9-4219-845c-2801fc9cab5f"
+  }
+ },
+ {
+  "word": "fish out of water",
+  "spanish": "sentirse como pez fuera del agua",
+  "sentence": "You just feel like a fish out of water at the moment.",
+  "format": "cloze",
+  "session": {
+   "session_id": "6e47fa00-eafc-42b0-8bb3-0b816a7ae1e1"
+  }
+ },
+ {
+  "word": "common ground",
+  "spanish": "puntos en común",
+  "sentence": "They have lots of common ground, shared experiences, right?",
+  "format": "cloze",
+  "session": {
+   "session_id": "6e47fa00-eafc-42b0-8bb3-0b816a7ae1e1"
+  }
+ },
+ {
+  "word": "shared experiences",
+  "spanish": "experiencias compartidas",
+  "sentence": "They have shared experiences from previous roles.",
+  "format": "cloze",
+  "session": {
+   "session_id": "6e47fa00-eafc-42b0-8bb3-0b816a7ae1e1"
+  }
+ },
+ {
+  "word": "lots on your plate",
+  "spanish": "muchas cosas que hacer",
+  "sentence": "You got lots on your plate for Christmas.",
+  "format": "cloze",
+  "session": {
+   "session_id": "6e47fa00-eafc-42b0-8bb3-0b816a7ae1e1"
+  }
+ },
+ {
+  "word": "side hustle",
+  "spanish": "un ingreso extra",
+  "sentence": "He makes extra money with a side hustle.",
+  "format": "cloze",
+  "session": {
+   "session_id": "6e47fa00-eafc-42b0-8bb3-0b816a7ae1e1"
+  }
+ },
+ {
+  "word": "day-to-day",
+  "spanish": "el día a día",
+  "sentence": "It will be a great experience for my day-to-day work.",
+  "format": "cloze",
+  "session": {
+   "session_id": "1072974f-dcbd-437c-b964-604aa272090e"
+  }
+ },
+ {
+  "word": "day-to-day",
+  "spanish": "el día a día",
+  "sentence": "It will be a great experience for my day-to-day work.",
+  "format": "cloze",
+  "session": {
+   "session_id": "5dace34c-0fc1-4ae1-b0a1-75740b68c0c3"
+  }
+ }
+]
