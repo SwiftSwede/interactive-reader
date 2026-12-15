@@ -1347,6 +1347,269 @@ Wham! became famous for their colourful music videos, energetic performances, an
       { line_index: 62, ipa_text: "aɪl ɡɪv ɪt tə ˈsʌmwʌn ˈspɛʃəl" },
     ],
   },
+  {
+    // Baby, It's Cold Outside (int, Dec 2026). Deck "3. Int Music: Baby, It's
+    // Cold Outside". KYLE DECISIONS (2026-12-15 clarify): keep the deck's
+    // embedded video (Idina Menzel & Michael Bublé official, 6bbuBubZ1yE) and
+    // re-encode body + blanks from the lyrics THAT RECORDING sings; bio stays
+    // VERBATIM even though it names the Shania Twain duet (his call, do not
+    // touch). The deck lyric slide is the classic version; the Menzel recording
+    // differs in ~10 lines (soda pop, was that a wink, get home for dinner,
+    // cast you aside, thanks for the show, another dance more, your comb,
+    // thrill when I touch your hand, don't you see, got pneumonia, hold out
+    // tail). Body below = Genius (Menzel & Bublé), sequential line layout like
+    // the deck, INCLUDING the sung interlude and spoken outro (deck omitted
+    // both). Deck's unnumbered "Like waves on a tropical _____" blank dropped:
+    // real line is "Waves upon a tropical shore" and Kyle never numbered it.
+    slug: "baby-its-cold-outside",
+    title: "Baby, It's Cold Outside",
+    artist: "Michael Bublé",
+    level: "intermediate",
+    youtubeUrl: "https://www.youtube.com/watch?v=6bbuBubZ1yE",
+    body: `I really can't stay
+Baby, it's cold outside
+I've got to go away
+Baby, it's cold outside
+This evening has been
+Been hoping that you'd drop in
+So very nice
+I'll hold your hands, they're just like ice
+My mother will start to worry
+Beautiful, what's your hurry?
+My father will be pacing the floor
+Listen to that fireplace roar
+So really I'd better scurry
+Beautiful, please don't hurry
+But maybe just a soda pop more
+I'll put some records on while I pour
+
+The neighbors might think
+Baby, it's bad out there
+Say, was that a wink?
+No cabs to be had out there
+I wish I knew how
+Your eyes are like starlight now
+To break this spell
+I'll take your hat, your hair looks swell
+I ought to get home for dinner
+Mind if I move in closer?
+So it's time for me to cast you aside
+What's the sense in hurting my pride?
+I really can't stay
+Baby, don't hold out
+Baby it's cold outside
+
+You're very pushy, you know
+I'd like to think of it as opportunistic
+
+I simply must go
+Baby, it's cold outside
+So thanks for the show
+But, baby, it's cold outside
+The welcome has been
+How lucky that you dropped in
+So nice and warm
+Look out the window at that storm
+My sister will be suspicious
+Gosh, your lips look delicious
+My brother will be there at the door
+Waves upon a tropical shore
+My maiden aunt's mind is vicious
+Gosh, your lips are delicious
+But maybe just another dance more
+Never such a blizzard before
+
+I've got to get home
+Baby, you'll freeze out there
+Say, lend me your comb?
+It's up to your knees out there
+You've really been grand
+I thrill when I touch your hand
+But don't you see?
+How can you do this thing to me?
+There's bound to be talk tomorrow
+Think of my life-long sorrow
+At least there will be plenty implied
+If you got pneumonia and died
+I really can't stay
+Get over that hold out
+Baby it's cold
+Baby it's cold outside
+
+Okay, fine, just another drink
+That took a lot of convincing`,
+    // Blanks (1)-(14), Kyle's deck numbering, ids 2 and 10 each sit on two
+    // DIFFERENT lines (two entries, same id). Word "delicious" also blanks on
+    // both 10 lines; "look"/"are" stay visible text. Prompts reconstruct the
+    // MENZEL recording's lines, not the deck's.
+    lyricBlanks: [
+      {
+        id: 1,
+        prompt: "Been hoping that you'd ______ __",
+        answer: "drop in",
+      },
+      {
+        id: 2,
+        prompt: "Beautiful, what's your _____?",
+        answer: "hurry",
+      },
+      {
+        id: 2,
+        prompt: "Beautiful, please don't _____",
+        answer: "hurry",
+      },
+      {
+        id: 3,
+        prompt: "So really I'd better ______",
+        answer: "scurry",
+      },
+      {
+        id: 4,
+        prompt: "I'll put some records on while I ____",
+        answer: "pour",
+      },
+      {
+        id: 5,
+        prompt: "No ____ to be had out there",
+        answer: "cabs",
+      },
+      {
+        id: 6,
+        prompt: "To break this _____",
+        answer: "spell",
+      },
+      {
+        id: 7,
+        prompt: "What's the sense in hurting my _____?",
+        answer: "pride",
+      },
+      {
+        id: 8,
+        prompt: "Baby, don't ____ ___",
+        answer: "hold out",
+      },
+      {
+        id: 9,
+        prompt: "How lucky that you ______ __",
+        answer: "dropped in",
+      },
+      {
+        id: 10,
+        prompt: "Gosh, your lips look _________",
+        answer: "delicious",
+      },
+      {
+        id: 10,
+        prompt: "Gosh, your lips ___ _________",
+        answer: "are delicious",
+      },
+      {
+        id: 11,
+        prompt: "Never such a ________ before",
+        answer: "blizzard",
+      },
+      {
+        id: 12,
+        prompt: "Baby, you'll _______ out there",
+        answer: "freeze",
+      },
+      {
+        id: 13,
+        prompt: "There's ______ __ be talk tomorrow",
+        answer: "bound to",
+      },
+      {
+        id: 14,
+        prompt: "At least there will be plenty _______",
+        answer: "implied",
+      },
+      {
+        // Kyle's deck masks "tropical ______" unnumbered (his 2026-12-15
+        // correction: it IS a blank). Numbered 15, kept after his deck's
+        // 1-14; first-appearance order would insert it mid-sequence but
+        // that would renumber his printed 11-14.
+        id: 15,
+        prompt: "Waves upon a tropical _____",
+        answer: "shore",
+      },
+    ],
+    // VERBATIM from the deck bio slide (Kyle's call 2026-12-15: leave the
+    // Twain paragraph untouched even though the video is the Menzel duet).
+    // Never rewrite.
+    artistBio: `Michael Bublé is a Canadian singer born on September 9, 1975, in Burnaby, British Columbia. He became internationally famous for his smooth voice and his modern interpretations of traditional jazz, swing, and pop standards. Although he released several successful albums, he is particularly associated with Christmas music. His 2011 album, Christmas, features popular songs such as “It's Beginning to Look a Lot Like Christmas,” “Have Yourself a Merry Little Christmas,” and “Santa Claus Is Coming to Town.” The album became a holiday favourite and helped make Bublé a regular part of the Christmas season for many families.
+Bublé has also recorded several popular duets, including “Baby, It's Cold Outside” with Canadian singer Shania Twain, released on his 2007 album Let It Snow. The song is a playful Christmas-season duet originally written by Frank Loesser in 1944. Bublé's version introduced the classic to a new generation of listeners. Today, he is often associated with Christmas because his music returns to radio stations, shops, and homes every December.`,
+    // songMeaning intentionally ABSENT — ratification 2026-09-16: Kyle dictates
+    // his interpretation first; it gets pasted verbatim. Never AI-draft.
+    lyricsIpa: [
+      { line_index: 0, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
+      { line_index: 1, ipa_text: "ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 2, ipa_text: "aɪv ɡɑt tə ɡoʊ əˈweɪ" },
+      { line_index: 3, ipa_text: "ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 4, ipa_text: "ðɪs ˈivnɪŋ hæz bɪn" },
+      { line_index: 5, ipa_text: "bɪn ˈhoʊpɪŋ ðətʃud dɹɑp ɪn" },
+      { line_index: 6, ipa_text: "soʊ ˈvɛɹi naɪs" },
+      { line_index: 7, ipa_text: "aɪl hoʊld jʊɹ hændz, ðɛɹ dʒʌst laɪk aɪs" },
+      { line_index: 8, ipa_text: "maɪ ˈmʌðɚ wɪl stɑɹt tə ˈwɜɹi" },
+      { line_index: 9, ipa_text: "ˈbjutəfəl, wʌts jʊɹ ˈhɜɹi" },
+      { line_index: 10, ipa_text: "maɪ ˈfɑðɚ wɪl bi ˈpeɪsɪŋ ðə flɔɹ" },
+      { line_index: 11, ipa_text: "ˈlɪsən tə ðæt ˈfaɪɚpleɪs ɹɔɹ" },
+      { line_index: 12, ipa_text: "soʊ ˈɹɪli aɪd ˈbɛtɚ ˈskɜɹi" },
+      { line_index: 13, ipa_text: "ˈbjutəfəl, pliz doʊnt ˈhɜɹi" },
+      { line_index: 14, ipa_text: "bʌt ˈmeɪbi dʒʌst ə ˈsoʊdə pɑp mɔɹ" },
+      { line_index: 15, ipa_text: "aɪl pʊt səm ˈɹɛkɚdz ɑn waɪl aɪ pɔɹ" },
+      { line_index: 16, ipa_text: "ðə ˈneɪbɚz maɪt θɪŋk" },
+      { line_index: 17, ipa_text: "ˈbeɪbi, ɪts bæd aʊt ðɛɹ" },
+      { line_index: 18, ipa_text: "seɪ, wʌz ðæt ə wɪŋk" },
+      { line_index: 19, ipa_text: "noʊ kæbz tə bi hæd aʊt ðɛɹ" },
+      { line_index: 20, ipa_text: "aɪ wɪʃ aɪ nu haʊ" },
+      { line_index: 21, ipa_text: "jʊɹ aɪz ɑɹ laɪk ˈstɑɹlaɪt naʊ" },
+      { line_index: 22, ipa_text: "tə bɹeɪk ðɪs spɛl" },
+      { line_index: 23, ipa_text: "aɪl teɪk jʊɹ hæt, jʊɹ hɛɹ lʊks swɛl" },
+      { line_index: 24, ipa_text: "aɪ ˈɔtə ɡɛt hoʊm fɚ ˈdɪnɚ" },
+      { line_index: 25, ipa_text: "maɪnd ɪf aɪ muv ɪn ˈkloʊsɚ" },
+      { line_index: 26, ipa_text: "soʊ ɪts taɪm fɚ mi tə kæstʃu əˈsaɪd" },
+      { line_index: 27, ipa_text: "wʌts ðə sɛns ɪn ˈhɜɾɪŋ maɪ pɹaɪd" },
+      { line_index: 28, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
+      { line_index: 29, ipa_text: "ˈbeɪbi, doʊnt hoʊld aʊt" },
+      { line_index: 30, ipa_text: "ˈbeɪbi ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 31, ipa_text: "jʊɹ ˈvɛɹi ˈpʊʃi, ju noʊ" },
+      { line_index: 32, ipa_text: "aɪd laɪk tə θɪŋk əv ɪt əz ˌɑpɚˈtunɪstɪk" },
+      { line_index: 33, ipa_text: "aɪ ˈsɪmpli mʌst ɡoʊ" },
+      { line_index: 34, ipa_text: "ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 35, ipa_text: "soʊ θæŋks fɚ ðə ʃoʊ" },
+      { line_index: 36, ipa_text: "bʌt, ˈbeɪbi, ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 37, ipa_text: "ðə ˈwɛlkəm hæz bɪn" },
+      { line_index: 38, ipa_text: "haʊ ˈlʌki ðətʃu dɹɑpt ɪn" },
+      { line_index: 39, ipa_text: "soʊ naɪs ənd wɔɹm" },
+      { line_index: 40, ipa_text: "lʊk aʊt ðə ˈwɪndoʊ ət ðæt stɔɹm" },
+      { line_index: 41, ipa_text: "maɪ ˈsɪstɚ wɪl bi səˈspɪʃəs" },
+      { line_index: 42, ipa_text: "ɡɑʃ, jʊɹ lɪps lʊk dɪˈlɪʃəs" },
+      { line_index: 43, ipa_text: "maɪ ˈbɹʌðɚ wɪl bi ðɛɹ ət ðə dɔɹ" },
+      { line_index: 44, ipa_text: "weɪvz əˈpɑn ə ˈtɹɑpɪkəl ʃɔɹ" },
+      { line_index: 45, ipa_text: "maɪ ˈmeɪdən ænts maɪnd ɪz ˈvɪʃəs" },
+      { line_index: 46, ipa_text: "ɡɑʃ, jʊɹ lɪps ɑɹ dɪˈlɪʃəs" },
+      { line_index: 47, ipa_text: "bʌt ˈmeɪbi dʒʌst əˈnʌðɚ dæns mɔɹ" },
+      { line_index: 48, ipa_text: "ˈnɛvɚ sʌtʃ ə ˈblɪzɚd bɪˈfɔɹ" },
+      { line_index: 49, ipa_text: "aɪv ɡɑt tə ɡɛt hoʊm" },
+      { line_index: 50, ipa_text: "ˈbeɪbi, jul fɹiz aʊt ðɛɹ" },
+      { line_index: 51, ipa_text: "seɪ, lɛnd mi jʊɹ koʊm" },
+      { line_index: 52, ipa_text: "ɪts ʌp tə jʊɹ niz aʊt ðɛɹ" },
+      { line_index: 53, ipa_text: "juv ˈɹɪli bɪn ɡɹænd" },
+      { line_index: 54, ipa_text: "aɪ θɹɪl wɛn aɪ tʌtʃ jʊɹ hænd" },
+      { line_index: 55, ipa_text: "bʌt doʊntʃu si" },
+      { line_index: 56, ipa_text: "haʊ kæn ju du ðɪs θɪŋ tə mi" },
+      { line_index: 57, ipa_text: "ðɛɹz baʊnd tə bi tɔk təˈmɑɹoʊ" },
+      { line_index: 58, ipa_text: "θɪŋk əv maɪ ˈlaɪflɔŋ ˈsɑɹoʊ" },
+      { line_index: 59, ipa_text: "ət list ðɛɹ wɪl bi ˈplɛnti ɪmˈplaɪd" },
+      { line_index: 60, ipa_text: "ɪf ju ɡɑt nuˈmoʊnjə ənd daɪd" },
+      { line_index: 61, ipa_text: "aɪ ˈɹɪli kænt steɪ" },
+      { line_index: 62, ipa_text: "ɡɛt ˈoʊvɚ ðæt hoʊld aʊt" },
+      { line_index: 63, ipa_text: "ˈbeɪbi ɪts koʊld" },
+      { line_index: 64, ipa_text: "ˈbeɪbi ɪts koʊld ˌaʊtˈsaɪd" },
+      { line_index: 65, ipa_text: "oʊˈkeɪ, faɪn, dʒʌst əˈnʌðɚ dɹɪŋk" },
+      { line_index: 66, ipa_text: "ðæt tʊk ə lɑt əv kənˈvɪnsɪŋ" },
+    ],
+  },
 ];
 
 function tokensOf(body: string): number {
