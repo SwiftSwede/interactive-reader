@@ -747,20 +747,43 @@ button.exam-vocab-item:disabled {
   display: inline;
 }
 
+/* The count takes a gap after the word so the circle never paints on a
+   letter. The 44px hit slop stays under the word: a tap on a letter
+   still opens the word. */
+.word-flag-wrap:has(.word-flag-badge) {
+  white-space: nowrap;
+}
+
+.word-flag-wrap:has(.word-flag-badge) > .word-span {
+  position: relative;
+  z-index: 2;
+}
+
 .word-flag-badge {
-  position: absolute;
-  top: -14px;
-  right: -18px;
-  display: flex;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: auto;
+  height: 16px;
+  margin-left: 4px;
   padding: 0;
   border: none;
   background: transparent;
+  vertical-align: middle;
+  line-height: 16px;
   cursor: pointer;
-  z-index: 2;
+}
+
+.word-flag-badge::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .word-flag-badge:hover .word-flag-badge-count,
@@ -775,6 +798,8 @@ button.exam-vocab-item:disabled {
 }
 
 .word-flag-badge-count {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
