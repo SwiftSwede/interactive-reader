@@ -10,6 +10,7 @@ import {
   youtubeChannelName,
   type YoutubeLeaderState,
 } from "@/lib/youtube-sync";
+import { acquireYoutubeSync } from "@/lib/youtube-sync-hub";
 
 type YtPlayer = {
   destroy: () => void;
@@ -54,7 +55,7 @@ type BroadcastChannel = {
     type: "broadcast";
     event: string;
     payload: YoutubeLeaderState;
-  }) => Promise<string>;
+  }) => Promise<string> | void;
 };
 
 declare global {
@@ -98,13 +99,17 @@ function loadYoutubeApi(): Promise<YtNamespace> {
   });
 }
 
-function readLeaderState(player: YtPlayer): YoutubeLeaderState {
-  const playerState = player.getPlayerState();
-  return {
-    playing: playerState === PLAYING,
-    seconds: player.getCurrentTime(),
-    rate: player.getPlaybackRate(),
-  };
+function readLeaderState(player: YtPlayer): YoutubeLeaderState | null {
+  try {
+    const playerState = player.getPlayerState();
+    return {
+      playing: playerState === PLAYING,
+      seconds: player.getCurrentTime(),
+      rate: player.getPlaybackRate(),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export default forwardRef<
@@ -213,6 +218,8 @@ export default forwardRef<
       } else if (playerState !== PAUSED && playerState !== ENDED) {
         player.pauseVideo();
       }
+    } catch {
+      /* player already torn down */
     } finally {
       window.setTimeout(() => {
         applyingRef.current = false;
@@ -302,13 +309,15 @@ export default forwardRef<
             }
             const current = playerRef.current;
             if (!current) return;
-            publish(readLeaderState(current));
+            const state = readLeaderState(current);
+            if (state) publish(state);
           },
           onPlaybackRateChange: () => {
             if (!teacherRef.current || !liveRef.current) return;
             const current = playerRef.current;
             if (!current) return;
-            publish(readLeaderState(current));
+            const state = readLeaderState(current);
+            if (state) publish(state);
           },
         },
       });
@@ -330,7 +339,10 @@ export default forwardRef<
     if (!live || !sessionId) return;
     const supabase = createClient();
 
+    let cancelled = false;
+
     function takeLeader(state: YoutubeLeaderState) {
+      if (cancelled) return;
       leaderRef.current = {
         playing: Boolean(state.playing),
         seconds: Number(state.seconds) || 0,
@@ -346,7 +358,7 @@ export default forwardRef<
       .eq("id", sessionId)
       .maybeSingle()
       .then(({ data }) => {
-        if (!data) return;
+        if (cancelled || !data) return;
         takeLeader({
           playing: Boolean(data.video_playing),
           seconds: Number(data.video_seconds) || 0,
@@ -354,60 +366,75 @@ export default forwardRef<
         });
       });
 
-    const channel = supabase
-      .channel(youtubeChannelName(sessionId), {
-        config: { broadcast: { self: false } },
-      })
-      .on(
-        "broadcast",
-        { event: YOUTUBE_TICK_EVENT },
-        (message) => {
-          const payload = message.payload as YoutubeLeaderState;
-          takeLeader(payload);
-        }
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "course_sessions",
-          filter: `id=eq.${sessionId}`,
-        },
-        (payload) => {
-          const row = payload.new as {
-            video_playing?: boolean;
-            video_seconds?: number;
-            video_rate?: number;
-          };
-          takeLeader({
-            playing: Boolean(row.video_playing),
-            seconds: Number(row.video_seconds) || 0,
-            rate: Number(row.video_rate) || 1,
-          });
-        }
-      )
-      .subscribe();
-    channelRef.current = channel;
+    let tick: number | null = null;
+    let binding: { release: () => void } | null = null;
 
-    const tick = teacherRef.current
-      ? window.setInterval(() => {
-          const current = playerRef.current;
-          if (!current) return;
-          const state = readLeaderState(current);
-          leaderRef.current = state;
-          void channel.send({
-            type: "broadcast",
-            event: YOUTUBE_TICK_EVENT,
-            payload: state,
-          });
-        }, 2000)
-      : null;
+    void acquireYoutubeSync(sessionId, takeLeader, (emit) => {
+      const channel = supabase
+        .channel(youtubeChannelName(sessionId), {
+          config: { broadcast: { self: false } },
+        })
+        .on(
+          "broadcast",
+          { event: YOUTUBE_TICK_EVENT },
+          (message) => {
+            const payload = message.payload as YoutubeLeaderState;
+            emit(payload);
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "course_sessions",
+            filter: `id=eq.${sessionId}`,
+          },
+          (payload) => {
+            const row = payload.new as {
+              video_playing?: boolean;
+              video_seconds?: number;
+              video_rate?: number;
+            };
+            emit({
+              playing: Boolean(row.video_playing),
+              seconds: Number(row.video_seconds) || 0,
+              rate: Number(row.video_rate) || 1,
+            });
+          }
+        )
+        .subscribe();
+      return {
+        channel,
+        remove: () => supabase.removeChannel(channel),
+      };
+    }).then((acquired) => {
+      if (cancelled) {
+        acquired.release();
+        return;
+      }
+      binding = acquired;
+      channelRef.current = acquired.channel;
+      if (!teacherRef.current) return;
+      tick = window.setInterval(() => {
+        const current = playerRef.current;
+        if (!current) return;
+        const state = readLeaderState(current);
+        if (!state) return;
+        leaderRef.current = state;
+        void acquired.channel.send({
+          type: "broadcast",
+          event: YOUTUBE_TICK_EVENT,
+          payload: state,
+        });
+      }, 2000);
+    });
 
     return () => {
+      cancelled = true;
       channelRef.current = null;
       if (tick) window.clearInterval(tick);
-      void supabase.removeChannel(channel);
+      binding?.release();
     };
   }, [live, sessionId, applyToPlayer]);
 
