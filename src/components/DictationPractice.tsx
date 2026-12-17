@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { examNoFill } from "@/components/exam/no-fill";
 import { Play } from "lucide-react";
 import ActionButton from "./ActionButton";
 import { usePlaybackRate } from "./PlaybackRateContext";
@@ -35,6 +36,7 @@ export default function DictationPractice({
   sessionId,
   saveResponses = true,
 }: DictationPracticeProps) {
+  const fieldName = useId();
   const [phase, setPhase] = useState<"listening" | "revealed">("listening");
   const [userText, setUserText] = useState("");
   const [hasPlayed, setHasPlayed] = useState(false);
@@ -96,6 +98,7 @@ export default function DictationPractice({
           </button>
 
           <textarea
+            {...examNoFill(fieldName)}
             value={userText}
             onChange={(e) => setUserText(e.target.value)}
             placeholder="Escribe lo que oyes..."

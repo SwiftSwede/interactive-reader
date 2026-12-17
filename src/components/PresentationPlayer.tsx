@@ -11,6 +11,7 @@ import { StepCrossfade } from "@/components/lesson/StepCrossfade";
 import ClassroomYoutubePlayer from "@/components/ClassroomYoutubePlayer";
 import { youtubeEmbedId, youtubeStartSeconds } from "@/lib/youtube-sync";
 import { createClient } from "@/lib/supabase/client";
+import { examNoFill } from "@/components/exam/no-fill";
 import { getSessionPhase } from "@/lib/session-phase";
 import {
   adjacentPresentationStep,
@@ -1423,6 +1424,7 @@ function AnswersStep({
                 )
               ) : (
                 <textarea
+                  {...examNoFill(`pres-${question.id}`)}
                   className="w-full resize-none rounded-card border border-paper-line bg-surface px-3 py-3 text-body-main text-text-primary placeholder:text-text-muted focus:border-2 focus:border-accent focus:outline-none"
                   placeholder="Escribe tu respuesta en ingles..."
                   rows={2}

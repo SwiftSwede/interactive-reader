@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ClassroomYoutubePlayer from "@/components/ClassroomYoutubePlayer";
 import { saveComprehensionResponse } from "@/app/lesson/[slug]/actions";
+import { examNoFill } from "@/components/exam/no-fill";
 import { draftKey, readDraft, writeDraft } from "@/lib/answer-drafts";
 import { youtubeEmbedId } from "@/lib/youtube-sync";
 import type { CompQuestionRow, MovieTalkSceneRow } from "@/lib/stories";
@@ -132,6 +133,7 @@ export default function SceneVideoQuestions({
               </label>
               {!isTeacher ? (
                 <textarea
+                  {...examNoFill(`mt-q-${question.id}`)}
                   id={`mt-q-${question.id}`}
                   className="min-h-24 w-full rounded-card border border-paper-line bg-surface p-3 text-body-main text-text-primary focus:border-accent focus:outline-none disabled:bg-surface-hover"
                   value={answers[question.id] ?? ""}
@@ -151,6 +153,7 @@ export default function SceneVideoQuestions({
                     Tu respuesta para la clase
                   </label>
                   <textarea
+                    {...examNoFill(`mt-class-${question.id}`)}
                     id={`mt-class-${question.id}`}
                     className="min-h-24 w-full rounded-card border border-paper-line bg-surface p-3 text-body-main text-text-primary focus:border-accent focus:outline-none"
                     value={classAnswers[question.position] ?? ""}

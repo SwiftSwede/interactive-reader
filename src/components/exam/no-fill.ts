@@ -1,4 +1,4 @@
-/** Stop the browser from offering answers typed in earlier exams. */
+/** Stop the browser from offering answers typed in earlier exercises. */
 export function examNoFill(name: string) {
   return {
     name,

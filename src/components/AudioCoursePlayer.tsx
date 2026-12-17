@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { examNoFill } from "@/components/exam/no-fill";
 import Link from "next/link";
 import { Check, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import LessonHeader from "@/components/lesson/LessonHeader";
@@ -120,6 +121,7 @@ export default function AudioCoursePlayer({
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const answerRef = useRef<HTMLInputElement>(null);
+  const answerFieldName = useId();
   const heldRef = useRef<Set<number>>(new Set());
   const skippedRef = useRef<Set<number>>(new Set());
   const answersRef = useRef<Record<number, StoredAnswer>>({});
@@ -697,13 +699,12 @@ export default function AudioCoursePlayer({
                         En inglés
                       </label>
                       <input
+                        {...examNoFill(answerFieldName)}
                         ref={answerRef}
                         id="iplo-answer"
                         value={draft}
                         autoFocus
                         onChange={(event) => setDraft(event.target.value)}
-                        autoComplete="off"
-                        autoCapitalize="off"
                         className={answerFieldClass("idle")}
                       />
                       <div className="mt-4 flex items-center justify-between gap-3">

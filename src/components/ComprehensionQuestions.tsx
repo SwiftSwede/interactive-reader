@@ -9,6 +9,7 @@ import { draftKey, readDraft, writeDraft } from "@/lib/answer-drafts";
 import MicroExplanation from "./MicroExplanation";
 import StepInstructions from "./lesson/StepInstructions";
 import { LESSON_COPY } from "@/lib/lesson-copy";
+import { examNoFill } from "@/components/exam/no-fill";
 
 // ── Types ──────────────────────────────────────────────────
 
@@ -269,6 +270,7 @@ export default function ComprehensionQuestions({
 
               {/* Text input */}
               <textarea
+                {...examNoFill(`comp-${q.id}`)}
                 className="w-full rounded-card border border-paper-line bg-surface px-3 py-3 text-body-main text-text-primary placeholder:text-text-muted resize-none focus:outline-none focus:border-2 focus:border-accent"
                 placeholder="Escribe tu respuesta en ingles..."
                 rows={2}

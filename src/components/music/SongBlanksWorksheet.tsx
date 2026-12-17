@@ -18,6 +18,7 @@ import {
   submitSongLyricBlanks,
 } from "@/app/lesson/[slug]/music-actions";
 import type { SavedSongAttempt } from "@/lib/services/songAttempts";
+import { examNoFill } from "@/components/exam/no-fill";
 
 export default function SongBlanksWorksheet({
   bodyText,
@@ -312,6 +313,9 @@ function LyricLine({
                     {blankSizerText(part, showMarks || showingClass)}
                   </span>
                   <input
+                    {...examNoFill(
+                      `lyric-blank-${line.lineIndex}-${segment.blankId}-${slot}`
+                    )}
                     id={`lyric-blank-${line.lineIndex}-${segment.blankId}-${slot}`}
                     value={part}
                     size={1}

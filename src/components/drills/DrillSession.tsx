@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import posthog from "posthog-js";
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from "react";
 import ActionButton from "@/components/ActionButton";
+import { examNoFill } from "@/components/exam/no-fill";
 import { parseInlineMarks, type SessionItem } from "@/lib/drill-session";
 import {
   FLASHCARD_GRADUATED,
@@ -79,6 +80,7 @@ function ClozeSentence({
   choosing: boolean;
   mark: BlankMark;
 }) {
+  const fieldName = useId();
   const parts = text.split("___");
   const label = hint
     ? `La palabra que falta. En español: ${hint}`
@@ -111,6 +113,7 @@ function ClozeSentence({
                 </span>
               ) : (
                 <input
+                  {...examNoFill(fieldName)}
                   ref={inputRef}
                   lang="en"
                   value={value}
@@ -120,10 +123,6 @@ function ClozeSentence({
                   placeholder={hint ?? undefined}
                   aria-label={label}
                   maxLength={500}
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  spellCheck={false}
                   enterKeyHint="go"
                   className={`cloze-blank-input${blankMarkClass(mark)}`}
                 />
@@ -390,6 +389,7 @@ export default function DrillSession({
                 En inglés
               </label>
               <input
+                {...examNoFill(inputId)}
                 id={inputId}
                 ref={inputRef}
                 lang="en"
@@ -400,10 +400,6 @@ export default function DrillSession({
                 }}
                 readOnly={feedback != null}
                 maxLength={500}
-                autoComplete="off"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
                 enterKeyHint="go"
                 className={INPUT_CLASS}
               />

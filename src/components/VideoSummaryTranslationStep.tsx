@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { examNoFill } from "@/components/exam/no-fill";
 import posthog from "posthog-js";
 import { Check } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -499,6 +500,7 @@ export default function VideoSummaryTranslationStep({
                   Inglés
                 </label>
                 <textarea
+                  {...examNoFill(`tr-${paragraph.id}`)}
                   id={`tr-${paragraph.id}`}
                   value={drafts[paragraph.id] ?? ""}
                   onChange={(event) => {
