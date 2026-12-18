@@ -1496,38 +1496,39 @@ Baby it's cold outside`,
         answer: "delicious",
       },
       {
+        // 2026-12-15 fix: only "delicious" blanks; "are" is visible text
+        // (the two-run mask "___ _________" rendered "are" as a second slot).
         id: 10,
-        prompt: "Gosh, your lips ___ _________",
-        answer: "are delicious",
+        prompt: "Gosh, your lips are _________",
+        answer: "delicious",
       },
       {
+        // 2026-12-15 fix: renumbered to FIRST-APPEARANCE order (shore sits
+        // between delicious and blizzard in the song), superseding the deck's
+        // printed 11-14.
         id: 11,
+        prompt: "Waves upon a tropical _____",
+        answer: "shore",
+      },
+      {
+        id: 12,
         prompt: "Never such a ________ before",
         answer: "blizzard",
       },
       {
-        id: 12,
+        id: 13,
         prompt: "Baby, you'll _______ out there",
         answer: "freeze",
       },
       {
-        id: 13,
+        id: 14,
         prompt: "There's ______ __ be talk tomorrow",
         answer: "bound to",
       },
       {
-        id: 14,
+        id: 15,
         prompt: "At least there will be plenty _______",
         answer: "implied",
-      },
-      {
-        // Kyle's deck masks "tropical ______" unnumbered (his 2026-12-15
-        // correction: it IS a blank). Numbered 15, kept after his deck's
-        // 1-14; first-appearance order would insert it mid-sequence but
-        // that would renumber his printed 11-14.
-        id: 15,
-        prompt: "Waves upon a tropical _____",
-        answer: "shore",
       },
     ],
     // VERBATIM from the deck bio slide (Kyle's call 2026-12-15: leave the
