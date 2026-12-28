@@ -609,6 +609,71 @@ A los finales del primer mes verás un cambio. | At the end of the first month y
 Si tuviera más dinero, compraría un árbol de Navidad más grande. | If I had more money, I would buy a bigger Christmas tree.
 Si hubiera comprado los regalos en noviembre, no habría pagado tanto. | If I had bought the gifts in November, I would not have paid so much. | If I had bought the gifts in November, I wouldn't have paid so much.`,
   },
+  {
+    title: "Int December 2026 — Navidad",
+    theme: "Christmas",
+    level: "intermediate",
+    timeLimitMinutes: 45,
+    task2Type: "sentence_correction",
+    vocabRaw: `Bedridden | postrada en cama
+Booze | alcohol
+Cave into | ceder
+Cross the line | pasarse de la raya
+Drop in | pasar a ver
+Goods | mercancías
+Hold out | aguantar
+Judgement | juicio
+Make a fuss | armar un alboroto
+Make up | inventar
+Nick of time | momento justo
+Pass up | dejar pasar
+Pester | molestar
+Pushover | fácil de convencer
+Small talk | conversación trivial
+Hold against | tener en contra
+Squint | entrecerrar los ojos
+Stutter | tartamudear
+Turf | territorio
+Whiny | llorón
+White lie | mentira piadosa`,
+    task1Raw: `I told my mom a {mentira piadosa|white lie} on the phone, that I actually liked working Christmas, when in reality, the overtime pay at the store is too good to {dejar pasar|pass up}.
+This year I swore I would not {ceder|cave into} to their begging, even with my {llorón|whiny} little brother {molestando|pestering} me every single day to take the holidays off.
+My mom still {me lo tiene en contra|holds it against me} that I missed the New Year's toast last year.
+Since my grandmother is {postrada en cama|bedridden}, I promised to {pasar a ver|drop in on} her the moment my shift on the 25th ended.
+Last December I had {inventado|made up} an excuse about the bus schedule stopping me from visiting her.
+My boss is no {fácil de convencer|pushover}, so few ask her for the 24th off anymore.
+But Ramiro knew he had the advantage this year: the store was short-staffed, so he {aguantó|held out} and refused to work the 24th unless she gave him New Year's Day off.
+She {armó un alboroto|made a fuss} about being short-handed on Christmas Eve, and Ramiro won in the end.
+One drunk customer on Christmas Eve demanded we sell him more {alcohol|booze}, and I had to explain to him multiple times that a pharmacy sells medicine and I wasn't a bartender.
+When he {se pasó de la raya|crossed the line} and insulted my coworker, I stepped between them before security even moved.
+The manager later reminded us to keep our {juicio|judgement} to ourselves, since the holidays are hard on some people.
+She spent the 26th counting the {mercancías|goods} before the New Year's rush.
+The stockroom was her {territorio|turf}, and she guarded it the way a dragon guards gold.
+Between customers, I made {conversación trivial|small talk} with the lonely regulars who came in just for conversation.
+By midnight of every shift, I {entrecerré los ojos|squinted} at the price tags because my eyes no longer wanted to stay open.
+When the regional manager appeared unannounced, I {tartamudeé|stuttered} through my first sentence.
+On the 31st, my boss dismissed us early, and I got home in the {momento justo|nick of time} to hug my mom at midnight.`,
+    task2Raw: `fix | I'm not working there anymore since 10 years ago. | I haven't worked there for 10 years.
+fix | Every business are closed. | Every business is closed.
+fix | I used to work as waiter. | I used to work as a waiter.
+fix | The salary is similar than Colombia. | The salary is similar to Colombia.
+fix | My bosses try to be more nice at the end of the year. | My bosses try to be nicer at the end of the year.
+ok | I want to spend Christmas night with all of you.
+ok | It's a sacrifice for the workers.
+fix | It's possible the next week will be more quiet. | It's possible the next week will be quieter.
+fix | Last night, I have a dream. | Last night, I had a dream.
+ok | Certain people appreciate that certain businesses are open.`,
+    task3Raw: `Qué sorpresa encontrarte aquí. | Fancy meeting you here.
+Necesito que habilites el uso compartido de pantalla. | I need you to enable screen sharing. | I need you to turn on screen sharing.
+La cosa principal que necesito hacer es descansar. | The main thing I need to do is rest.
+Por un lado, me gusta la ciudad, por otro lado, me gusta el campo. | On one hand, I like the city, on the other hand, I like the countryside.
+Tengo un lápiz a mano. | I have a pencil handy.
+Teniendo esto en cuenta, voy a darte el día libre. | Taking this into account, I'm going to give you the day off. | Keeping this in mind, I'm going to give you the day off.
+En diciembre, hago las cosas con tiempo. | In December, I do things ahead of time.
+Los niños se divierten mucho durante la navidad. | Children have a lot of fun during Christmas. | The kids have a lot of fun during Christmas.
+Si mi jefe me pagara el triple, yo trabajaría en Navidad. | If my boss paid me triple, I would work on Christmas.
+Si hubiera tenido los días libres, habría pasado la Nochevieja con mi familia. | If I had had the days off, I would have spent New Year's Eve with my family.`,
+  },
 ];
 
 async function main() {
