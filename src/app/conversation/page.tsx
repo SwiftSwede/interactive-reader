@@ -9,6 +9,7 @@ import { readTeacherStudentPreview } from "@/lib/student-preview-server";
 import StoryAccessMessage from "@/components/StoryAccessMessage";
 import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import ConversationStudent from "@/components/ConversationStudent";
+import { loadClassVocabCards } from "@/lib/class-vocab";
 import {
   mapConversationPromptRow,
   type ConversationPromptRow,
@@ -95,7 +96,7 @@ export default async function ConversationPage({
   const previewLevel = await readTeacherStudentPreview(profile?.role);
   const isTeacher = isTeacherView(profile?.role, previewLevel);
 
-  const [promptResult, courseResult] = await Promise.all([
+  const [promptResult, courseResult, classVocabCards] = await Promise.all([
     supabase
       .from("conversation_prompts")
       .select("id, title, level, theme, questions, created_by, created_at")
@@ -106,6 +107,10 @@ export default async function ConversationPage({
       .select("level")
       .eq("id", access.session.courseId)
       .maybeSingle(),
+    loadClassVocabCards(supabase, {
+      sessionId: access.session.id,
+      userId: user && profile?.role !== "teacher" ? user.id : null,
+    }),
   ]);
 
   if (!promptResult.data) {
@@ -156,6 +161,7 @@ export default async function ConversationPage({
       roundState={access.session.roundState}
       roundStartedAt={access.session.roundStartedAt}
       recordingYoutubeUrl={sessionRecordingUrl(access.session)}
+      classVocabCards={classVocabCards}
     />
   );
 }

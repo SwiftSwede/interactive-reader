@@ -35,7 +35,12 @@ import EndClassButton from "@/components/EndClassButton";
 import RecordingBanner from "@/components/lesson/RecordingBanner";
 import LessonHeader from "@/components/lesson/LessonHeader";
 import LessonTimer from "@/components/lesson/LessonTimer";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
 import { getSessionPhase } from "@/lib/session-phase";
+import {
+  stepsWithClassVocab,
+  type ClassVocabCard,
+} from "@/lib/class-vocab";
 import type { CourseLevel } from "@/types";
 import type { LessonViewToggle } from "@/lib/student-preview";
 
@@ -67,6 +72,7 @@ export default function WritingSession({
   sessionEndTime = null,
   lessonStepCurrent: initialStep = null,
   lessonStepLocked: initialLocked = false,
+  classVocabCards = [],
 }: {
   sessionId: string;
   prompt: Prompt;
@@ -94,8 +100,8 @@ export default function WritingSession({
   sessionEndTime?: string | null;
   lessonStepCurrent?: string | null;
   lessonStepLocked?: boolean;
+  classVocabCards?: ClassVocabCard[];
 }) {
-  const steps = useMemo(() => writingStepList(prompt), [prompt]);
   const [activeIndex, setActiveIndex] = useState(() => {
     if (!initialStep) return 0;
     return writingStepIndex(decodeWritingStep(initialStep, prompt), prompt);
@@ -131,6 +137,24 @@ export default function WritingSession({
       : "before";
   const live = phase === "live";
   const studentLive = live && !isTeacher;
+  const steps = useMemo(
+    () =>
+      stepsWithClassVocab(writingStepList(prompt), {
+        isTeacher,
+        preview: previewLevel != null,
+        sessionId,
+        phase,
+        cardCount: classVocabCards.length,
+      }),
+    [
+      prompt,
+      isTeacher,
+      previewLevel,
+      sessionId,
+      phase,
+      classVocabCards.length,
+    ]
+  );
 
   const isPreInt = prompt.level === "pre-intermediate";
   const timerInput = {
@@ -398,7 +422,7 @@ export default function WritingSession({
     setActiveIndex(index);
     if (!isTeacher || !live) return;
     const stepId = steps[index]?.id;
-    if (!stepId) return;
+    if (!stepId || stepId === "class_vocab") return;
     setClassStep(stepId);
     void setWritingLessonStep(sessionId, stepId).then((result) => {
       if (!result.ok) return;
@@ -707,6 +731,14 @@ export default function WritingSession({
             </>
           )}
         </div>
+
+        {active?.id === "class_vocab" ? (
+          <ClassVocabStep
+            sessionId={sessionId}
+            cards={classVocabCards}
+            mode={isTeacher ? "teacher" : "student"}
+          />
+        ) : null}
 
         <nav
           className={`step-nav${teacherPacing ? " step-nav-paced" : ""}`}

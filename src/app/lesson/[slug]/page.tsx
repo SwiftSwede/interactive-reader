@@ -207,18 +207,16 @@ export default async function LessonSlugPage({
     nextPath: lessonSessionNext(`/lesson/${slug}`, session),
   });
 
+  const isTextLesson = kind === "story" || kind === "dialogue";
+  const teacherTextSession = isTeacher && isTextLesson;
+  const sessionBound =
+    saveResponses || classroomPaced || previewActive || teacherTextSession;
   const sessionId =
-    access.kind === "ok" &&
-    (saveResponses || classroomPaced || previewActive)
-      ? access.session.id
-      : undefined;
+    access.kind === "ok" && sessionBound ? access.session.id : undefined;
   const flagSessionId = access.kind === "ok" ? access.session.id : null;
 
   let readerMode: "classroom-live" | "classroom-review" | "open" = "open";
-  if (
-    access.kind === "ok" &&
-    (saveResponses || classroomPaced || previewActive)
-  ) {
+  if (access.kind === "ok" && sessionBound) {
     readerMode = isWithinSessionWindow(access.session)
       ? "classroom-live"
       : "classroom-review";

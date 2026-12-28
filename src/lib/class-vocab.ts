@@ -99,6 +99,28 @@ export function classVocabStepVisible(input: {
   return showStudentClassVocab({ phase: input.phase, cardCount: input.cardCount });
 }
 
+export const CLASS_VOCAB_NAV_STEP = {
+  id: "class_vocab" as const,
+  label: "Vocabulario de la clase",
+};
+
+export type ClassVocabNavInput = {
+  isTeacher: boolean;
+  preview: boolean;
+  sessionId?: string | null;
+  phase: "before" | "live" | "after";
+  cardCount: number;
+};
+
+/** Append the class-vocab step when `classVocabStepVisible` is true. */
+export function stepsWithClassVocab<T extends { id: string; label: string }>(
+  base: readonly T[],
+  input: ClassVocabNavInput,
+): Array<T | typeof CLASS_VOCAB_NAV_STEP> {
+  if (!classVocabStepVisible(input)) return [...base];
+  return [...base, CLASS_VOCAB_NAV_STEP];
+}
+
 export function classWriteDecision(
   existing: { active: boolean } | null,
 ): "insert" | "exists" | "hidden" {

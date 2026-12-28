@@ -1,14 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import ActionButton from "@/components/ActionButton";
 import AskTeacherButton from "@/components/ask/AskTeacherButton";
 import EndClassButton from "@/components/EndClassButton";
 import RecordingBanner from "@/components/lesson/RecordingBanner";
 import LessonHeader from "@/components/lesson/LessonHeader";
-import LessonTimer from "@/components/lesson/LessonTimer";
 import StepInstructions from "@/components/lesson/StepInstructions";
+import ClassVocabStep from "@/components/lesson/ClassVocabStep";
 import MicroExplanation from "@/components/MicroExplanation";
+import {
+  stepsWithClassVocab,
+  type ClassVocabCard,
+} from "@/lib/class-vocab";
 import { CONVERSATION_COPY } from "@/lib/lesson-copy";
 import { createClient } from "@/lib/supabase/client";
 import { getSessionPhase } from "@/lib/session-phase";
@@ -54,6 +59,7 @@ export default function ConversationStudent({
   roundState,
   roundStartedAt,
   recordingYoutubeUrl,
+  classVocabCards = [],
 }: {
   prompt: ConversationPrompt;
   courseLevel: CourseLevel;
@@ -70,7 +76,11 @@ export default function ConversationStudent({
   roundState: ConversationRoundState;
   roundStartedAt: string | null;
   recordingYoutubeUrl: string | null;
+  classVocabCards?: ClassVocabCard[];
 }) {
+  const CONVERSATION_NAV_STEPS = [
+    { id: "talk" as const, label: "Conversación" },
+  ];
   const [plan, setPlan] = useState(conversationPlan);
   const [current, setCurrent] = useState(roundCurrent);
   const [state, setState] = useState(roundState);
@@ -78,6 +88,7 @@ export default function ConversationStudent({
   const [endedAt, setEndedAt] = useState(classEndedAt);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [frozenLeft, setFrozenLeft] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [pending, setPending] = useState(false);
   const [pendingKind, setPendingKind] = useState<
     "plan" | "next" | "reset" | "pause" | null
@@ -165,12 +176,40 @@ export default function ConversationStudent({
   const done = isRoundsComplete(current, plan);
   const waiting = current === 0;
   const running = showRounds && state === "running" && !waiting && !done;
+  const phase = getSessionPhase(
+    {
+      sessionStartTime,
+      sessionEndTime,
+      classEndedAt: endedAt,
+    },
+    new Date(nowMs)
+  );
+  const steps = stepsWithClassVocab(CONVERSATION_NAV_STEPS, {
+    isTeacher,
+    preview: previewLevel != null,
+    sessionId,
+    phase,
+    cardCount: classVocabCards.length,
+  });
+  const showStepNav = steps.length > 1;
+  const safeIndex = Math.min(activeIndex, Math.max(0, steps.length - 1));
+  const active = steps[safeIndex];
+  const onVocab = active?.id === "class_vocab";
+  const prev = safeIndex > 0 ? steps[safeIndex - 1] : null;
+  const next =
+    safeIndex < steps.length - 1 ? steps[safeIndex + 1] : null;
+  const showAsk = showStepNav && !isTeacher && previewLevel == null;
 
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, [running]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 15000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     if (state === "stopped" && showRounds && !waiting && !done) {
@@ -238,9 +277,47 @@ export default function ConversationStudent({
           previewLevel={previewLevel}
           viewToggle={viewToggle}
         />
+        {showStepNav ? (
+          <nav className="step-progress mx-auto max-w-2xl px-2" aria-label="Pasos">
+            {steps.map((step, index) => (
+              <div key={step.id} className="contents">
+                {index > 0 && (
+                  <div
+                    className={`step-progress-line${
+                      index <= safeIndex ? " step-progress-line-filled" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                )}
+                <button
+                  type="button"
+                  className="step-progress-hit"
+                  aria-label={step.label}
+                  aria-current={index === safeIndex ? "step" : undefined}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <span
+                    className={`step-progress-dot${
+                      index < safeIndex
+                        ? " step-progress-dot-done"
+                        : index === safeIndex
+                          ? " step-progress-dot-active"
+                          : ""
+                    }`}
+                  >
+                    {index < safeIndex ? (
+                      <Check size={10} strokeWidth={3} aria-hidden="true" />
+                    ) : null}
+                  </span>
+                </button>
+              </div>
+            ))}
+          </nav>
+        ) : null}
       </div>
 
       <article className="mx-auto max-w-2xl px-4 py-6">
+        <div hidden={onVocab}>
         {prompt.theme ? (
           <p className="mb-4 text-label-sm text-text-secondary">{prompt.theme}</p>
         ) : null}
@@ -402,6 +479,63 @@ export default function ConversationStudent({
             <RecordingBanner youtubeUrl={recordingYoutubeUrl} />
           </div>
         ) : null}
+        </div>
+
+        {onVocab ? (
+          <ClassVocabStep
+            sessionId={sessionId}
+            cards={classVocabCards}
+            mode={isTeacher ? "teacher" : "student"}
+          />
+        ) : null}
+
+        {showStepNav ? (
+          <nav
+            className={`step-nav${
+              showAsk ? (next ? " step-nav-ask" : " step-nav-ask step-nav-ask-done") : ""
+            }`}
+            aria-label="Navegación de pasos"
+          >
+            {prev ? (
+              <button
+                type="button"
+                className="step-nav-btn"
+                onClick={() => setActiveIndex(safeIndex - 1)}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+                {prev.label}
+              </button>
+            ) : showAsk ? (
+              <span />
+            ) : null}
+            {showAsk && next ? (
+              <AskTeacherButton
+                surface="conversacion"
+                courseSessionId={sessionId}
+              />
+            ) : null}
+            {next ? (
+              <button
+                type="button"
+                className="step-nav-btn step-nav-btn-next"
+                onClick={() => setActiveIndex(safeIndex + 1)}
+              >
+                {next.label}
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            ) : (
+              <p className="step-nav-done">
+                Listo! Has practicado todos los ejercicios.
+              </p>
+            )}
+            {showAsk && !next ? (
+              <AskTeacherButton
+                surface="conversacion"
+                courseSessionId={sessionId}
+              />
+            ) : null}
+          </nav>
+        ) : null}
 
         {isTeacher ? (
           <EndClassButton
@@ -409,14 +543,14 @@ export default function ConversationStudent({
             classEndedAt={endedAt}
             onEnded={setEndedAt}
           />
-        ) : (
+        ) : !showStepNav ? (
           <AskTeacherButton
             hidden={previewLevel != null}
             layout="quiet-bar"
             surface="conversacion"
             courseSessionId={sessionId}
           />
-        )}
+        ) : null}
       </article>
     </main>
   );

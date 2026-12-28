@@ -12,6 +12,7 @@ import {
 import StoryAccessMessage from "@/components/StoryAccessMessage";
 import UnplacedAccessMessage from "@/components/UnplacedAccessMessage";
 import WritingSession from "@/components/WritingSession";
+import { loadClassVocabCards } from "@/lib/class-vocab";
 import type { CourseLevel } from "@/types";
 import type { DiffSegment, InlineNote } from "@/lib/writing";
 
@@ -154,6 +155,10 @@ export default async function WritingPage({
     courseLevel,
     nextPath: lessonSessionNext("/writing", sessionToken),
   });
+  const classVocabCardsP = loadClassVocabCards(supabase, {
+    sessionId: access.session.id,
+    userId: user && profile?.role !== "teacher" ? user.id : null,
+  });
 
   let submission: SubmissionRow | null = null;
   let correction: CorrectionRow | null = null;
@@ -226,6 +231,7 @@ export default async function WritingPage({
       }
       lessonStepCurrent={access.session.lessonStepCurrent}
       lessonStepLocked={access.session.lessonStepLocked}
+      classVocabCards={await classVocabCardsP}
     />
   );
 }

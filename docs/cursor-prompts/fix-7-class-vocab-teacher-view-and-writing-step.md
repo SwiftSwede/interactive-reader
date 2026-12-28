@@ -56,3 +56,17 @@ Mirror the exam page's pattern (`src/app/exam/page.tsx` lines around the `loadCl
 - No changes to `check-answer`, `ERROR_TAG_SEEDS`, or any error tags.
 - No changes to the import script or batch JSONs.
 - No seeding changes; existing rows stay as-is.
+
+## Plan review decisions (Kyle, 2026-12-28)
+
+- Teacher text lessons: set `sessionId` and flip `readerMode` together (`classroom-live` / `classroom-review`). Terminar clase may appear on the lesson. Scope any student-only leak to `!isTeacher`.
+- Text kinds for that fix: `story` and `dialogue` only. Pronunciation has no lesson page. `audio_course` stays out.
+- Writing gets the current exam last-step checklist. Do not pace students onto it. No convert button.
+- Conversation gets its own second step, not a block under the questions. Step nav only when the vocab step is visible. During live class, students keep today's single page. Teacher may open Vocabulario without stopping rounds. Student `?` uses the same step-nav placement as other lessons when step nav is showing; live conversation with no step nav keeps the quiet bar.
+- Teacher empty list stays, including during class, so Importar JSON is reachable.
+- Keep convert on presentation and exam. Do not add it on writing or conversation.
+- Exam Task 1 / Task 3 student picker is a later slice. Do not change exam in this slice.
+- Tests: `classVocabStepVisible` plus any new pure helper. No React component tests. Keep the prompt's manual checks, plus conversation.
+- Record as Slice 105. Sync PRD, `.cursorrules` Current Phase, DESIGN.md.
+
+Live-code corrections: lesson access is `resolveSessionAccess`; `readerMode` must flip with `sessionId` because Terminar clase requires `readerMode !== "open"`; conversation had no class-vocab code.

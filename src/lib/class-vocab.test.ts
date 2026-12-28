@@ -16,9 +16,11 @@ import {
   classVocabStepVisible,
   showStudentClassVocab,
   showTeacherClassVocab,
+  stepsWithClassVocab,
   toggleClassVocabPick,
   translationDraft,
 } from "./class-vocab";
+import { writingStepList, type WritingStepFields } from "./writing";
 
 describe("class vocab visibility", () => {
   test("students see the step only after class, and only with a card", () => {
@@ -53,6 +55,106 @@ describe("class vocab visibility", () => {
         cardCount: 0,
       }),
       true,
+    );
+  });
+});
+
+describe("stepsWithClassVocab", () => {
+  const writingFields: WritingStepFields = {
+    level: "intermediate",
+    structureLesson: null,
+    rubricText: null,
+    exampleParagraph: null,
+  };
+  const writingBase = writingStepList(writingFields);
+  const conversationBase = [{ id: "talk", label: "Conversación" }];
+
+  test("students get the writing step only after class, and only with a card", () => {
+    assert.deepEqual(
+      stepsWithClassVocab(writingBase, {
+        isTeacher: false,
+        preview: false,
+        sessionId: "s",
+        phase: "after",
+        cardCount: 1,
+      }).map((step) => step.id),
+      ["preguntas", "escribir", "revision", "class_vocab"],
+    );
+    assert.equal(
+      stepsWithClassVocab(writingBase, {
+        isTeacher: false,
+        preview: false,
+        sessionId: "s",
+        phase: "live",
+        cardCount: 2,
+      }).some((step) => step.id === "class_vocab"),
+      false,
+    );
+    assert.equal(
+      stepsWithClassVocab(writingBase, {
+        isTeacher: false,
+        preview: false,
+        sessionId: "s",
+        phase: "after",
+        cardCount: 0,
+      }).some((step) => step.id === "class_vocab"),
+      false,
+    );
+  });
+
+  test("the teacher writing step needs a session, including an empty list", () => {
+    assert.equal(
+      stepsWithClassVocab(writingBase, {
+        isTeacher: true,
+        preview: false,
+        sessionId: "s",
+        phase: "live",
+        cardCount: 0,
+      }).at(-1)?.id,
+      "class_vocab",
+    );
+    assert.equal(
+      stepsWithClassVocab(writingBase, {
+        isTeacher: true,
+        preview: true,
+        sessionId: "s",
+        phase: "live",
+        cardCount: 0,
+      }).some((step) => step.id === "class_vocab"),
+      false,
+    );
+  });
+
+  test("conversation uses the same visibility rules", () => {
+    assert.deepEqual(
+      stepsWithClassVocab(conversationBase, {
+        isTeacher: false,
+        preview: false,
+        sessionId: "s",
+        phase: "after",
+        cardCount: 1,
+      }).map((step) => step.id),
+      ["talk", "class_vocab"],
+    );
+    assert.deepEqual(
+      stepsWithClassVocab(conversationBase, {
+        isTeacher: false,
+        preview: false,
+        sessionId: "s",
+        phase: "live",
+        cardCount: 3,
+      }).map((step) => step.id),
+      ["talk"],
+    );
+    assert.equal(
+      stepsWithClassVocab(conversationBase, {
+        isTeacher: true,
+        preview: false,
+        sessionId: "s",
+        phase: "before",
+        cardCount: 0,
+      }).at(-1)?.id,
+      "class_vocab",
     );
   });
 });
