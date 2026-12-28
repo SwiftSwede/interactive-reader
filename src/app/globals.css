@@ -572,6 +572,63 @@ select:not([multiple]) {
 }
 
 /* Exam Task 1 vocabulary (compact list, not 44px music-blank rows) */
+.exam-task1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exam-task1-work {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.exam-vocab-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-accent);
+  font-family: var(--font-roboto-flex), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exam-vocab-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms var(--ease-smooth-out);
+}
+
+.exam-vocab-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.exam-vocab-clip {
+  overflow: hidden;
+}
+
+.exam-vocab-body {
+  padding-top: 12px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms var(--ease-smooth-out),
+    transform 180ms var(--ease-smooth-out);
+}
+
+.exam-vocab-panel[data-open="true"] .exam-vocab-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .exam-vocab-list {
   margin: 0;
   padding: 8px 12px;
@@ -620,6 +677,17 @@ button.exam-vocab-item:disabled {
 .exam-vocab-item--used {
   color: var(--text-muted);
   text-decoration: line-through;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-vocab-panel,
+  .exam-vocab-body {
+    transition: none;
+  }
+
+  .exam-vocab-body {
+    transform: none;
+  }
 }
 
 .text-story-english {

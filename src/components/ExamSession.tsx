@@ -779,141 +779,157 @@ export default function ExamSession({
           </p>
         ) : null}
         {active?.id === "parte-1" && (
-          <div className="space-y-4">
+          <div className="exam-task1">
             <h2 className="text-headline-lg text-text-primary">
               {copy.task1Title}
             </h2>
             <p className="text-label-md text-text-secondary">
               {copy.task1Instructions}
             </p>
-            <button
-              type="button"
-              onClick={() => setVocabOpen((value) => !value)}
-              className="text-label-md text-text-accent"
-            >
-              {vocabOpen ? "Ocultar lista" : "Ver lista de vocabulario"}
-            </button>
-            {vocabOpen && (
-              <ul className="exam-vocab-list">
-                {prompt.vocabularyList
-                  .filter((item) => item.english.trim())
-                  .map((item) => {
-                  const autoUsed = usedVocabIds.has(item.id);
-                  const used = autoUsed || tappedVocabIds.has(item.id);
-                  const canTap = !isTeacher && !autoUsed;
-                  const label = item.english.trim();
-                  return (
-                    <li key={item.id}>
-                      {canTap ? (
-                        <button
-                          type="button"
-                          aria-pressed={used}
-                          onClick={() => {
-                            setTappedVocabIds((current) => {
-                              const next = new Set(current);
-                              if (next.has(item.id)) next.delete(item.id);
-                              else next.add(item.id);
-                              try {
-                                window.localStorage.setItem(
-                                  vocabTapKey,
-                                  JSON.stringify([...next])
-                                );
-                              } catch {
-                                /* ignore quota */
-                              }
-                              return next;
-                            });
-                          }}
-                          className={`exam-vocab-item${
-                            used ? " exam-vocab-item--used" : ""
-                          }`}
-                        >
-                          <span>{label}</span>
-                          {used ? (
-                            <Check
-                              size={16}
-                              className="shrink-0 text-success"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </button>
-                      ) : (
-                        <span
-                          className={`exam-vocab-item${
-                            used ? " exam-vocab-item--used" : ""
-                          }`}
-                        >
-                          <span>{label}</span>
-                          {used ? (
-                            <Check
-                              size={16}
-                              className="shrink-0 text-success"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {teacherLive ? (
-              <TeacherPeek
-                open={peekOpen}
-                onToggle={() => setPeekOpen((value) => !value)}
-                lines={slots.map((slot) => {
-                  const answers = [
-                    slot.slot.expectedEnglish,
-                    ...slot.slot.acceptableVariations,
-                  ].filter((value): value is string => Boolean(value));
-                  return `${slot.sentenceNumber}. ${slot.slot.spanishWord}: ${
-                    answers.join(" / ") || "Sin respuesta"
-                  }`;
-                })}
+            <div className="exam-vocab">
+              <button
+                type="button"
+                onClick={() => setVocabOpen((value) => !value)}
+                className="exam-vocab-toggle"
+                aria-expanded={vocabOpen}
+                aria-controls="exam-task1-vocab"
+              >
+                {vocabOpen ? "Ocultar lista" : "Ver lista de vocabulario"}
+              </button>
+              <div
+                id="exam-task1-vocab"
+                className="exam-vocab-panel"
+                data-open={vocabOpen ? "true" : "false"}
+                inert={!vocabOpen}
+                aria-hidden={!vocabOpen}
+              >
+                <div className="exam-vocab-clip">
+                  <div className="exam-vocab-body">
+                    <ul className="exam-vocab-list">
+                      {prompt.vocabularyList
+                        .filter((item) => item.english.trim())
+                        .map((item) => {
+                        const autoUsed = usedVocabIds.has(item.id);
+                        const used = autoUsed || tappedVocabIds.has(item.id);
+                        const canTap = !isTeacher && !autoUsed;
+                        const label = item.english.trim();
+                        return (
+                          <li key={item.id}>
+                            {canTap ? (
+                              <button
+                                type="button"
+                                aria-pressed={used}
+                                onClick={() => {
+                                  setTappedVocabIds((current) => {
+                                    const next = new Set(current);
+                                    if (next.has(item.id)) next.delete(item.id);
+                                    else next.add(item.id);
+                                    try {
+                                      window.localStorage.setItem(
+                                        vocabTapKey,
+                                        JSON.stringify([...next])
+                                      );
+                                    } catch {
+                                      /* ignore quota */
+                                    }
+                                    return next;
+                                  });
+                                }}
+                                className={`exam-vocab-item${
+                                  used ? " exam-vocab-item--used" : ""
+                                }`}
+                              >
+                                <span>{label}</span>
+                                {used ? (
+                                  <Check
+                                    size={16}
+                                    className="shrink-0 text-success"
+                                    aria-hidden="true"
+                                  />
+                                ) : null}
+                              </button>
+                            ) : (
+                              <span
+                                className={`exam-vocab-item${
+                                  used ? " exam-vocab-item--used" : ""
+                                }`}
+                              >
+                                <span>{label}</span>
+                                {used ? (
+                                  <Check
+                                    size={16}
+                                    className="shrink-0 text-success"
+                                    aria-hidden="true"
+                                  />
+                                ) : null}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="exam-task1-work">
+              {teacherLive ? (
+                <TeacherPeek
+                  open={peekOpen}
+                  onToggle={() => setPeekOpen((value) => !value)}
+                  lines={slots.map((slot) => {
+                    const answers = [
+                      slot.slot.expectedEnglish,
+                      ...slot.slot.acceptableVariations,
+                    ].filter((value): value is string => Boolean(value));
+                    return `${slot.sentenceNumber}. ${slot.slot.spanishWord}: ${
+                      answers.join(" / ") || "Sin respuesta"
+                    }`;
+                  })}
+                />
+              ) : null}
+              <ExamFillBlanks
+                sentences={prompt.fillInTranslation}
+                slots={slots}
+                valueFor={(slotIndex) =>
+                  isTeacher
+                    ? classAnswers[`t1-${slotIndex}`]?.accepted?.[0] ?? ""
+                    : task1.find((row) => row.slotIndex === slotIndex)?.answer ??
+                      ""
+                }
+                onChange={setTask1Value}
+                readOnly={isTeacher ? false : taskReadOnly(1)}
+                revealedFor={(slotIndex) => itemRevealed(`t1-${slotIndex}`)}
+                acceptedFor={(slotIndex) => itemAccepted(`t1-${slotIndex}`)}
+                matchFor={(slotIndex) => itemMatch(`t1-${slotIndex}`)}
+                afterSlot={
+                  teacherLive
+                    ? (slotIndex) => (
+                        <ExamItemCheck
+                          key={slotIndex}
+                          fieldKey={`t1-${slotIndex}`}
+                          accepted={
+                            classAnswers[`t1-${slotIndex}`]?.accepted ?? [""]
+                          }
+                          revealed={
+                            classAnswers[`t1-${slotIndex}`]?.revealed === true
+                          }
+                          onAcceptedChange={(next) =>
+                            setAccepted(`t1-${slotIndex}`, next)
+                          }
+                          onCheck={() => void onCheck(`t1-${slotIndex}`)}
+                        />
+                      )
+                    : undefined
+                }
               />
-            ) : null}
-            <ExamFillBlanks
-              sentences={prompt.fillInTranslation}
-              slots={slots}
-              valueFor={(slotIndex) =>
-                isTeacher
-                  ? classAnswers[`t1-${slotIndex}`]?.accepted?.[0] ?? ""
-                  : task1.find((row) => row.slotIndex === slotIndex)?.answer ??
-                    ""
-              }
-              onChange={setTask1Value}
-              readOnly={isTeacher ? false : taskReadOnly(1)}
-              revealedFor={(slotIndex) => itemRevealed(`t1-${slotIndex}`)}
-              acceptedFor={(slotIndex) => itemAccepted(`t1-${slotIndex}`)}
-              matchFor={(slotIndex) => itemMatch(`t1-${slotIndex}`)}
-              afterSlot={
-                teacherLive
-                  ? (slotIndex) => (
-                      <ExamItemCheck
-                        key={slotIndex}
-                        fieldKey={`t1-${slotIndex}`}
-                        accepted={
-                          classAnswers[`t1-${slotIndex}`]?.accepted ?? [""]
-                        }
-                        revealed={
-                          classAnswers[`t1-${slotIndex}`]?.revealed === true
-                        }
-                        onAcceptedChange={(next) =>
-                          setAccepted(`t1-${slotIndex}`, next)
-                        }
-                        onCheck={() => void onCheck(`t1-${slotIndex}`)}
-                      />
-                    )
-                  : undefined
-              }
-            />
-            {afterClass && !isTeacher && !attended && !taskSubmitted[1] ? (
-              <EntregarButton
-                pending={submittingTask === 1}
-                onClick={() => void onSubmitTask(1)}
-              />
-            ) : null}
+              {afterClass && !isTeacher && !attended && !taskSubmitted[1] ? (
+                <EntregarButton
+                  pending={submittingTask === 1}
+                  onClick={() => void onSubmitTask(1)}
+                />
+              ) : null}
+            </div>
           </div>
         )}
 
