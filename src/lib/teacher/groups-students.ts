@@ -1,4 +1,4 @@
-import { isActiveClassroomSubscription } from "@/lib/classroom-access";
+import { staysOnMonthRoster } from "@/lib/classroom-access";
 import { createClient } from "@/lib/supabase/server";
 import { sessionsInMonth } from "../teacher-month";
 import type { CourseLevel, SubscriptionStatus } from "@/types";
@@ -28,28 +28,26 @@ export function studentCountLabel(count: number): string {
   return `${count} estudiantes`;
 }
 
-export async function activeStudentIdSet(
+async function subscriptionStatusByStudent(
   supabase: Awaited<ReturnType<typeof createClient>>,
   studentIds: string[]
-): Promise<Set<string>> {
+): Promise<Map<string, SubscriptionStatus>> {
   const uniqueIds = [...new Set(studentIds)];
-  if (uniqueIds.length === 0) return new Set();
+  const statuses = new Map<string, SubscriptionStatus>();
+  if (uniqueIds.length === 0) return statuses;
 
   const { data } = await supabase
     .from("profiles")
     .select("id, subscription_status")
     .in("id", uniqueIds);
 
-  return new Set(
-    (
-      (data ?? []) as {
-        id: string;
-        subscription_status: SubscriptionStatus;
-      }[]
-    )
-      .filter((row) => isActiveClassroomSubscription(row.subscription_status))
-      .map((row) => row.id)
-  );
+  for (const row of (data ?? []) as {
+    id: string;
+    subscription_status: SubscriptionStatus;
+  }[]) {
+    statuses.set(row.id, row.subscription_status);
+  }
+  return statuses;
 }
 
 export async function countActiveStudentsByCourse(
@@ -59,19 +57,63 @@ export async function countActiveStudentsByCourse(
   const counts = new Map<string, number>();
   if (courseIds.length === 0) return counts;
 
-  const { data } = await supabase
-    .from("course_enrollments")
-    .select("course_id, student_id")
-    .in("course_id", courseIds);
+  const [{ data: enrollmentData }, { data: sessionData }] = await Promise.all([
+    supabase
+      .from("course_enrollments")
+      .select("course_id, student_id")
+      .in("course_id", courseIds),
+    supabase
+      .from("course_sessions")
+      .select("id, course_id")
+      .in("course_id", courseIds),
+  ]);
 
-  const rows = (data ?? []) as { course_id: string; student_id: string }[];
-  const activeIds = await activeStudentIdSet(
+  const rows = (enrollmentData ?? []) as {
+    course_id: string;
+    student_id: string;
+  }[];
+  const sessions = (sessionData ?? []) as { id: string; course_id: string }[];
+  const sessionCourse = new Map(sessions.map((row) => [row.id, row.course_id]));
+  const sessionIds = sessions.map((row) => row.id);
+
+  const attendedByCourseStudent = new Map<string, number>();
+  if (sessionIds.length > 0) {
+    const { data: attendanceData } = await supabase
+      .from("session_attendance")
+      .select("course_session_id, student_id, attended")
+      .in("course_session_id", sessionIds)
+      .eq("attended", true);
+
+    for (const row of (attendanceData ?? []) as {
+      course_session_id: string;
+      student_id: string;
+      attended: boolean;
+    }[]) {
+      const courseId = sessionCourse.get(row.course_session_id);
+      if (!courseId) continue;
+      const key = `${courseId}:${row.student_id}`;
+      attendedByCourseStudent.set(
+        key,
+        (attendedByCourseStudent.get(key) ?? 0) + 1
+      );
+    }
+  }
+
+  const statuses = await subscriptionStatusByStudent(
     supabase,
     rows.map((row) => row.student_id)
   );
 
   for (const row of rows) {
-    if (!activeIds.has(row.student_id)) continue;
+    if (
+      !staysOnMonthRoster({
+        subscriptionStatus: statuses.get(row.student_id),
+        attendedCount:
+          attendedByCourseStudent.get(`${row.course_id}:${row.student_id}`) ?? 0,
+      })
+    ) {
+      continue;
+    }
     counts.set(row.course_id, (counts.get(row.course_id) ?? 0) + 1);
   }
 
@@ -313,13 +355,18 @@ export async function loadCourseRoster(
     student_id: string;
     display_name: string;
   }[];
-  const activeIds = await activeStudentIdSet(
+  const statuses = await subscriptionStatusByStudent(
     supabase,
     enrollmentList.map((row) => row.student_id)
   );
 
   const roster: RosterStudent[] = enrollmentList
-    .filter((row) => activeIds.has(row.student_id))
+    .filter((row) =>
+      staysOnMonthRoster({
+        subscriptionStatus: statuses.get(row.student_id),
+        attendedCount: attendedByStudent.get(row.student_id) ?? 0,
+      })
+    )
     .map((row) => ({
       studentId: row.student_id,
       displayName: row.display_name.trim() || "Sin nombre",

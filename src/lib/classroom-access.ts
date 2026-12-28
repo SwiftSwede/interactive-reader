@@ -7,6 +7,15 @@ export function isActiveClassroomSubscription(
   return status === "active";
 }
 
+/** Current-month teacher roster: paying students, plus anyone who already attended. */
+export function staysOnMonthRoster(params: {
+  subscriptionStatus: SubscriptionStatus | null | undefined;
+  attendedCount: number;
+}): boolean {
+  if (isActiveClassroomSubscription(params.subscriptionStatus)) return true;
+  return params.attendedCount >= 1;
+}
+
 export const WAITING_FOR_PLACEMENT = {
   title: "Tu cuenta ya está lista",
   body: "Tu profe está terminando de colocarte en tu grupo. Vuelve a abrir el enlace en unos minutos.",

@@ -5,6 +5,7 @@ import {
   isPlacedWithoutGroup,
   isWaitingForPlacement,
   periodCoversSessionStart,
+  staysOnMonthRoster,
 } from "./classroom-access";
 
 describe("periodCoversSessionStart", () => {
@@ -134,6 +135,52 @@ describe("alumniMayAccessSession", () => {
         ],
       }),
       true
+    );
+  });
+});
+
+describe("staysOnMonthRoster", () => {
+  test("keeps an active student with no attendance yet", () => {
+    assert.equal(
+      staysOnMonthRoster({
+        subscriptionStatus: "active",
+        attendedCount: 0,
+      }),
+      true
+    );
+  });
+
+  test("keeps a paused or cancelled student after one attended class", () => {
+    assert.equal(
+      staysOnMonthRoster({
+        subscriptionStatus: "paused",
+        attendedCount: 1,
+      }),
+      true
+    );
+    assert.equal(
+      staysOnMonthRoster({
+        subscriptionStatus: "cancelled",
+        attendedCount: 4,
+      }),
+      true
+    );
+  });
+
+  test("hides a paused or cancelled student with no attended class", () => {
+    assert.equal(
+      staysOnMonthRoster({
+        subscriptionStatus: "paused",
+        attendedCount: 0,
+      }),
+      false
+    );
+    assert.equal(
+      staysOnMonthRoster({
+        subscriptionStatus: "cancelled",
+        attendedCount: 0,
+      }),
+      false
     );
   });
 });

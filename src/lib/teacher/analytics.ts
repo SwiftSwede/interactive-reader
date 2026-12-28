@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
-import { activeStudentIdSet } from "./groups-students";
+import { staysOnMonthRoster } from "@/lib/classroom-access";
+import type { SubscriptionStatus } from "@/types";
 
 export type SessionStudentStatus = {
   studentId: string;
@@ -95,15 +96,49 @@ export async function loadSessionStudentStatus(
   }
 
   const enrollmentList = (enrollmentRows ?? []) as Enrollment[];
-  const activeIds = await activeStudentIdSet(
-    supabase,
-    enrollmentList.map((row) => row.student_id)
+  const studentIds = enrollmentList.map((row) => row.student_id);
+  const [{ data: statusRows }, { data: courseSessions }] = await Promise.all([
+    studentIds.length > 0
+      ? supabase
+          .from("profiles")
+          .select("id, subscription_status")
+          .in("id", studentIds)
+      : Promise.resolve({ data: [] }),
+    supabase.from("course_sessions").select("id").eq("course_id", courseId),
+  ]);
+  const statuses = new Map(
+    ((statusRows ?? []) as { id: string; subscription_status: SubscriptionStatus }[]).map(
+      (row) => [row.id, row.subscription_status]
+    )
   );
+  const courseSessionIds = ((courseSessions ?? []) as { id: string }[]).map(
+    (row) => row.id
+  );
+  const attendedByStudent = new Map<string, number>();
+  if (courseSessionIds.length > 0) {
+    const { data: monthAttendance } = await supabase
+      .from("session_attendance")
+      .select("student_id, attended")
+      .in("course_session_id", courseSessionIds)
+      .eq("attended", true);
+    for (const row of (monthAttendance ?? []) as {
+      student_id: string;
+      attended: boolean;
+    }[]) {
+      attendedByStudent.set(
+        row.student_id,
+        (attendedByStudent.get(row.student_id) ?? 0) + 1
+      );
+    }
+  }
 
   const students: SessionStudentStatus[] = enrollmentList
     .filter(
       (row) =>
-        activeIds.has(row.student_id) || attendanceByStudent.has(row.student_id)
+        staysOnMonthRoster({
+          subscriptionStatus: statuses.get(row.student_id),
+          attendedCount: attendedByStudent.get(row.student_id) ?? 0,
+        }) || attendanceByStudent.has(row.student_id)
     )
     .map((row) => {
       const attendance = attendanceByStudent.get(row.student_id);

@@ -350,8 +350,9 @@ export default async function CourseClassPage({
         students={
           <>
             <p className="mb-4 text-label-sm text-text-muted">
-              Solo quienes siguen pagando. Si pausaron en ThriveCart, no salen
-              aquí. Moverlos de grupo no cambia lo que pagan.
+              Quienes están en este mes. Si pausaron o cancelaron y ya vinieron
+              a una clase, siguen aquí para la asistencia. El mes siguiente
+              solo entra quien sigue pagando.
             </p>
             <CourseRoster
               courseId={course.id}
