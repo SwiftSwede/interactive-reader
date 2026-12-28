@@ -660,7 +660,7 @@ fix | The salary is similar than Colombia. | The salary is similar to Colombia.
 fix | My bosses try to be more nice at the end of the year. | My bosses try to be nicer at the end of the year.
 ok | I want to spend Christmas night with all of you.
 ok | It's a sacrifice for the workers.
-fix | It's possible the next week will be more quiet. | It's possible the next week will be quieter.
+fix | It's possible the next week will be quieter. | It's possible next week will be quieter.
 fix | Last night, I have a dream. | Last night, I had a dream.
 ok | Certain people appreciate that certain businesses are open.`,
     task3Raw: `Qué sorpresa encontrarte aquí. | Fancy meeting you here.
