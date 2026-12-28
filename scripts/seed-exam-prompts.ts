@@ -547,6 +547,68 @@ Quiero alabarte por un trabajo bien hecho. | I want to praise you for a job well
 Si mi jefe reconociera mi esfuerzo, no pensaría en renunciar. | If my boss recognized my effort, I wouldn't think about quitting. | If my boss recognized my effort, I wouldn't think about quitting my job.
 Si me hubieras comunicado tus quejas, te habría escuchado. | If you had communicated with me your grievances, I would have listened. | If you had communicated your grievances to me, I would have listened.`,
   },
+  {
+    title: "Pre-Int December 2026 — Navidad",
+    theme: "Christmas",
+    level: "pre-intermediate",
+    timeLimitMinutes: 45,
+    vocabRaw: `Accomplishment | logro
+Be into | me gustaba
+Brave | valiente
+Cheapskate | tacaño
+Fireplace | chimenea
+Get by | arreglárselas
+Grab | agarrar
+Greedy | codicioso
+Gross | asqueroso
+Hand | dar
+Hand in | entregar
+Naughty | travieso
+Nosy | metiche
+Pull out | sacar
+Put away | guardar
+Stand up for oneself | defenderse
+Success | éxito
+Tough | difícil
+Upbringing | crianza`,
+    task1Raw: `My {crianza|upbringing} taught me that good things are earned, not given.
+That year I {me gustaba|was into} video games, and I wanted a Game Boy.
+My parents worked hard, but their money was only enough to {arreglárselas|get by} every month.
+My father was a {tacaño|cheapskate} who never spent a dollar on gifts because of our precarious financial situation.
+So my father made me a deal: if I behaved all year, the Game Boy would be my big {logro|accomplishment}.
+Every day at school, I had to {entregar|hand in} my homework on time to show him.
+At home, I had to {guardar|put away} my toys before supper, like he asked.
+Once a week, I had to {sacar|pull out} the garbage before the truck came.
+My dad warned me it would be {difícil|tough} to behave well for twelve months straight.
+My mom said a good boy also has to {defenderse|stand up for oneself} when others are mean.
+In December, I was {valiente|brave} and I got in a fight with Michael, who was taking the smaller kids' snacks.
+My aunt was {metiche|nosy} and kept asking why I came home with a black eye.
+At supper, my father saw the {asqueroso|gross} bruise around my eye.
+I was afraid he would consider me {travieso|naughty} and cancel our deal, but he smiled at me when we sat by the {chimenea|fireplace} and reassured me that Santa thought I was a good boy still.
+My parents {dieron|handed|gave} me the wrapped up Game Boy on Christmas morning, exactly as promised.
+My little brother was {codicioso|greedy} and even tried to {agarrar|grab} the Game Boy from me.
+But I didn't let him take the biggest {éxito|success} of my year that I had earned.`,
+    task2Raw: `ok | I give my year a seven out of 10.
+ok | I believed in Santa Claus until I was 12 years old.
+ok | One thing I wanted to do this year was get a new job.
+fix | A real Christmas tree is more cheap than an artificial one | A real Christmas tree is cheaper than an artificial one.
+fix | My sister daughter was born in June. | My sister's daughter was born in June.
+fix | My dog wake me up twice last night. | My dog woke me up twice last night.
+fix | I satisfied with my year for many reasons. | I am satisfied with my year for many reasons.
+fix | I go to home right now. | I'm going home right now.
+fix | How's your name? | What's your name?
+fix | I started to working with a new software. | I started working with new software.`,
+    task3Raw: `Menos mal que estás bien. | Thank goodness you're okay. | I'm glad you're okay.
+Estamos comprometidos a aprender inglés. | We are committed to learning English. | We're committed to learning English.
+Llegué a casa a las 7 de la noche. | I arrived home at 7 at night. | I got home at seven at night.
+Mi meta principal fue compartir en familia. | My main goal was to spend time with family. | My main goal was to spend time with my family.
+Fue divertido ir a Perú. | It was fun to go to Peru. | It was fun going to Peru.
+Anoche comí trucha cruda en un restaurante japonés. | Last night I ate raw trout at a Japanese restaurant.
+Eso es decir que no quieres asistir a mi fiesta. | That means that you don't want to attend my party.
+A los finales del primer mes verás un cambio. | At the end of the first month you will see a change.
+Si tuviera más dinero, compraría un árbol de Navidad más grande. | If I had more money, I would buy a bigger Christmas tree.
+Si hubiera comprado los regalos en noviembre, no habría pagado tanto. | If I had bought the gifts in November, I would not have paid so much. | If I had bought the gifts in November, I wouldn't have paid so much.`,
+  },
 ];
 
 async function main() {
