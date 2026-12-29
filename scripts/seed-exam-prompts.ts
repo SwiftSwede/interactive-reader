@@ -578,7 +578,7 @@ My father was a {tacaño|cheapskate} who never spent a dollar on gifts because o
 So my father made me a deal: if I behaved all year, the Game Boy would be my big {logro|accomplishment}.
 Every day at school, I had to {entregar|hand in} my homework on time to show him.
 At home, I had to {guardar|put away} my toys before supper, like he asked.
-Once a week, I had to {sacar|pull out} the garbage before the truck came.
+During the summer, I had to {sacar|pull out} the weeds from the garden.
 My dad warned me it would be {difícil|tough} to behave well for twelve months straight.
 My mom said a good boy also has to {defenderse|stand up for oneself} when others are mean.
 In December, I was {valiente|brave} and I got in a fight with Michael, who was taking the smaller kids' snacks.
