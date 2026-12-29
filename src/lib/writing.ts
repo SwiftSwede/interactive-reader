@@ -150,6 +150,10 @@ export function activeWritingTimer(input: WritingTimerInput): string | null {
     return input.sessionTimerStartedAt;
   }
 
+  if (personalMakeupRemaining(input, now) > 0) {
+    return input.personalStartedAt;
+  }
+
   if (hasWritingText(input.text)) {
     if (
       input.sessionTimerStartedAt &&
@@ -160,9 +164,6 @@ export function activeWritingTimer(input: WritingTimerInput): string | null {
     return null;
   }
 
-  if (personalMakeupRemaining(input, now) > 0) {
-    return input.personalStartedAt;
-  }
   return null;
 }
 

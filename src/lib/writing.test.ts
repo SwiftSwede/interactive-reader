@@ -88,6 +88,34 @@ describe("activeWritingTimer", () => {
     );
   });
 
+  test("after class keeps the personal makeup timer after the student starts typing", () => {
+    assert.equal(
+      activeWritingTimer(
+        base({
+          phase: "after",
+          text: "g",
+          personalStartedAt: makeupTimer,
+          now: new Date("2026-09-22T20:02:00.000Z").getTime(),
+        })
+      ),
+      makeupTimer
+    );
+  });
+
+  test("after class drops the personal makeup timer once it expires, even with text", () => {
+    assert.equal(
+      activeWritingTimer(
+        base({
+          phase: "after",
+          text: "g",
+          personalStartedAt: makeupTimer,
+          now: new Date("2026-09-22T20:11:00.000Z").getTime(),
+        })
+      ),
+      null
+    );
+  });
+
   test("after class with leftover class text keeps the class timer if it is still running", () => {
     assert.equal(
       activeWritingTimer(

@@ -2,7 +2,7 @@
 title: Interactive Reader App — Product Requirements Document
 type: concept
 created: 2026-08-12
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [concept, product, web-app, PRD, interactive-reader]
 ---
 
@@ -1132,7 +1132,7 @@ Webhook endpoint: `POST /api/webhooks/stripe` on `https://learn.profekyle.com`. 
 >
 > **Timer behavior:** During live class both levels lock at zero. Pre-intermediate: 10-min countdown, auto-submit at zero, text input locks. Intermediate: 20-min countdown, input locks at zero (Entregar still works for leftover text). Spec change from the original “intermediate stays open after zero.” Submit is available while the sprint is running, and after zero if they already have text.
 >
-> **After class (makeup):** Students with no real writing yet (`countWords === 0`, not corrected) can tap Empezar and run their own 10/20-minute sprint from `writing_submissions.started_at`. No due date. Anyone who already wrote stays in review/correction. Late entregas show as “Entregado · después de clase” on the teacher session list.
+> **After class (makeup):** Students with no real writing yet (`countWords === 0`, not corrected) can tap Empezar and run their own 10/20-minute sprint from `writing_submissions.started_at`. The personal clock stays in charge after the first letter; leftover class text uses the class timer only when that class clock is still running. No due date. Anyone who already wrote stays in review/correction. Late entregas show as “Entregado · después de clase” on the teacher session list.
 >
 > **Dropped from scope (may revisit if students request):** Read-aloud button (TTS of corrected text — no value hearing a robot), revision attempt (students don't want homework), rubric score (not an IELTS/TOEFL prep class — Kyle gives oral feedback on dimensions instead of numeric scores).
 
@@ -1306,7 +1306,7 @@ Webhook endpoint: `POST /api/webhooks/stripe` on `https://learn.profekyle.com`. 
 3. Student writes on Escribir. Both levels lock at zero. Pre-intermediate auto-submits. Intermediate can still tap Entregar if leftover text exists. Students may peek back at Preguntas/Ejemplo without stopping the clock.
 4. Student clicks "Entregar" (or auto-submit at zero for pre-intermediate). Word count and WPM (pre-intermediate only) saved.
 5. Teacher reviews all submissions in dashboard, corrects with inline diff (red strikethrough deletions, green additions, blue good-vocab highlights, inline notes). No rubric score, no revision attempt.
-6. Revisión shows the submitted text, then the color correction underneath when Kyle has saved it. After class, empty students can tap Empezar for a personal makeup sprint.
+6. Revisión shows the submitted text, then the color correction underneath when Kyle has saved it. After class, empty students can tap Empezar for a personal makeup sprint. That personal clock stays running after the first letter.
 
 **Exam session (separate session type, `session_type = "exam"`):**
 1. Teacher creates GroupExamPrompt and assigns it to the session.
